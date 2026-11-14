@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: the cover photo as stored in Sanity (image-7f7127dcb739263b03ca79ec25094bc8e43f22d9-1365x2048-jpg), unedited. Person matte taken from public/media/rocio-escenario-figura.webp (rembg u2net_human_seg ∩ isnet-general-use), its baked #fffcf5 die-cut edge removed (pixels within 8px of the edge kept only where they match the photo), pieces outside the cut-out's main figure dropped, 0.7px softening at cut-out scale, cubic upscale and 0.8px softening. Colour pixels are the photo's own. Built by scripts/portada-capas.mjs. No generative edits.",
+  "createdAt": "2026-11-06T22:41:10.561Z"
+}

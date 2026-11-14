@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-preview/
 /out/
 
 # production
@@ -39,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design-taste-frontend inspector output
+/.taste-skill/
+
+printf '\n# Next.js build & dev caches\n.next*/\n' >> .gitignore

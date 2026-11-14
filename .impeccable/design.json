@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-05T19:59:21.888Z",
+  "title": "Design System: Rocío de Voces",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Blanco papel",
+        "canonical": "#fffcf5",
+        "oklch": "oklch(99.1% 0.010 87.5)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#85827c",
+          "#a7a5a0",
+          "#cbc9c5",
+          "#efeeeb"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Papel hondo",
+        "canonical": "#f6f1e6",
+        "oklch": "oklch(95.9% 0.016 86.4)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423c",
+          "#646159",
+          "#868278",
+          "#a8a59c",
+          "#ccc9c2",
+          "#f0eeea"
+        ]
+      },
+      "celeste": {
+        "role": "primary",
+        "displayName": "Celeste de bandera",
+        "canonical": "#5cb3e8",
+        "oklch": "oklch(73.4% 0.114 237.8)",
+        "tonalRamp": [
+          "#010d16",
+          "#08283a",
+          "#144763",
+          "#216890",
+          "#328bbd",
+          "#6caed7",
+          "#9fd0f1",
+          "#d2f4ff"
+        ]
+      },
+      "celeste-wash": {
+        "role": "primary",
+        "displayName": "Celeste Wash",
+        "canonical": "#e3f1fb",
+        "oklch": "oklch(95.1% 0.020 238.7)",
+        "tonalRamp": [
+          "#090b0d",
+          "#212629",
+          "#3c4348",
+          "#59636a",
+          "#78848d",
+          "#9ca7ae",
+          "#c2cad0",
+          "#eaeff4"
+        ]
+      },
+      "azul": {
+        "role": "secondary",
+        "displayName": "Azul de bandera",
+        "canonical": "#1d5fa8",
+        "oklch": "oklch(48.5% 0.134 254.2)",
+        "tonalRamp": [
+          "#030b19",
+          "#0f2641",
+          "#1f436e",
+          "#30639e",
+          "#4584cf",
+          "#75a8e7",
+          "#a5ccfe",
+          "#d6f1ff"
+        ]
+      },
+      "sol": {
+        "role": "tertiary",
+        "displayName": "Sol de Mayo",
+        "canonical": "#f6b92b",
+        "oklch": "oklch(82.0% 0.159 82.7)",
+        "tonalRamp": [
+          "#130900",
+          "#352100",
+          "#5b3b00",
+          "#855700",
+          "#af7600",
+          "#cc9d39",
+          "#e8c47f",
+          "#ffebbd"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Azul marino",
+        "canonical": "#15294f",
+        "oklch": "oklch(28.7% 0.074 261.9)",
+        "tonalRamp": [
+          "#070b13",
+          "#1c2535",
+          "#34425b",
+          "#4e6184",
+          "#6a83af",
+          "#91a6cb",
+          "#b9cae7",
+          "#e3efff"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Azul marino suave",
+        "canonical": "#3a4b6b",
+        "oklch": "oklch(41.3% 0.058 262.6)",
+        "tonalRamp": [
+          "#080b11",
+          "#1e2532",
+          "#384256",
+          "#53617d",
+          "#7083a5",
+          "#96a6c3",
+          "#bdcae1",
+          "#e6efff"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Azul marino tenue",
+        "canonical": "#8f9bb3",
+        "oklch": "oklch(68.8% 0.038 264.3)",
+        "tonalRamp": [
+          "#090b0f",
+          "#21252d",
+          "#3c424f",
+          "#586173",
+          "#77839a",
+          "#9ca5b9",
+          "#c2c9d9",
+          "#e9effa"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(21 41 79 / 0.16)",
+        "tonalRamp": [
+          "#070b13",
+          "#1c2535",
+          "#34425b",
+          "#4e6184",
+          "#6a83af",
+          "#91a6cb",
+          "#b9cae7",
+          "#e3efff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "cover-name": {
+        "displayName": "Cover name",
+        "purpose": "Rocío de Voces on the celeste cover slab; italic 'de' in ink."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "h1 of inner pages, areas, Sobre mí and notes."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads in sentence case."
+      },
+      "headline-brands": {
+        "displayName": "Headline (brands)",
+        "purpose": "Brands teaser head."
+      },
+      "headline-contact": {
+        "displayName": "Headline (contact)",
+        "purpose": "Contact band head."
+      },
+      "headline-highlight": {
+        "displayName": "Headline (highlight)",
+        "purpose": "Area highlight band head."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service names."
+      },
+      "area-title": {
+        "displayName": "Area title",
+        "purpose": "The area word in area rows (contents page)."
+      },
+      "panel-title": {
+        "displayName": "Panel title",
+        "purpose": "Head of the brief's celeste done panel."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Figures in metric lists."
+      },
+      "menu-link": {
+        "displayName": "Menu link",
+        "purpose": "Page lines in the phone menu sheet."
+      },
+      "wordmark-footer": {
+        "displayName": "Footer wordmark",
+        "purpose": "Wordmark in the footer; 'de' italic 400 azul."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Her first-person presentation, 32ch."
+      },
+      "note-head": {
+        "displayName": "Note head",
+        "purpose": "h2 inside note bodies."
+      },
+      "list-head": {
+        "displayName": "List head",
+        "purpose": "Heads of lists and tile groups over a 1.5px ink rule."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Masthead wordmark; 'de' italic 400 azul."
+      },
+      "wordmark-phone": {
+        "displayName": "Wordmark (phone)",
+        "purpose": "Masthead wordmark under 600px."
+      },
+      "index-title": {
+        "displayName": "Index title",
+        "purpose": "Title column of an index row."
+      },
+      "serif-list": {
+        "displayName": "Serif list",
+        "purpose": "Ruled services lists in her serif."
+      },
+      "tile-title": {
+        "displayName": "Tile title",
+        "purpose": "Title under a work tile."
+      },
+      "email": {
+        "displayName": "Email",
+        "purpose": "Contact band email, the largest line of its band.",
+        "fontStyle": "italic"
+      },
+      "aside-mail": {
+        "displayName": "Aside email",
+        "purpose": "Email in the brief form's aside.",
+        "fontStyle": "italic"
+      },
+      "voice": {
+        "displayName": "Voice",
+        "purpose": "Sign-off and pull quotes in azul.",
+        "fontStyle": "italic"
+      },
+      "tagline": {
+        "displayName": "Tagline",
+        "purpose": "Cover tagline in ink on celeste.",
+        "fontStyle": "italic"
+      },
+      "group-head": {
+        "displayName": "Group head",
+        "purpose": "Demo category heads in azul.",
+        "fontStyle": "italic"
+      },
+      "menu-sub": {
+        "displayName": "Menu sub-link",
+        "purpose": "Area links in the phone menu, azul.",
+        "fontStyle": "italic"
+      },
+      "row-kind": {
+        "displayName": "Row category",
+        "purpose": "Category column of an index row, azul.",
+        "fontStyle": "italic"
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Page and section ledes."
+      },
+      "band-copy": {
+        "displayName": "Band copy",
+        "purpose": "Copy on celeste fields (highlight, contact, done)."
+      },
+      "body-large": {
+        "displayName": "Body large",
+        "purpose": "Presentation and Sobre mí bodies."
+      },
+      "service-body": {
+        "displayName": "Service body",
+        "purpose": "Service row bodies, 44ch."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Note bodies at reading width."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; cover concepts at 600."
+      },
+      "area-line": {
+        "displayName": "Area line",
+        "purpose": "The one-line description in area rows."
+      },
+      "field-label": {
+        "displayName": "Field label",
+        "purpose": "Brief form labels and legends."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons; small buttons, filters, footer heads at 0.9375rem."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Credits, proof lines, counts, row lengths."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Captions, hints, credential details, footer base."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "ES · EN tag, language toggle, area-row languages; +0.02em."
+      }
+    },
+    "shadows": [],
+    "rules": [
+      {
+        "name": "rule-hairline",
+        "value": "1px solid rgb(21 41 79 / 0.16)",
+        "purpose": "Division between rows, list items, credentials, socials, menu lines; masthead edge."
+      },
+      {
+        "name": "rule-structural",
+        "value": "1.5px solid #15294f",
+        "purpose": "Heads of lists and sections; button, field and tile borders."
+      },
+      {
+        "name": "rule-invalid",
+        "value": "3px solid #15294f",
+        "purpose": "Border of an invalid field."
+      },
+      {
+        "name": "rule-current",
+        "value": "2px #15294f underline",
+        "purpose": "Current page in the masthead, with weight 700."
+      },
+      {
+        "name": "rule-hover",
+        "value": "2px #f6b92b underline grown from the left",
+        "purpose": "Hover of nav links and cover concepts."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2.5px solid #1d5fa8; outline-offset: 3px",
+      "purpose": "Every interactive element; 2px offset on fields, brief tiles and whole rows."
+    },
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing; all state transitions and arrivals."
+      },
+      {
+        "name": "state-fast",
+        "value": "120ms",
+        "purpose": "Button press nudge, waveform bar fill."
+      },
+      {
+        "name": "state",
+        "value": "160ms",
+        "purpose": "Button, play square, filter and tile colour changes."
+      },
+      {
+        "name": "state-arrow",
+        "value": "180ms",
+        "purpose": "Arrow steps and underline firming."
+      },
+      {
+        "name": "state-soft",
+        "value": "220ms",
+        "purpose": "Row tint, hover-rule growth; credits/waveform crossfade 200-240ms."
+      },
+      {
+        "name": "sheet",
+        "value": "260ms fade + 12px drop",
+        "purpose": "Phone menu sheet opening."
+      },
+      {
+        "name": "tile-zoom",
+        "value": "500ms scale to 1.025",
+        "purpose": "Image of a hovered link tile."
+      },
+      {
+        "name": "zocalo-wipe",
+        "value": "clip-path inset(0 100% 0 0) to inset(0); slab 760ms +120ms, strip 640ms +320ms",
+        "purpose": "Cover lower third arrival, once; still under reduced motion."
+      },
+      {
+        "name": "reduced",
+        "value": "transitions and animations 1ms; cover loop paused",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "1180px"
+      },
+      {
+        "name": "row-compact",
+        "value": "1100px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      }
+    ],
+    "rasterProvenance": [
+      {
+        "asset": "Sanity image assets",
+        "source": "Client's own photographs from her Google Drive folder 'SITIO WEB ROCIO ARAYA', uploaded unedited by scripts/seed-sanity.mjs; only focal hotspots (and a zero crop) set.",
+        "served": "Sanity image CDN"
+      },
+      {
+        "asset": "Video posters (TV-host demo, English reel)",
+        "source": "Single frames extracted with ffmpeg from her own videos.",
+        "served": "Sanity image CDN"
+      },
+      {
+        "asset": "rocio-retrato.png",
+        "source": "Client-supplied die-cut portrait with its white outline baked in.",
+        "served": "Sanity image CDN"
+      },
+      {
+        "asset": "Mundial 2026 image",
+        "source": "Her own YouTube thumbnail, unedited.",
+        "served": "Sanity image CDN"
+      },
+      {
+        "asset": "app/icon.png, app/apple-icon.png, app/favicon.ico",
+        "source": "Unverified. Opaque 512/180/48px squares with the RA isotipo and Sol de Mayo on a paper-toned ground (sampled #fffbf3); artwork visually matches public/media/isotipo-ra.png and the three share one timestamp, but the producing steps are not recorded.",
+        "served": "app/ (Next.js icon convention)"
+      },
+      {
+        "asset": "public/media/*",
+        "source": "Previous landing's files with *.figura.webp.json sidecars.",
+        "served": "Not referenced by the current site."
+      }
+    ],
+    "assetNotes": [
+      "The die-cut portrait PNG carries a baked white outline; it sits anchored to the foot of a celeste panel (max 360px) so the outline falls below the edge. Request an un-outlined cut-out (and vector logos) before larger use."
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold action with an ink border; turns paper on hover.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Pedir una cotización <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border:1.5px solid #15294f;border-radius:0;color:#15294f;font:700 1.0625rem/1 'Schibsted Grotesk',sans-serif;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1),translate 120ms cubic-bezier(0.16,1,0.3,1);} .ds-btn svg{width:18px;height:18px} .ds-btn-primary{background:#f6b92b} .ds-btn-primary:hover{background:#fffcf5;color:#15294f} .ds-btn:active{translate:0 1px} .ds-btn:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper face with ink border; inverts to ink on hover.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">Ver los videos del Mundial <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8.5 7H17v8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border:1.5px solid #15294f;border-radius:0;color:#15294f;font:700 1.0625rem/1 'Schibsted Grotesk',sans-serif;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1),translate 120ms cubic-bezier(0.16,1,0.3,1);background:#fffcf5} .ds-btn2 svg{width:18px;height:18px} .ds-btn2:hover{background:#15294f;color:#fffcf5} .ds-btn2:active{translate:0 1px} .ds-btn2:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "lang-toggle-active",
+      "description": "Wordmark with italic azul 'de', gold hover rules, current page in ink, ES/EN toggle, gold CTA.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-wm\" href=\"#\">Rocío <em>de</em> Voces</a><a class=\"ds-nl\" href=\"#\" aria-current=\"page\">Mis voces</a><a class=\"ds-nl\" href=\"#\">Marcas</a><a class=\"ds-nl\" href=\"#\">Portfolio</a><span class=\"ds-lang\"><a aria-current=\"true\" href=\"#\">ES</a><a href=\"#\">EN</a></span><a class=\"ds-cta\" href=\"#\">Creemos juntos</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;height:68px;padding:0 24px;background:#fffcf5;border-bottom:1px solid rgb(21 41 79 / .16);color:#15294f;font:500 1.0625rem/1.55 'Schibsted Grotesk',sans-serif} .ds-wm{margin-right:auto;font:600 1.5rem/1 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#15294f;text-decoration:none} .ds-wm em{font-weight:400;color:#1d5fa8} .ds-nl{padding:6px 0;color:#15294f;text-decoration:none;background:linear-gradient(#f6b92b,#f6b92b) left bottom/0 2px no-repeat;transition:background-size 220ms cubic-bezier(0.16,1,0.3,1)} .ds-nl:hover{background-size:100% 2px} .ds-nl[aria-current=page]{font-weight:700;background-image:linear-gradient(#15294f,#15294f);background-size:100% 2px} .ds-lang{display:flex;border:1px solid #15294f} .ds-lang a{display:grid;place-items:center;height:34px;min-width:40px;padding:0 8px;color:#15294f;font:700 .8125rem/1 'Schibsted Grotesk',sans-serif;text-decoration:none} .ds-lang a[aria-current=true]{background:#15294f;color:#fffcf5} .ds-lang a:not([aria-current=true]):hover{background:#e3f1fb} .ds-cta{display:inline-flex;align-items:center;height:42px;padding:0 16px;border:1.5px solid #15294f;background:#f6b92b;color:#15294f;font:700 .9375rem/1 'Schibsted Grotesk',sans-serif;text-decoration:none} .ds-cta:hover{background:#fffcf5} .ds-nav a:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;}"
+    },
+    {
+      "name": "Zócalo",
+      "kind": "custom",
+      "refersTo": "zocalo-slab",
+      "description": "Broadcast lower third on the cover: celeste slab with name and tagline, ink concept strip with gold hover rules.",
+      "html": "<div class=\"ds-zc\"><div class=\"ds-zc-name\"><p class=\"ds-zc-h\">Rocío <em>de</em> Voces</p><p class=\"ds-zc-t\">Muchas formas de comunicar. Una misma pasión.</p></div><nav class=\"ds-zc-c\"><a href=\"#\">Periodismo <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></a><a href=\"#\">Locución <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></a><a href=\"#\">Conducción <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></a><a href=\"#\">Contenido <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></a></nav></div>",
+      "css": ".ds-zc{max-width:900px;color:#15294f} .ds-zc-name{padding:24px 36px 20px 24px;background:#5cb3e8} .ds-zc-h{margin:0;font:600 clamp(3rem,7vw,6rem)/.92 Newsreader,Georgia,serif;letter-spacing:-.03em} .ds-zc-h em{font-weight:400} .ds-zc-t{margin:10px 0 0;font:italic 400 clamp(1.25rem,2vw,1.75rem)/1.2 Newsreader,Georgia,serif} .ds-zc-c{display:flex;flex-wrap:wrap;width:max-content;max-width:100%;padding:0 16px 0 8px;background:#15294f} .ds-zc-c a{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 16px;color:#fffcf5;font:600 1.0625rem/1 'Schibsted Grotesk',sans-serif;text-decoration:none;background:linear-gradient(#f6b92b,#f6b92b) left calc(100% - 12px)/0 2px no-repeat;background-origin:content-box;transition:background-size 220ms cubic-bezier(0.16,1,0.3,1)} .ds-zc-c a:hover{background-size:calc(100% - 24px) 2px} .ds-zc-c svg{transition:translate 180ms cubic-bezier(0.16,1,0.3,1)} .ds-zc-c a:hover svg{translate:3px 0} .ds-zc-c a:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;} @keyframes ds-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}} @media (prefers-reduced-motion:no-preference){.ds-zc-name{animation:ds-wipe 760ms cubic-bezier(0.16,1,0.3,1) 120ms both}.ds-zc-c{animation:ds-wipe 640ms cubic-bezier(0.16,1,0.3,1) 320ms both}}"
+    },
+    {
+      "name": "Index Row",
+      "kind": "custom",
+      "refersTo": "row-play",
+      "description": "A demo row that is its own player; playing tints celeste wash and turns the square gold.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\"><button class=\"ds-rb\" aria-label=\"Reproducir\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M6 3.5v17l14.5-8.5z\" fill=\"currentColor\"/></svg></button><span class=\"ds-rk\">Comercial</span><span class=\"ds-rt\">Demo neutro</span><span class=\"ds-rc\">Locución comercial e institucional</span><span class=\"ds-rl\">0:50</span></li><li class=\"ds-row\" data-playing=\"true\"><button class=\"ds-rb\" aria-label=\"Pausar\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M6 4h4v16H6zM14 4h4v16h-4z\" fill=\"currentColor\"/></svg></button><span class=\"ds-rk\">Narración</span><span class=\"ds-rt\">Demo rioplatense</span><span class=\"ds-rc\">Voz cálida, acento rioplatense</span><span class=\"ds-rl\">0:12 / 0:56</span></li></ul>",
+      "css": ".ds-rows{margin:0;padding:0;list-style:none;border-top:1.5px solid #15294f;color:#15294f;font:400 1.0625rem/1.55 'Schibsted Grotesk',sans-serif} .ds-row{position:relative;display:grid;grid-template-columns:48px 8.5rem minmax(0,1.4fr) minmax(0,2fr) 7.5rem;align-items:center;column-gap:20px;min-height:68px;padding-block:9px;border-bottom:1px solid rgb(21 41 79 / .16);transition:background-color 220ms cubic-bezier(0.16,1,0.3,1)} .ds-row:hover{background:#f6f1e6} .ds-row[data-playing=true]{background:#e3f1fb} .ds-rb{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:0;background:#15294f;color:#fffcf5;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-row:not([data-playing=true]) .ds-rb:hover{background:#1d5fa8} .ds-row[data-playing=true] .ds-rb{background:#f6b92b;color:#15294f} .ds-rb:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;} .ds-rk{font:italic 400 1.25rem/1.2 Newsreader,Georgia,serif;color:#1d5fa8} .ds-rt{font:600 clamp(1.375rem,2vw,1.875rem)/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em} .ds-rc{font-size:.9375rem;color:#3a4b6b} .ds-rl{justify-self:end;font-weight:700;font-size:.9375rem;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Work Tile (link)",
+      "kind": "card",
+      "refersTo": "tile-play",
+      "description": "A real piece at its own ratio; a link tile is one anchor with an azul arrow after its title. No label above the title.",
+      "html": "<a class=\"ds-tile\" href=\"#\" style=\"--ratio:16/9\"><span class=\"ds-tm\"></span><span class=\"ds-tt\">Visitamos el hotel de la Selección <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8.5 7H17v8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\"/></svg></span><span class=\"ds-tc\">YouTube · Mundial 2026</span></a>",
+      "css": ".ds-tile{display:block;max-width:420px;color:#15294f;text-decoration:none;font-family:'Schibsted Grotesk',sans-serif} .ds-tm{display:block;aspect-ratio:var(--ratio,16/9);background:#15294f} .ds-tt{display:block;margin-top:12px;font:600 clamp(1.1875rem,1.5vw,1.375rem)/1.15 Newsreader,Georgia,serif} .ds-tt svg{display:inline-block;width:.8em;height:.8em;margin-left:.3em;vertical-align:-.04em;color:#1d5fa8;transition:translate 180ms cubic-bezier(0.16,1,0.3,1)} .ds-tile:hover .ds-tt{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em} .ds-tile:hover .ds-tt svg{translate:2px -2px} .ds-tc{display:block;font-size:.9375rem;color:#3a4b6b} .ds-tile:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-pressed",
+      "description": "Square aria-pressed toggles; pressed in ink, unpressed hover celeste wash.",
+      "html": "<div class=\"ds-filters\"><button aria-pressed=\"true\">Todo</button><button aria-pressed=\"false\">Periodismo</button><button aria-pressed=\"false\">Locución</button></div>",
+      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:8px} .ds-filters button{height:42px;padding:0 16px;border:1.5px solid #15294f;border-radius:0;background:#fffcf5;color:#15294f;font:700 .9375rem/1 'Schibsted Grotesk',sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-filters button[aria-pressed=true]{background:#15294f;color:#fffcf5} .ds-filters button[aria-pressed=false]:hover{background:#e3f1fb} .ds-filters button:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;}"
+    },
+    {
+      "name": "Brief Field and Type Tiles",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Ink-bordered square field and square radio tiles; selected tile celeste wash.",
+      "html": "<div class=\"ds-form\"><div class=\"ds-types\"><label class=\"ds-type\"><input type=\"radio\" name=\"t\" checked> Periodismo y coberturas</label><label class=\"ds-type\"><input type=\"radio\" name=\"t\"> Locución y voz comercial</label></div><label class=\"ds-label\" for=\"ds-n\">Nombre</label><input class=\"ds-input\" id=\"ds-n\"></div>",
+      "css": ".ds-form{display:grid;gap:8px;max-width:640px;color:#15294f;font:400 1.0625rem/1.55 'Schibsted Grotesk',sans-serif} .ds-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px} .ds-type{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1.5px solid #15294f;font-weight:500;line-height:1.25;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)} .ds-type:hover{background:#f6f1e6} .ds-type:has(input:checked){background:#e3f1fb;font-weight:700} .ds-type:has(input:focus-visible){outline:2.5px solid #1d5fa8;outline-offset:2px} .ds-type input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid #15294f;border-radius:0;background:#fffcf5} .ds-type input:checked{background:#15294f;box-shadow:inset 0 0 0 3px #fffcf5} .ds-type input:focus-visible{outline:none} .ds-label{font-weight:700;font-size:1rem} .ds-input{min-height:52px;padding:12px 14px;border:1.5px solid #15294f;border-radius:0;background:#fffcf5;color:#15294f;font:inherit} .ds-input:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:2px}"
+    },
+    {
+      "name": "Contact Band",
+      "kind": "custom",
+      "refersTo": "contact-band",
+      "description": "The celeste close of every page: head, the email as the largest italic line, actions.",
+      "html": "<section class=\"ds-band\"><p class=\"ds-bh\">¿Lo hacemos juntos?</p><a class=\"ds-mail\" href=\"#\">rociodevoces.contenido@gmail.com</a><div><a class=\"ds-b1\" href=\"#\">Contame tu idea</a> <a class=\"ds-b2\" href=\"#\">Copiar mail</a></div></section>",
+      "css": ".ds-band{padding:clamp(48px,6vw,96px) 32px;background:#5cb3e8;color:#15294f;font-family:'Schibsted Grotesk',sans-serif} .ds-bh{margin:0;font:600 clamp(2.25rem,5.4vw,5rem)/1 Newsreader,Georgia,serif;letter-spacing:-.02em} .ds-mail{display:inline-block;margin:32px 0 28px;font:italic 500 clamp(1.75rem,5.6vw,5.25rem)/1.04 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#15294f;text-decoration:underline 2px;text-underline-offset:.14em;text-decoration-color:rgb(21 41 79 / .35);transition:text-decoration-color 200ms cubic-bezier(0.16,1,0.3,1)} .ds-mail:hover{text-decoration-color:#15294f} .ds-b1,.ds-b2{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border:1.5px solid #15294f;border-radius:0;color:#15294f;font:700 1.0625rem/1 'Schibsted Grotesk',sans-serif;text-decoration:none;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1),translate 120ms cubic-bezier(0.16,1,0.3,1);} .ds-b1{background:#f6b92b} .ds-b1:hover{background:#fffcf5} .ds-b2{background:#fffcf5} .ds-b2:hover{background:#15294f;color:#fffcf5} .ds-band a:focus-visible{outline:2.5px solid #1d5fa8;outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El zócalo y el índice",
+    "overview": "The site opens like a broadcast and reads like a publication. The cover is her stage photograph, full screen and in real colour, with the brand set in a lower third the way a channel names its host on air: a celeste slab with \"Rocío de Voces\" and her italic tagline, and under it an ink strip of four concept links. Every page after the cover is flat white paper, azul marino ink, and a ruled index of real work that plays where it sits.\n\nThe world is Argentine without being a flag. Celeste is laid down as whole fields (the cover slab, an area's highlight band, the portrait panel, the done panel and the contact band that closes every page). Deep flag blue marks links, categories and italics. Sol de Mayo gold appears only where something can be pressed or is sounding. Structure comes from a 7/5 column split, hairlines, 1.5px ink rules and the contrast between a news serif and a newsroom grotesk. Density is calm; sections breathe with a large gap and are separated by rules, never by cards or shadows.\n\nThis system replaces the retired \"La Pegatina\" poster wall. Tilts, halftone prints, pasted papers, fibre textures, stickers and repeated posters are rejected by the client (2026-11-05) and do not return. Red or coral as an accent is rejected outright. Motion is quiet: the lower third wipes in once on arrival, state changes are short ease-outs, and nothing moves on its own except an optional silent cover loop that stops for reduced motion.",
+    "keyCharacteristics": [
+      "Full-screen cover photo in real colour, no scrim and no tint, with a celeste lower third (zócalo) and an ink concept strip.",
+      "Flat paper ground (#fffcf5) with azul marino ink; no shadows, no radius, no textures, no tilts. No pure white anywhere.",
+      "Celeste only as whole fields; celeste wash only as the tint of what is selected or playing.",
+      "Gold only on actions, hover rules and the play square of what is sounding.",
+      "Ruled index rows as the core reusable pattern: demos, areas, outlets and notes are all rows on the same grid.",
+      "Real pieces at their own proportions; video and YouTube play in place inside their tile.",
+      "Newsreader 600 for headlines in sentence case, Newsreader italic for her voice, Schibsted Grotesk for everything plain."
+    ],
+    "rules": [
+      {
+        "name": "The No Red Rule",
+        "body": "No red, coral or warm-brown accent anywhere: not for actions, not for live state, not for errors. Gold is the only warm voice; errors speak in ink weight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Celeste Field Rule",
+        "body": "Celeste is laid down as a field (a slab, a band, a panel), never sprinkled as small text or decoration over paper. The pull-quote rule is the single thin exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Means Press Rule",
+        "body": "Sol de Mayo marks what can be pressed, what a hover points at, or what is sounding. Never a panel, a headline colour or ornament.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Marks Here Rule",
+        "body": "The current page is marked in ink: a 2px ink rule under the masthead link plus weight 700; in the phone menu, a 2px underline in the link's own colour. Never in gold.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Pure White Rule",
+        "body": "Paper is #fffcf5. No #fff surface, text or border anywhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every headline is sentence case in Newsreader 600. No uppercase display, no tracked-out caps labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Italic Is Her Voice Rule",
+        "body": "Newsreader italic is reserved for what reads as her speaking or naming: the \"de\" of the brand, the tagline, her sign-off, quotes, categories, the email. Never italicise plain information.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Nothing sits above a title. Where pieces from several areas mix, the area name joins the credits line under the title.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Every duration and play position uses tabular figures so lengths align down the index.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "No drop shadow, offset shadow, blur or glass. If something needs to stand forward, give it a field colour or a rule.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Radius is 0 everywhere. No pills, no rounded cards, no circular avatars.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Straight Page Rule",
+        "body": "Nothing tilts, nothing is pasted, nothing carries a texture. The retired poster wall does not come back in pieces.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do set every page on paper (#fffcf5) with ink (#15294f) text, and separate sections with 1.5px ink rules and 1px hairlines.",
+      "Do open with her photograph full bleed in real colour and the brand in the celeste lower third, with the ink concept strip beneath.",
+      "Do let celeste occupy whole fields only: the cover slab, the highlight band, the portrait panel, the done panel and the contact band.",
+      "Do make every primary action a gold button with a 1.5px ink border that turns paper on hover.",
+      "Do mark the current page in ink (2px rule and weight 700), never in gold.",
+      "Do show real pieces at their own aspect ratio and let video and YouTube play inside their tile.",
+      "Do build new lists (news, press, appearances, courses) from the index row, with tabular figures for times and dates.",
+      "Do size a work grid to its count: one piece beside its heading, two in two columns, more in three.",
+      "Do keep motion to short ease-outs (cubic-bezier(0.16, 1, 0.3, 1), 120 to 260ms) on state, one wipe on arrival, and honour reduced motion."
+    ],
+    "donts": [
+      "Don't use red, coral or any warm-brown accent, for any purpose.",
+      "Don't put a scrim, gradient, duotone or tint over her photographs, or rotate, dot or mask them.",
+      "Don't add shadows, rounded corners, textures, grain, halftone, tilts or pasted-paper effects.",
+      "Don't use gold as a panel, headline colour, current-page marker or decoration.",
+      "Don't use #fff anywhere; paper is #fffcf5.",
+      "Don't set headlines in uppercase or put eyebrow labels above titles.",
+      "Don't embed generic third-party audio players or wrap work in cards.",
+      "Don't enlarge the die-cut portrait beyond its panel: the PNG carries a baked white outline. Ask the client for an un-outlined cut-out (and vector logos) before using either larger."
+    ]
+  }
+}

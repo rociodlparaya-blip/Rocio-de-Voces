@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: the cover photo as stored in Sanity (image-7f7127dcb739263b03ca79ec25094bc8e43f22d9-1365x2048-jpg), unedited. Her area (the old cut-out's area less 3px of its baked edge, at cut-out scale, 2px feather) filled from its rim inward with the surrounding photo's colours (onion-peel averaging), softened inside the hole only (4px blur). Outside her area the pixels are the photo's own. Built by scripts/portada-capas.mjs. No generative edits.",
+  "createdAt": "2026-11-06T22:41:10.561Z"
+}

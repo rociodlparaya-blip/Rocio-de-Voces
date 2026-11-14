@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: derived from public/media/ (client's Drive photo). Person matte = intersection of rembg u2net_human_seg and isnet-general-use (u2net only for the Mundial thumbnail, clipped above its title), largest figure kept, 2px erosion, 1px feather, thin white #fffcf5 die-cut edge; colour pixels unchanged. No generative edits.",
+  "createdAt": "2026-10-29T20:37:18.981Z"
+}

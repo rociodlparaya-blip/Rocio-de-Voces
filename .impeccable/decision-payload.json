@@ -1,0 +1,58 @@
+{
+  "title": "Remodelación: estructura de la portada",
+  "question": "Misma paleta argentina y misma tipografía, ahora minimalista. Elegí cómo se organiza la página; la tirada sorteó estas tres.",
+  "options": [
+    {
+      "id": "indice",
+      "kind": "assigned",
+      "label": "Índice de trabajo",
+      "kicker": "THE ROLL",
+      "lineage": "el índice de un portfolio editorial",
+      "thesis": "Su trabajo es la portada: nombre, foto y una lista numerada de muestras que suenan ahí mismo.",
+      "palette": ["#fffcf5", "#5cb3e8", "#15294f", "#f6b92b", "#1d5fa8"],
+      "materials": ["papel blanco liso", "filetes finos en azul marino", "foto real a color"],
+      "viewport": "Izquierda: Rocío Araya en Newsreader grande, rol en itálica, una línea y Escribime. Derecha: su retrato. Debajo, índice 01–04 (Neutro, Rioplatense, Demo TV, Mundial 2026), cada fila se reproduce en el lugar.",
+      "risk": "Si las filas quedan chicas parece una lista de archivos; las muestras tienen que tener escala y aire.",
+      "raised": [
+        {"from": "Plate section de anuario", "raise": "Cada muestra lleva su línea de créditos sobre un filete fino: lugar, formato y duración."},
+        {"from": "Feed vertical", "raise": "En el celular, la muestra siguiente siempre asoma al pie de la actual."},
+        {"from": "Specimen tipográfico", "raise": "Jerarquía solo por contraste de escala de Newsreader, sin ornamentos."},
+        {"from": "Borde de nube iridiscente", "raise": "El color vive en filetes y en el estado activo; el campo de texto queda limpio."}
+      ],
+      "html": ".impeccable/mocks/decision/indice.html"
+    },
+    {
+      "id": "al-aire",
+      "kind": "dealt",
+      "label": "Al aire",
+      "lineage": "la pantalla de TV con zócalo",
+      "thesis": "La portada es una pantalla 16:9 con su demo de conducción y un zócalo limpio con su nombre.",
+      "palette": ["#fffcf5", "#15294f", "#1d5fa8", "#5cb3e8", "#f6b92b"],
+      "materials": ["cuadro de video 16:9", "zócalo azul bandera", "papel blanco"],
+      "viewport": "Un cuadro de video casi a todo el ancho, con zócalo azul que dice Rocío Araya / Periodista, locutora y host, y dentro del zócalo los botones Escuchá mi voz y Escribime.",
+      "risk": "Depende de que el poster del video se vea muy bien; la voz queda un paso atrás de la imagen.",
+      "html": ".impeccable/mocks/decision/al-aire.html"
+    },
+    {
+      "id": "tres-puertas",
+      "kind": "dealt",
+      "label": "Tres puertas",
+      "lineage": "el sumario de una revista",
+      "thesis": "Arriba quién es; abajo, en la misma pantalla, tres columnas tipográficas: conduzco, cubro, pongo la voz, cada una con su muestra.",
+      "palette": ["#fffcf5", "#5cb3e8", "#15294f", "#f6b92b", "#f6ab7e"],
+      "materials": ["columnas separadas por filetes", "títulos grandes en serif", "una muestra por columna"],
+      "viewport": "Franja superior: nombre, rol, retrato chico y Escribime. Debajo, tres columnas sin tarjetas, divididas por filetes, cada una con título, una línea y su muestra (video, foto Mundial, reproductor).",
+      "risk": "Tres columnas iguales pueden leerse como la plantilla de tres tarjetas si los títulos no tienen peso.",
+      "html": ".impeccable/mocks/decision/tres-puertas.html"
+    },
+    {"id": "ch-annual", "kind": "challenger", "catalogId": "design-annual-s-plate-section", "label": "Plate section de anuario", "verdict": "declined", "lineage": "anuarios de diseño", "thesis": "Láminas de trabajo con cruces de registro.", "palette": ["#f5f4f6", "#16181a", "#dcddf3"], "materials": ["papel estucado", "filetes"], "viewport": "Láminas en grilla de 12.", "case": "Pide una sola grotesca y sin itálica: rompe la tipografía fijada.", "risk": "Frío para una comunicadora.", "kept": "Créditos con filete fino en cada muestra."},
+    {"id": "ch-feed", "kind": "challenger", "catalogId": "pop-culture-shelf-vertical-video-feed-surface", "label": "Feed vertical", "verdict": "declined", "lineage": "reels", "thesis": "Una muestra por pantalla, snap vertical.", "palette": ["#000000", "#ffffff"], "materials": ["video a sangre"], "viewport": "Una pieza a pantalla completa.", "case": "Esconde el contacto y no sirve en escritorio para agencias.", "risk": "Parece Instagram, no un sitio profesional.", "kept": "La siguiente muestra asoma en el celular."},
+    {"id": "ch-specimen", "kind": "challenger", "catalogId": "variable-font-specimen", "label": "Specimen tipográfico", "verdict": "declined", "lineage": "fundiciones", "thesis": "La letra como protagonista.", "palette": ["#fafafa", "#111111"], "materials": ["papel liso"], "viewport": "Una letra gigante.", "case": "No muestra su trabajo.", "risk": "Ejercicio de forma.", "kept": "Jerarquía solo por escala."},
+    {"id": "ch-cloud", "kind": "challenger", "catalogId": "clouds-storms-auroras-iridescent-cloud-edge", "label": "Borde de nube iridiscente", "verdict": "declined", "lineage": "fenómenos ópticos", "thesis": "Color solo en el borde.", "palette": ["#ffffff", "#5a6470"], "materials": ["blanco nube"], "viewport": "Campo blanco con borde de color.", "case": "Sin vínculo con su mundo.", "risk": "Abstracto.", "kept": "Color en filetes y estado activo."},
+    {"id": "ch-jacquard", "kind": "challenger", "catalogId": "textiles-weave-drape-fashion-jacquard-punched-brocade", "label": "Brocado jacquard", "verdict": "declined", "lineage": "telares", "thesis": "Patrón tejido por instrucciones.", "palette": ["#141c3a", "#c9a227"], "materials": ["seda"], "viewport": "Un motivo dorado sobre azul noche.", "case": "Ornamental: contradice el pedido minimalista.", "risk": "Recargado.", "kept": "Una sola fila activa a la vez."},
+    {"id": "ch-segment", "kind": "challenger", "catalogId": "signals-instruments-seven-segment-alarm-clock", "label": "Display de 7 segmentos", "verdict": "declined", "lineage": "relojes y tableros", "thesis": "Todo en dígitos de LED.", "palette": ["#111111", "#e0262b"], "materials": ["LED"], "viewport": "Dígitos rojos.", "case": "Rojo y nocturno: fuera de su paleta.", "risk": "Gimmick.", "kept": "Duraciones en cifras fijas."}
+  ],
+  "reroll": true,
+  "buildPath": {"value": "code", "toggle": false},
+  "steer": true
+}

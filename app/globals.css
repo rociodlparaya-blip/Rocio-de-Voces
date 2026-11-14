@@ -1,26 +1,6694 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Rocío de Voces — a minimalist editorial site in Argentina's colours.
+   Flat white paper, azul marino ink, hairline rules. Celeste owns whole fields
+   (the lower third on the cover, the highlight band, the contact band); deep flag blue
+   marks categories and links; Sol de Mayo gold only on actions and on what is sounding.
+   ------------------------------------------------------------------ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #fffcf5;
+  --paper-deep: #f6f1e6;
+  --celeste: #5cb3e8;
+  --celeste-wash: #e3f1fb;
+  --azul: #1d5fa8;
+  --sol: #f6b92b;
+  --durazno: #f4a27c;
+
+  --ink: #15294f;
+  /* The night studio: the field the service chapters sit in, and the light type printed on it. */
+  --noche: #0c1a37;
+  --luz: #fffcf5;
+  --ink-soft: #3a4b6b;
+  --ink-faint: #8f9bb3;
+  --rule: rgb(21 41 79 / 0.16);
+  --rule-strong: var(--ink);
+
+  --gutter: clamp(20px, 4.4vw, 72px);
+  --max: 1360px;
+  --col-gap: clamp(32px, 5vw, 80px);
+  --section-gap: clamp(96px, 11vw, 176px);
+  --head-top: clamp(40px, 6vw, 96px);
+  --nav-h: 68px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Type scale: six fluid steps carry every heading and reading size outside the cover. */
+  --fs-h2: clamp(2.5rem, 5vw, 4.5rem);
+  --fs-h3: clamp(2rem, 3.6vw, 3.25rem);
+  --fs-sub: clamp(1.5rem, 2.3vw, 2.125rem);
+  --fs-title: clamp(1.25rem, 1.8vw, 1.625rem);
+  --fs-lede: clamp(1.125rem, 1.45vw, 1.3125rem);
+  --fs-body: clamp(1.0625rem, 1.3vw, 1.25rem);
+  /* Figures: loud colours from outside the paper palette, for flat shapes only (see figura.tsx). */
+  --fig-rosa: #ff5fa8;
+  --fig-lima: #b9ee3c;
+  --fig-menta: #2fdcb2;
+  --fig-sol: var(--sol);
+  --fig-celeste: var(--celeste);
+  /* Motion tokens: state changes (hover, selected) and the press of a control. */
+  --t-state: 160ms;
+  --t-press: 120ms;
+
+  --font-sans: var(--font-schibsted), "Schibsted Grotesk", sans-serif;
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-celeste: var(--celeste);
+  --color-azul: var(--azul);
+  --color-sol: var(--sol);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Base and browser surfaces ---------- */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  scrollbar-color: var(--ink-faint) var(--paper);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  caret-color: var(--azul);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--sol);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--azul);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 100;
+  background: var(--sol);
+  color: var(--ink);
+  padding: 12px 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 10px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The page column every block sits in. */
+.block,
+.page-head,
+.area-head,
+.presenta,
+.sobre,
+.service,
+.brands-line,
+.contact-grid,
+.pie {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.block {
+  margin-top: var(--section-gap);
+}
+
+.block--tight {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.lede {
+  max-width: 44ch;
+  font-size: var(--fs-lede);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.empty {
+  max-width: 48ch;
+  font-size: var(--fs-lede);
+  color: var(--ink-soft);
+  padding-block: 8px 24px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 1.0625rem/1 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    translate 120ms var(--ease-out);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn:active {
+  translate: 0 1px;
+}
+
+.btn--primary {
+  background: var(--sol);
+}
+
+.btn--primary:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--small {
+  height: 42px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+}
+
+.btn--wide {
+  min-width: 260px;
+}
+
+.link-arrow {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--azul);
+  text-decoration: underline;
+  text-decoration-color: rgb(29 95 168 / 0.35);
+  transition: text-decoration-color 180ms var(--ease-out);
+}
+
+.link-arrow svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: translate 180ms var(--ease-out);
+}
+
+.link-arrow:hover {
+  text-decoration-color: currentColor;
+}
+
+.link-arrow:hover svg {
+  translate: 2px -2px;
+}
+
+.link-arrow--back:hover svg {
+  translate: -3px 0;
+}
+
+/* ---------- Masthead ---------- */
+
+/* A paper masthead that belongs to the page: at the top it runs straight into the paper of the
+   cover's torn corner, and a hairline only draws in once the page scrolls under it. Her mark and
+   the brand on the left, the pages centred, language and the gold call on the right. */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+@supports (animation-timeline: scroll()) {
+  .nav {
+    animation: nav-rule linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 64px;
+  }
+}
+
+@keyframes nav-rule {
+  from {
+    border-bottom-color: transparent;
+  }
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  height: var(--nav-h);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.wordmark,
+.nav-end {
+  flex: 1 1 0;
+}
+
+/* The lockup: her "RA" isotipo, then the brand set in her type. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: max-content;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark-mark {
+  flex: none;
+  width: auto;
+  height: 44px;
+  transition: rotate 420ms var(--ease-out);
+}
+
+/* the sun turns a little toward you */
+.wordmark:hover .wordmark-mark {
+  rotate: -6deg;
+}
+
+.wordmark-text {
+  padding-left: 12px;
+  border-left: 1px solid var(--rule);
+  line-height: 44px;
+}
+
+.wordmark em {
+  font-weight: 400;
+  color: var(--azul);
+}
+
+.nav-links ul {
+  display: flex;
+  gap: clamp(20px, 2.4vw, 36px);
+}
+
+.nav-links a {
+  display: block;
+  padding: 8px 0;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(var(--sol), var(--sol)) left calc(100% - 2px) / 0 2px no-repeat;
+  transition:
+    background-size 220ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.nav-links a:hover {
+  background-size: 100% 2px;
+}
+
+/* Where you are is marked in ink; gold stays for pointing at something. */
+.nav-links a[aria-current="page"] {
+  font-weight: 700;
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-size: 100% 2px;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+/* ES / EN as two quiet words: the one you are reading in is ink and ruled under. */
+.lang {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.lang a {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  min-width: 32px;
+  padding: 0 4px;
+  color: var(--ink-soft);
+  font: 600 0.8125rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
+
+.lang a + a {
+  position: relative;
+  margin-left: 6px;
+}
+
+.lang a + a::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 11px;
+  bottom: 11px;
+  border-left: 1px solid var(--rule);
+}
+
+.lang a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--celeste);
+}
+
+.lang a:not([aria-current="true"]):hover {
+  color: var(--ink);
+}
+
+.nav-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 180ms var(--ease-out);
+}
+
+.nav-cta:hover svg {
+  translate: 3px 0;
+}
+
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.9375rem/1 var(--font-sans);
+  cursor: pointer;
+}
+
+.menu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.menu-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The phone menu: a full sheet of paper with the contents in her serif. */
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu::backdrop {
+  background: var(--paper);
+}
+
+.menu[open] {
+  animation: sheet 260ms var(--ease-out);
+}
+
+@keyframes sheet {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+.menu-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 var(--gutter) 28px;
+}
+
+.menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.menu-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.menu-links {
+  margin-top: 8px;
+}
+
+.menu-links > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-links > li > a {
+  display: block;
+  padding: 12px 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.menu-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.menu-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  padding-bottom: 14px;
+}
+
+.menu-sub a {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.375rem;
+  color: var(--azul);
+  text-decoration: none;
+}
+
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+/* ---------- Cover: her at work as a magazine cover, its top-left corner torn off ---------- */
+
+/* The section is the paper page under the cover; the brand sits on it where the corner is gone. */
+.portada {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: calc(100svh - var(--nav-h));
+  min-height: 560px;
+  max-height: 1100px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* The cover sheet: a soft shadow on the page, the paper's white core along the tear, then the
+   photo. All three are cut by the same tear (rasgado.ts), the core and shadow a few px wider. */
+.portada-hoja,
+.portada-photo,
+.portada-fleco,
+.portada-sombra,
+.portada-sombra > div {
+  position: absolute;
+  inset: 0;
+}
+
+.portada-photo {
+  clip-path: var(--tear-photo);
+  background: var(--ink);
+}
+
+.portada-fleco {
+  clip-path: var(--tear-fringe);
+  background: var(--paper);
+}
+
+/* The cover's edge lifts off the page: a tight contact shadow right at the tear, and a wide soft
+   one that spreads out over the paper underneath. */
+.portada-sombra {
+  translate: -1px 1px;
+  filter: blur(3px);
+  opacity: 0.42;
+}
+
+.portada-sombra--amplia {
+  translate: -6px 5px;
+  filter: blur(16px);
+  opacity: 0.3;
+}
+
+.portada-sombra > div {
+  clip-path: var(--tear-fringe);
+  background: var(--ink);
+}
+
+.portada-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The cover in depth: one stage in the photo's own proportion, placed the way object-fit: cover
+   would place it on her focal point, 4% larger so the background can drift without showing an edge.
+   Every layer fills the stage, so the photo, her figure and her outline stay registered. */
+
+.portada--capas .portada-photo {
+  container-type: size;
+}
+
+.portada-stage {
+  --w: calc(max(100cqw, 100cqh * var(--ratio)) * 1.04);
+  --h: calc(var(--w) / var(--ratio));
+  position: absolute;
+  left: calc((100cqw - var(--w)) * var(--fx));
+  top: calc((100cqh - var(--h)) * var(--fy));
+  width: var(--w);
+  height: var(--h);
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+}
+
+/* The cut layers only show once the cover scrolls (see the focus pull); at rest the photo itself shows. */
+.capa-img {
+  object-fit: cover;
+  opacity: 0;
+}
+
+/* Her outline in light: a line that stays around her, drawn on arrival by a short bright head
+   with a fainter trail. */
+.contorno {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.contorno use {
+  fill: none;
+  stroke: var(--paper);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contorno-trazo {
+  stroke-width: 4px;
+  opacity: 0.9;
+}
+
+.contorno-estela,
+.contorno-luz {
+  stroke-dasharray: var(--len) 2;
+  stroke-dashoffset: var(--len);
+}
+
+.contorno-estela {
+  --len: 0.32;
+  stroke-width: 4px;
+  opacity: 0.7;
+}
+
+.contorno-luz {
+  --len: 0.07;
+  stroke-width: 6px;
+}
+
+/* The brand on the page under the torn corner, centred on the paper the tear leaves: the corner is
+   widest at the top and narrows as it falls, so its centre sits high and left of the box. */
+.zocalo {
+  position: absolute;
+  z-index: 1;
+  left: 21%;
+  top: 26%;
+  translate: -50% -50%;
+  width: max-content;
+  max-width: 40%;
+  text-align: center;
+}
+
+.zocalo h1 {
+  font-size: clamp(3rem, 5.6vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.zocalo h1 em {
+  font-weight: 400;
+}
+
+.zocalo-tagline {
+  max-width: 22ch;
+  margin: clamp(10px, 1.2vw, 18px) auto 0;
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.zocalo-concepts {
+  width: max-content;
+  max-width: 100%;
+  margin: clamp(24px, 4svh, 40px) auto 0;
+  padding: 0 clamp(4px, 0.6vw, 8px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.zocalo-concepts ul {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  padding: 4px 0;
+}
+
+.zocalo-concepts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 clamp(12px, 1.4vw, 20px);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  background: linear-gradient(var(--sol), var(--sol)) left calc(100% - 12px) / 0 2px no-repeat;
+  background-origin: content-box;
+  transition: background-size 220ms var(--ease-out);
+}
+
+.zocalo-concepts a svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 180ms var(--ease-out);
+}
+
+.zocalo-concepts a:hover {
+  background-size: calc(100% - 24px) 2px;
+}
+
+.zocalo-concepts a:hover svg {
+  translate: 3px 0;
+}
+
+/* On air: a full-width news ticker over the foot of the cover, a fixed celeste label and the media
+   she has worked in sliding by on an ink strip. The list comes from the panel (Medios). */
+.al-aire {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: clamp(20px, 4svh, 40px);
+  display: flex;
+  align-items: stretch;
+  height: 48px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.al-aire-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0 18px 0 var(--gutter);
+  background: var(--celeste);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.al-aire-cinta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.al-aire-pista {
+  display: flex;
+  width: max-content;
+}
+
+.al-aire-pista ul {
+  display: flex;
+  flex: none;
+}
+
+.al-aire-pista li {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.al-aire-pista li::after {
+  content: "·";
+  margin: 0 18px;
+  color: var(--celeste);
+}
+
+.al-aire-pausa {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  border-left: 1px solid rgb(255 252 245 / 0.18);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.al-aire-pausa:hover {
+  background: rgb(255 252 245 / 0.1);
+}
+
+.al-aire-pausa:focus-visible {
+  outline: 2px solid var(--sol);
+  outline-offset: -4px;
+}
+
+.al-aire-pausa svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .al-aire-pista {
+    animation: ticker 70s linear infinite;
+  }
+
+  .al-aire:hover .al-aire-pista,
+  .al-aire.is-paused .al-aire-pista {
+    animation-play-state: paused;
+  }
+}
+
+/* with less motion the strip stands still, so the pause has nothing to do */
+@media (prefers-reduced-motion: reduce) {
+  .al-aire-pausa {
+    display: none;
+  }
+}
+
+@keyframes ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* ---------- Presentation: her, through a TV camera's viewfinder ---------- */
+
+.presenta {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--col-gap);
+  align-items: center;
+  margin-top: var(--section-gap);
+}
+
+/* The finder: corner marks round the whole section, REC and timecode along the top, the audio
+   meter and her two languages along the foot. Content sits inside its safe area. */
+.encuadre {
+  --c: clamp(22px, 2.6vw, 40px);
+  --hud: clamp(12px, 1.4vw, 20px);
+  position: relative;
+  padding: clamp(64px, 7vw, 104px) clamp(24px, 5vw, 88px);
+}
+
+.encuadre-visor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink-soft);
+  font: 600 0.75rem/1 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.encuadre-esquina {
+  position: absolute;
+  width: var(--c);
+  height: var(--c);
+  border: 0 solid var(--ink);
+}
+
+.encuadre-esquina--ai {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.encuadre-esquina--ad {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.encuadre-esquina--bi {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.encuadre-esquina--bd {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.encuadre-rec,
+.encuadre-tc,
+.encuadre-audio,
+.encuadre-idiomas {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.encuadre-rec,
+.encuadre-tc {
+  top: var(--hud);
+}
+
+.encuadre-audio,
+.encuadre-idiomas {
+  bottom: var(--hud);
+}
+
+.encuadre-rec,
+.encuadre-audio {
+  left: calc(var(--c) + var(--hud));
+}
+
+.encuadre-tc,
+.encuadre-idiomas {
+  right: calc(var(--c) + var(--hud));
+}
+
+.encuadre-rec {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.encuadre-rec::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--azul);
+}
+
+.encuadre-tc {
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.encuadre-vumetro {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.encuadre-vumetro i {
+  width: 3px;
+  height: 100%;
+  background: var(--azul);
+  transform-origin: bottom;
+  scale: 1 calc(0.35 + 0.1 * var(--i));
+}
+
+.encuadre-idiomas b {
+  padding: 3px 5px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.presenta-title {
+  margin-bottom: clamp(16px, 2vw, 24px);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.statement {
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+/* Her five ways of communicating, as a ruled strip of drawn pictograms. */
+.facetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(18px, 2.4vw, 36px);
+  margin: clamp(28px, 3vw, 40px) 0 clamp(6px, 1vw, 12px);
+  padding: 14px 0;
+  border-block: 1px solid var(--rule);
+}
+
+.faceta a {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: color 180ms var(--ease-out);
+}
+
+.faceta svg {
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+  transition: translate 220ms var(--ease-out);
+}
+
+.faceta path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.faceta a:hover {
+  color: var(--azul);
+}
+
+.faceta a:hover svg {
+  translate: 0 -3px;
+}
+
+.presenta-body {
+  margin-top: 22px;
+  max-width: 56ch;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+
+/* Her sign-off reads in her own voice. */
+.presenta-copy .presenta-body:last-of-type {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-title);
+  line-height: 1.2;
+  color: var(--azul);
+}
+
+.presenta-media {
+  position: relative;
+  aspect-ratio: 960 / 1362;
+  max-height: 720px;
+  overflow: hidden;
+}
+
+/* Arrival: when the section first comes into view the finder closes in on her and starts
+   recording, and her five pictograms draw themselves in one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .encuadre-esquina {
+    transition:
+      translate 900ms var(--ease-out),
+      opacity 400ms var(--ease-out);
+  }
+
+  .encuadre:not(.is-live) .encuadre-esquina {
+    opacity: 0;
+  }
+
+  .encuadre:not(.is-live) .encuadre-esquina--ai {
+    translate: -18px -18px;
+  }
+
+  .encuadre:not(.is-live) .encuadre-esquina--ad {
+    translate: 18px -18px;
+  }
+
+  .encuadre:not(.is-live) .encuadre-esquina--bi {
+    translate: -18px 18px;
+  }
+
+  .encuadre:not(.is-live) .encuadre-esquina--bd {
+    translate: 18px 18px;
+  }
+
+  .encuadre-rec,
+  .encuadre-tc,
+  .encuadre-audio,
+  .encuadre-idiomas {
+    transition: opacity 500ms var(--ease-out) 500ms;
+  }
+
+  .encuadre:not(.is-live) :is(.encuadre-rec, .encuadre-tc, .encuadre-audio, .encuadre-idiomas) {
+    opacity: 0;
+  }
+
+  .encuadre.is-live .encuadre-rec::before {
+    animation: rec 1.6s steps(1) 900ms infinite;
+  }
+
+  .encuadre.is-live .encuadre-vumetro i {
+    animation: vu calc(420ms + var(--i) * 70ms) ease-in-out calc(var(--i) * -130ms) infinite alternate;
+  }
+
+  .faceta path {
+    stroke-dasharray: 1 1;
+    transition:
+      stroke-dashoffset 1100ms var(--ease-out) calc(350ms + var(--i) * 160ms),
+      opacity 200ms linear calc(350ms + var(--i) * 160ms);
+  }
+
+  .encuadre:not(.is-live) .faceta path {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes rec {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes vu {
+  0% {
+    scale: 1 0.25;
+  }
+  45% {
+    scale: 1 0.9;
+  }
+  70% {
+    scale: 1 0.5;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+/* ---------- Section heads and list heads ---------- */
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px var(--col-gap);
+  align-items: end;
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+
+.section-head h2 {
+  font-size: var(--fs-h2);
+}
+
+.section-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.section-head-side p {
+  max-width: 34ch;
+  font-size: var(--fs-lede);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.list-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.list-top p {
+  color: var(--ink-soft);
+}
+
+.list-head {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sub);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.block > .list-head,
+.portfolio-demos > .list-head,
+.demo-group > .list-head,
+.equipment > .list-head,
+.area-services > .list-head,
+.contact-aside > .list-head {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.list-top .list-head {
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- Index rows: a row is its own player ---------- */
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 8.5rem minmax(0, 1.4fr) minmax(0, 2fr) 7.5rem;
+  grid-template-areas: "btn kind title credits len";
+  align-items: center;
+  column-gap: clamp(14px, 2vw, 28px);
+  min-height: 68px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--rule);
+  isolation: isolate;
+}
+
+.row:has(.row-link:focus-visible) {
+  outline: 2.5px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.row-link:focus-visible {
+  outline: none;
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * clamp(10px, 1.4vw, 20px));
+  background: var(--celeste-wash);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+  z-index: -1;
+}
+
+.row[data-playing="true"]::before {
+  opacity: 1;
+}
+
+.row:has(button, a):not([data-playing="true"]):hover::before {
+  opacity: 1;
+  background: var(--paper-deep);
+}
+
+.row-link {
+  display: contents;
+  text-decoration: none;
+}
+
+.row-btn {
+  grid-area: btn;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.row-btn svg {
+  width: 20px;
+  height: 20px;
+  transition: translate 180ms var(--ease-out);
+}
+
+.row[data-playing="true"] .row-btn {
+  background: var(--sol);
+  color: var(--ink);
+}
+
+.row:not([data-playing="true"]) .row-btn:hover {
+  background: var(--azul);
+}
+
+.row-btn--link {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.row-link:hover .row-btn--link {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.row-link:hover .row-btn--link svg {
+  translate: 2px -2px;
+}
+
+.row-kind {
+  grid-area: kind;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--azul);
+}
+
+.row-title {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.row-credits {
+  grid-area: credits;
+  position: relative;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.row-credits-text {
+  transition: opacity 200ms var(--ease-out);
+}
+
+.row-wave {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-out);
+}
+
+.row-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.row-wave rect {
+  fill: var(--ink-faint);
+  transition: fill 120ms linear;
+}
+
+.row-wave rect.on {
+  fill: var(--ink);
+}
+
+.row-wave input {
+  position: absolute;
+  inset: -8px 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.row-wave input:focus-visible {
+  opacity: 1;
+  outline: 2.5px solid var(--azul);
+  appearance: none;
+  background: transparent;
+}
+
+.row[data-current="true"] .row-credits-text {
+  opacity: 0;
+}
+
+.row[data-current="true"] .row-wave {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.row-len {
+  grid-area: len;
+  justify-self: end;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.row-link .row-len {
+  color: var(--azul);
+}
+
+/* Her areas as a contents page: the word large, one line, the two languages. */
+.row--area {
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.25fr) 5.5rem;
+  grid-template-areas: "btn title credits len";
+  min-height: clamp(88px, 8vw, 112px);
+}
+
+.row--area .row-title {
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.row--area .row-credits {
+  font-size: var(--fs-body);
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+.row--area .row-len {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.row--outlet {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) 9rem;
+  grid-template-areas: "title credits len";
+}
+
+
+
+.demo-group + .demo-group,
+.equipment {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* Under a category heading the row doesn't repeat the category (narrower screens already drop it). */
+@media (min-width: 1101px) {
+  .demo-group:has(> .list-head) .row {
+    grid-template-columns: 48px minmax(0, 1.4fr) minmax(0, 2fr) 7.5rem;
+    grid-template-areas: "btn title credits len";
+  }
+
+  .demo-group:has(> .list-head) .row-kind {
+    display: none;
+  }
+}
+
+.demo-group > .list-head {
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-title);
+  color: var(--azul);
+}
+
+.equipment p {
+  margin-top: 16px;
+  max-width: 60ch;
+}
+
+/* ---------- Work tiles: real pieces at their own proportions ---------- */
+
+.tile {
+  margin: 0;
+}
+
+.tile-media {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ratio, 16 / 9);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile-media video,
+.tile-media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: var(--ink);
+}
+
+.tile-link {
+  display: block;
+  text-decoration: none;
+}
+
+.tile-link img {
+  transition: scale 500ms var(--ease-out);
+}
+
+.tile-link:hover img {
+  scale: 1.025;
+}
+
+.tile-play {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.tile-play svg {
+  width: 22px;
+  height: 22px;
+  transition: translate 180ms var(--ease-out);
+}
+
+.tile-play:hover {
+  background: var(--azul);
+}
+
+.tile-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tile-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tile-close:hover {
+  background: var(--sol);
+}
+
+.tile-caption {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+  font-size: inherit;
+  font-weight: inherit;
+  color: var(--ink);
+}
+
+.tile-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-lede);
+  line-height: 1.15;
+}
+
+/* A link tile's arrow sits after its title, in the link blue. */
+.tile-title svg {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.3em;
+  vertical-align: -0.04em;
+  color: var(--azul);
+  transition: translate 180ms var(--ease-out);
+}
+
+.tile-link:hover .tile-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.16em;
+}
+
+.tile-link:hover .tile-title svg {
+  translate: 2px -2px;
+}
+
+.tile-credits {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* ---------- Mirá mi trabajo: the cinema strip ---------- */
+
+.cine {
+  --cine-h: clamp(300px, 52svh, 580px);
+  --cine-side: 0.84;
+}
+
+.cine-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 40px;
+}
+
+.cine-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.cine-lede {
+  margin-top: 14px;
+  max-width: 44ch;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* Where you are: the piece on air big in the serif, the total quiet. */
+.cine-count {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1;
+  color: var(--ink-soft);
+  letter-spacing: -0.01em;
+}
+
+.cine-count strong {
+  font-weight: 600;
+  font-size: 1.9em;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+
+/* The stage runs edge to edge; the piece on air sits in the centre. */
+.cine-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 28px);
+  height: var(--cine-h);
+  margin: clamp(28px, 3.5vw, 48px) calc(50% - 50vw) 0;
+  padding-inline: var(--pad-start, var(--gutter)) var(--pad-end, var(--gutter));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.cine-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cine-track[data-dragging] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.cine-track[data-dragging] * {
+  pointer-events: none;
+}
+
+.cine-track:focus-visible {
+  outline-offset: -3px;
+}
+
+.cine-item {
+  flex: none;
+  width: min(calc(var(--cine-h) * var(--ratio)), 86vw);
+  scroll-snap-align: center;
+}
+
+.cine-item .tile-media {
+  max-height: var(--cine-h);
+  scale: var(--cine-side);
+  transition: scale 620ms var(--ease-out);
+}
+
+.cine-item[data-active="true"] .tile-media {
+  scale: 1;
+}
+
+.cine-item[data-active="false"] {
+  cursor: pointer;
+}
+
+/* The lower third names the piece on air; the tile's own caption stays out of the way. */
+.cine-item .tile-caption {
+  display: none;
+}
+
+.cine-item[data-active="false"] .tile-play {
+  pointer-events: none;
+}
+
+.cine-zocalo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(18px, 2vw, 26px);
+  min-height: 64px;
+}
+
+/* A TV lower third: the area on a celeste label, the title and credits on an ink strip. */
+.cine-zocalo {
+  display: flex;
+  align-items: stretch;
+  max-width: min(100%, 760px);
+  animation: zocalo-in 520ms var(--ease-out) both;
+}
+
+.cine-zocalo-kind {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--celeste);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.cine-zocalo-body {
+  display: grid;
+  gap: 2px;
+  padding: 10px 20px 11px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cine-zocalo-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  line-height: 1.15;
+}
+
+.cine-zocalo-title svg {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 6px;
+  color: var(--celeste);
+}
+
+.cine-zocalo-credits {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: rgb(255 252 245 / 0.78);
+}
+
+@keyframes zocalo-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-zocalo {
+    animation: none;
+  }
+
+  .cine-item .tile-media {
+    transition: none;
+  }
+}
+
+/* The foot: a progress line, the way to the full portfolio, the arrows. */
+.cine-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "bar link btns";
+  align-items: center;
+  gap: 18px 32px;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.cine-progress {
+  grid-area: bar;
+  position: relative;
+  height: 1.5px;
+  background: var(--rule);
+}
+
+.cine-progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+  transition: width 520ms var(--ease-out);
+}
+
+.cine-foot .link-arrow {
+  grid-area: link;
+}
+
+.cine-btns {
+  grid-area: btns;
+  display: flex;
+  gap: 8px;
+}
+
+/* Square arrow buttons (the cinema strip). */
+.reel-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+.reel-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.reel-btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.reel-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tile-grid {
+  columns: 3 280px;
+  column-gap: clamp(20px, 2.4vw, 36px);
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.tile-grid > li {
+  break-inside: avoid;
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+/* Two pieces fill two columns; a single piece stands at reading width. */
+.tile-grid[data-cols="2"] {
+  columns: 2 280px;
+}
+
+.tile-grid[data-cols="1"] {
+  columns: 1;
+  max-width: 760px;
+}
+
+.area-work-head .list-head {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.area-work-head .link-arrow {
+  margin-top: 16px;
+}
+
+.area-work--single {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 28px var(--col-gap);
+  align-items: start;
+}
+
+.area-work--single .tile-grid {
+  max-width: none;
+  margin-top: 0;
+}
+
+/* A piece featured in the celeste highlight reads in ink on the field; a vertical piece stays
+   within the screen's height instead of growing to the column's width. */
+.highlight-media--work {
+  display: flex;
+  justify-content: center;
+}
+
+.highlight-media--work .tile {
+  width: min(100%, calc(min(72svh, 680px) * var(--ratio, 1.7778)));
+}
+
+.highlight-media--work .tile-credits {
+  color: var(--ink);
+}
+
+/* ---------- Lists in her serif ---------- */
+
+.serif-list {
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.serif-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: 1.2;
+  break-inside: avoid;
+}
+
+.area-services > .serif-list {
+  border-top: 0;
+}
+
+.serif-list--cols {
+  columns: 2;
+  column-gap: var(--col-gap);
+}
+
+/* ---------- Brands teaser ---------- */
+
+/* Separated from Sobre mí by the section gap alone, like every other chapter; a rule and its padding
+   on top of the gap left a hole between the two. */
+.brands {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--col-gap);
+}
+
+.brands h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.brands .lede {
+  margin-top: 22px;
+}
+
+/* Without pieces the offer and its list split 7/5 as before. */
+.brands:not(.brands--piezas) .brands-lado {
+  display: contents;
+}
+
+/* With her pieces: the offer, the numbers and what it includes on one side; the pieces standing on
+   the other, the second set lower so the two read as a pair, not a grid. */
+.brands--piezas {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+}
+
+.brands-lado {
+  display: grid;
+  gap: clamp(32px, 3.6vw, 52px);
+}
+
+.brands-lado .brands-metrics {
+  margin-bottom: 0;
+}
+
+.brands-piezas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: start;
+}
+
+.brands-piezas[data-count="1"] {
+  grid-template-columns: minmax(0, 0.7fr);
+  justify-content: end;
+}
+
+.brands-piezas[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Each piece stays within the screen height at its own proportion. */
+.brands-piezas .tile {
+  width: min(100%, calc(min(56svh, 500px) * var(--ratio, 0.75)));
+}
+
+.brands-piezas > :nth-child(2) {
+  margin-top: clamp(48px, 7vw, 120px);
+}
+
+/* ---------- Instagram numbers (Marcas) ----------
+   Her Instagram, synced daily, as a small product dashboard in the grid language of "Últimas
+   noticias": one bordered grid split by 1px hairlines. Four figures on top, her audience below. On the
+   landing it runs the full width under the offer. */
+.brands > .ig {
+  grid-column: 1 / -1;
+}
+
+.ig-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 24px;
+  margin-bottom: 14px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.ig-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ig-source a {
+  color: var(--azul);
+  text-decoration: none;
+}
+
+.ig-source a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A live dot: the numbers are current, not typed in. */
+.ig-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--celeste);
+  box-shadow: 0 0 0 4px var(--celeste-wash);
+}
+
+.ig-grid {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+
+.ig-figures,
+.ig-audience {
+  display: grid;
+  gap: 1px;
+}
+
+.ig-figures {
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+}
+
+.ig[data-figures="3"] .ig-figures {
+  --n: 3;
+}
+
+.ig[data-figures="2"] .ig-figures {
+  --n: 2;
+}
+
+.ig[data-figures="1"] .ig-figures {
+  --n: 1;
+}
+
+.ig-audience {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.ig-audience > :only-child {
+  grid-column: 1 / -1;
+}
+
+.ig-cell {
+  padding: clamp(20px, 2.4vw, 32px);
+  background: var(--paper);
+}
+
+.ig-figure {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.ig-figure dt,
+.ig-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ig-value {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.ig-sub {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Shares as bars that fill from the left, the largest one full. */
+.ig-bars {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ig-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  font-size: 0.9375rem;
+}
+
+/* Each share as a thin bar on its own track under the name. */
+.ig-bars li::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 6px;
+  background:
+    linear-gradient(var(--azul), var(--azul)) left / max(6px, calc(var(--p, 0) * 100%)) 100% no-repeat,
+    var(--celeste-wash);
+}
+
+.ig-bar-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ig-bar-pct {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ig-split {
+  height: 14px;
+  margin-top: 18px;
+  background: linear-gradient(90deg, var(--azul) calc(var(--f, 0.5) * 100%), var(--celeste) 0);
+}
+
+.ig-split-legend {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ig-split-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ig-key {
+  width: 10px;
+  height: 10px;
+}
+
+.ig-key--f {
+  background: var(--azul);
+}
+
+.ig-key--m {
+  background: var(--celeste);
+}
+
+/* On /marcas it follows its heading. */
+.block > .ig {
+  margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+  .ig-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ig[data-figures="1"] .ig-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ig-audience {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ig-countries {
+    grid-column: 1 / -1;
+  }
+
+  /* One column on the landing: the offer, her pieces, the numbers, then what it includes. */
+  .brands > .ig {
+    order: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .ig-audience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Page heads ---------- */
+
+.page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px var(--col-gap);
+  align-items: end;
+  padding-top: var(--head-top);
+}
+
+.page-head h1,
+.area-head h1,
+.sobre h1 {
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.page-head .lede {
+  color: var(--ink-soft);
+}
+
+.page-head .actions {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.page-head--404 {
+  padding-bottom: var(--section-gap);
+}
+
+/* ---------- Area pages ---------- */
+
+.area-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--col-gap);
+  align-items: end;
+  padding-top: var(--head-top);
+}
+
+.area-copy .lede {
+  margin-top: 24px;
+}
+
+.area-copy .lede + .lede {
+  margin-top: 14px;
+}
+
+.area-audience {
+  margin-top: 22px;
+  max-width: 52ch;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.area-langs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.langs-tag {
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.area-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 680px;
+  overflow: hidden;
+}
+
+.area-services--side {
+  align-self: end;
+}
+
+/* The highlight: a celeste field for what she wants seen first in an area. */
+.highlight {
+  margin-top: var(--section-gap);
+  background: var(--celeste);
+}
+
+.highlight-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--col-gap);
+  align-items: center;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 112px) var(--gutter);
+}
+
+.highlight-media a {
+  display: block;
+}
+
+.highlight-media img {
+  width: 100%;
+  height: auto;
+}
+
+.highlight h2 {
+  font-size: var(--fs-h2);
+}
+
+.highlight-copy p {
+  margin-top: 18px;
+  max-width: 40ch;
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+.highlight .btn {
+  margin-top: 28px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  column-gap: var(--col-gap);
+  margin-bottom: 32px;
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.metrics li {
+  display: grid;
+  gap: 4px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.metrics strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1;
+}
+
+.metrics span {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Service rows (Mis voces, courses) ---------- */
+
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "copy media";
+  gap: var(--col-gap);
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: clamp(48px, 6vw, 88px);
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.block .service {
+  width: auto;
+}
+
+.service--flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas: "media copy";
+}
+
+.service-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.service-media {
+  grid-area: media;
+}
+
+.service-copy h2,
+.service-copy h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.service-copy h2 a {
+  text-decoration: none;
+}
+
+.service-copy h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.service-body {
+  margin-top: 20px;
+  max-width: 44ch;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+
+.service-body + .service-body {
+  margin-top: 12px;
+}
+
+.proof,
+.price {
+  margin-top: 16px;
+  max-width: 48ch;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.price {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.service-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.brands-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-top: clamp(48px, 6vw, 88px);
+  padding-top: 22px;
+  border-top: 1.5px solid var(--rule-strong);
+  font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+  font-weight: 500;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* ---------- Mis voces on the landing: Executive Editorial Services Architecture ---------- */
+
+/* Quick-jump navigation pills */
+.voces-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-bottom: clamp(20px, 2.5vw, 32px);
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.voces-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(21, 41, 79, 0.18);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 180ms var(--ease-out);
+}
+
+.voces-nav-pill:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.voces-nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.voces-nav-pill[data-area="periodismo"] .voces-nav-dot {
+  background: var(--celeste);
+}
+
+.voces-nav-pill[data-area="locucion"] .voces-nav-dot {
+  background: var(--sol);
+}
+
+.voces-nav-pill[data-area="conduccion"] .voces-nav-dot {
+  background: var(--durazno);
+}
+
+.voces-nav-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.voces-nav-pill:hover .voces-nav-num {
+  color: var(--paper);
+}
+
+/* Dossier Cards List */
+.voces-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 5.5vw, 76px);
+  margin-top: clamp(36px, 4.5vw, 60px);
+}
+
+/* Individual Service Dossier Card */
+.voz-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid rgba(21, 41, 79, 0.16);
+  border-radius: 4px;
+  box-shadow:
+    0 16px 36px -8px rgba(12, 26, 55, 0.06),
+    0 4px 12px -2px rgba(12, 26, 55, 0.03);
+  padding: clamp(28px, 4.2vw, 56px);
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.voz-card:hover {
+  border-color: rgba(21, 41, 79, 0.32);
+  box-shadow:
+    0 24px 48px -10px rgba(12, 26, 55, 0.1),
+    0 6px 16px -2px rgba(12, 26, 55, 0.04);
+}
+
+/* Distinct top accent stripe for each area */
+.voz-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.voz-card[data-area="periodismo"]::before {
+  background: linear-gradient(90deg, #3b9cd4, #5cb3e8);
+}
+
+.voz-card[data-area="locucion"]::before {
+  background: linear-gradient(90deg, #e59d0b, #f6b92b);
+}
+
+.voz-card[data-area="conduccion"]::before {
+  background: linear-gradient(90deg, #d8693c, #f4a27c);
+}
+
+/* Card Top: Badges, Title, Intro */
+.voz-card-top {
+  padding-bottom: clamp(22px, 2.8vw, 34px);
+  border-bottom: 1.5px solid rgba(21, 41, 79, 0.12);
+}
+
+.voz-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 18px;
+}
+
+.voz-pill-concept {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+}
+
+.voz-pill-lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(21, 41, 79, 0.06);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 41, 79, 0.14);
+}
+
+.voz-pill-highlight {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+}
+
+.voz-card[data-area="periodismo"] .voz-pill-highlight {
+  background: #e2f2fc;
+  color: #0b4975;
+  border: 1px solid #bce1f7;
+}
+
+.voz-card[data-area="locucion"] .voz-pill-highlight {
+  background: #fdf5dd;
+  color: #634300;
+  border: 1px solid #f6e2a7;
+}
+
+.voz-card[data-area="conduccion"] .voz-pill-highlight {
+  background: #fdeee7;
+  color: #6b280c;
+  border: 1px solid #f7d0c0;
+}
+
+.voz-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.voz-card-title a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 160ms var(--ease-out);
+}
+
+.voz-card-title a:hover {
+  color: var(--azul);
+}
+
+.voz-card-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.voz-card[data-area="periodismo"] .voz-card-title em {
+  color: #1a6da1;
+}
+
+.voz-card[data-area="locucion"] .voz-card-title em {
+  color: #b07100;
+}
+
+.voz-card[data-area="conduccion"] .voz-card-title em {
+  color: #b94b1e;
+}
+
+.voz-card-intro {
+  margin-top: 14px;
+  max-width: 68ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.55;
+  color: #243b66;
+  text-wrap: pretty;
+}
+
+/* Card Body Grid: Scope Column (Left) + Proof Column (Right) */
+.voz-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  margin-top: clamp(28px, 3.5vw, 44px);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .voz-card-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* Scope Column (Left) */
+.voz-scope-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.5vw, 30px);
+}
+
+.voz-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--azul);
+  margin-bottom: 8px;
+}
+
+.voz-audience-card {
+  padding: 16px 20px;
+  background: rgba(21, 41, 79, 0.035);
+  border-left: 3px solid var(--azul);
+  border-radius: 0 4px 4px 0;
+}
+
+.voz-card[data-area="periodismo"] .voz-audience-card {
+  border-left-color: #3b9cd4;
+}
+
+.voz-card[data-area="locucion"] .voz-audience-card {
+  border-left-color: #e59d0b;
+}
+
+.voz-card[data-area="conduccion"] .voz-audience-card {
+  border-left-color: #d8693c;
+}
+
+.voz-audience-body {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Services Checklist */
+.voz-services-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.voz-services-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voz-service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #1e335a;
+  font-weight: 500;
+}
+
+.voz-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(21, 41, 79, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--azul);
+  margin-top: 2px;
+}
+
+.voz-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.voz-card[data-area="periodismo"] .voz-check {
+  background: #e2f2fc;
+  color: #0b4975;
+}
+
+.voz-card[data-area="locucion"] .voz-check {
+  background: #fdf5dd;
+  color: #7a5400;
+}
+
+.voz-card[data-area="conduccion"] .voz-check {
+  background: #fdeee7;
+  color: #8c3611;
+}
+
+/* Technical Guarantees row */
+.voz-specs-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+  padding-block: 16px;
+  border-block: 1px solid rgba(21, 41, 79, 0.1);
+}
+
+.voz-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.voz-spec-k {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.voz-spec-v {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* Action buttons */
+.voz-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Proof Column (Right) */
+.voz-proof-col {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+/* Audio Studio Console */
+.voz-audio-console {
+  display: flex;
+  flex-direction: column;
+  background: #fcfbf8;
+  border: 1.5px solid rgba(21, 41, 79, 0.16);
+  border-radius: 4px;
+  padding: clamp(20px, 2.8vw, 28px);
+  gap: 16px;
+  box-shadow: 0 4px 16px rgba(12, 26, 55, 0.03);
+}
+
+.voz-console-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(21, 41, 79, 0.12);
+}
+
+.voz-console-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.voz-console-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c5700;
+}
+
+.voz-card[data-area="periodismo"] .voz-console-badge {
+  color: #0b4975;
+}
+
+.voz-card[data-area="conduccion"] .voz-console-badge {
+  color: #8c3611;
+}
+
+.voz-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f6b92b;
+  box-shadow: 0 0 0 0 rgba(246, 185, 43, 0.7);
+  animation: pulse-dot 2s infinite;
+}
+
+.voz-card[data-area="periodismo"] .voz-pulse-dot {
+  background: #3b9cd4;
+  box-shadow: 0 0 0 0 rgba(59, 156, 212, 0.7);
+}
+
+.voz-card[data-area="conduccion"] .voz-pulse-dot {
+  background: #d8693c;
+  box-shadow: 0 0 0 0 rgba(216, 105, 60, 0.7);
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(246, 185, 43, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(246, 185, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(246, 185, 43, 0);
+  }
+}
+
+.voz-console-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.voz-console-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--azul);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.voz-console-link:hover {
+  text-decoration: underline;
+}
+
+.voz-console-hint {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin-top: -4px;
+}
+
+/* Audio rows inside the console */
+.voz-console-player-list .index {
+  display: flex;
+  flex-direction: column;
+}
+
+.voz-audio-console .row {
+  border-bottom: 1px solid rgba(21, 41, 79, 0.1);
+  padding-block: 12px;
+}
+
+.voz-audio-console .row:last-child {
+  border-bottom: none;
+}
+
+.voz-audio-console .row-btn {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.voz-audio-console .row-btn:hover {
+  background: var(--sol);
+  border-color: var(--ink);
+}
+
+.voz-audio-console .row[data-playing="true"] .row-btn {
+  background: var(--sol);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.voz-audio-console .row-title {
+  font-size: 1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.voz-audio-console .row-kind {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.voz-audio-console .row-len {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.voz-console-footer {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(21, 41, 79, 0.1);
+}
+
+.voz-console-tech {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* Visual Proof Tile (Periodismo & Conducción) */
+.voz-visual-proof {
+  display: flex;
+  flex-direction: column;
+  background: #fcfbf8;
+  border: 1.5px solid rgba(21, 41, 79, 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(12, 26, 55, 0.03);
+}
+
+.voz-proof-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(21, 41, 79, 0.1);
+}
+
+.voz-proof-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voz-visual-media {
+  position: relative;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.voz-visual-media .tile {
+  width: 100%;
+}
+
+.voz-photo-aspect {
+  aspect-ratio: 16 / 10;
+}
+
+.voz-proof-caption {
+  padding: 14px 18px;
+  background: #ffffff;
+  border-top: 1px solid rgba(21, 41, 79, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voz-proof-caption p {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #243b66;
+}
+
+.voz-feature-link {
+  display: block;
+  overflow: hidden;
+}
+
+.voz-feature-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 300ms var(--ease-out);
+}
+
+.voz-feature-link:hover img {
+  transform: scale(1.025);
+}
+
+/* ---------- The night studio: the service chapters' field ---------- */
+
+/* A deep blue field for the service chapters (Mis voces, and the head of each area page). Inside it
+   the page's own tokens are re-mapped, paper to night and ink to light, so every shared component
+   (buttons, demo rows, tiles, rules) turns over without a dark copy of itself. Each voice brings its
+   own light as --acento: celeste for journalism, the sun for the voice, sunset for hosting. */
+.estudio {
+  --paper: var(--noche);
+  --paper-deep: rgb(255 252 245 / 0.07);
+  --ink: var(--luz);
+  --ink-soft: #b7c7df;
+  --ink-faint: rgb(255 252 245 / 0.3);
+  --rule: rgb(255 252 245 / 0.16);
+  --rule-strong: rgb(255 252 245 / 0.82);
+  --celeste-wash: rgb(92 179 232 / 0.18);
+  --acento: var(--celeste);
+  --azul: var(--acento);
+  background: var(--noche);
+  color: var(--luz);
+}
+
+.estudio [data-area],
+.estudio[data-area] {
+  --azul: var(--acento);
+}
+
+[data-area="periodismo"],
+[data-area="marcas"] {
+  --acento: var(--celeste);
+}
+
+[data-area="locucion"] {
+  --acento: var(--sol);
+}
+
+[data-area="conduccion"] {
+  --acento: var(--durazno);
+}
+
+.estudio ::selection {
+  background: var(--sol);
+  color: var(--noche);
+}
+
+/* Light on light: wherever the sun or a voice's colour is the ground, the type goes back to night. */
+.estudio .btn--primary,
+.estudio .row[data-playing="true"] .row-btn,
+.estudio .tile-close:hover,
+.estudio .langs-tag {
+  color: var(--noche);
+}
+
+.estudio .btn--primary {
+  border-color: var(--sol);
+}
+
+.estudio .btn--primary:hover {
+  border-color: var(--luz);
+  background: var(--luz);
+}
+
+.estudio .langs-tag {
+  background: var(--acento);
+}
+
+.estudio .link-arrow {
+  text-decoration-color: color-mix(in srgb, var(--acento) 45%, transparent);
+}
+
+.estudio .link-arrow:hover {
+  text-decoration-color: currentColor;
+}
+
+.voces {
+  margin-top: var(--section-gap);
+  padding-block: clamp(72px, 8vw, 136px);
+  background: var(--paper-deep);
+  border-block: 1px solid var(--rule);
+}
+
+.voces--pagina {
+  margin-top: 0;
+  padding-top: var(--head-top);
+  background: var(--paper);
+  border-top: none;
+}
+
+.voces-inner {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.voces .section-head h1 {
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+/* The area pages open in the studio too, held a little longer under the headline. */
+.estudio--area {
+  padding-bottom: clamp(56px, 7vw, 112px);
+}
+
+.estudio--area .area-audience {
+  font-size: 1rem;
+}
+
+/* ---------- Arrival: each part comes into focus like a camera pulling focus ---------- */
+
+/* Parts still below the fold wait out of focus (EnEscena marks them "off"); when one reaches the
+   screen the headline sharpens out of a blur and cards rise gracefully. Reduced motion never marks anything, so the page stands still. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-escena="off"].voz-card,
+  .voz-card[data-escena="off"] {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  .voces-nav[data-escena="off"] {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .section-head[data-escena="off"] :is(h1, h2) {
+    opacity: 0;
+    filter: blur(12px);
+    translate: 0 0.22em;
+  }
+
+  .section-head[data-escena="off"] .section-head-side {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  [data-escena="on"].voz-card,
+  .voz-card[data-escena="on"] {
+    transition:
+      opacity 700ms var(--ease-out),
+      translate 800ms var(--ease-out);
+  }
+
+  .voces-nav[data-escena="on"] {
+    transition:
+      opacity 600ms var(--ease-out) 100ms,
+      translate 600ms var(--ease-out) 100ms;
+  }
+
+  .section-head[data-escena="on"] :is(h1, h2) {
+    transition:
+      opacity 600ms var(--ease-out) 180ms,
+      filter 1000ms var(--ease-out) 180ms,
+      translate 1000ms var(--ease-out) 180ms;
+  }
+
+  .section-head[data-escena="on"] .section-head-side {
+    transition:
+      opacity 600ms var(--ease-out) 420ms,
+      translate 800ms var(--ease-out) 420ms;
+  }
+
+  /* The chapters after Mis voces: headings sharpen out of a blur, the rest rises, pictures open
+     from the foot like a cut on air. Pieces that arrive together follow each other by 80–90ms. */
+  :is(.sobre-texto, .ficha, .recorrido, .brands-copy, .brands-lado > *, .ig-head, .contact-top, .contacto .email, .contact-actions)[data-escena="off"] {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  :is(.sobre-texto, .ficha, .recorrido, .brands-copy, .brands-lado > *, .ig-head, .contact-top, .contacto .email, .contact-actions)[data-escena="on"] {
+    transition:
+      opacity 700ms var(--ease-out) var(--d, 0ms),
+      translate 900ms var(--ease-out) var(--d, 0ms);
+  }
+
+  .sobre-title[data-escena="off"],
+  :is(.brands-copy, .contact-top)[data-escena="off"] h2 {
+    opacity: 0;
+    filter: blur(12px);
+    translate: 0 0.22em;
+  }
+
+  .sobre-title[data-escena="on"],
+  :is(.brands-copy, .contact-top)[data-escena="on"] h2 {
+    transition:
+      opacity 600ms var(--ease-out) 120ms,
+      filter 1000ms var(--ease-out) 120ms,
+      translate 1000ms var(--ease-out) 120ms;
+  }
+
+  :is(.sobre-portrait, .brands-piezas > *)[data-escena="off"] {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  :is(.sobre-portrait, .brands-piezas > *)[data-escena="on"] {
+    clip-path: inset(0);
+    transition: clip-path 1100ms cubic-bezier(0.7, 0, 0.2, 1) var(--d, 80ms);
+  }
+
+  /* Cells of the news and Instagram grids only fade, so the grid's lines never show through; their content rises. */
+  :is(.nb-cell, .ig-cell)[data-escena="off"] {
+    opacity: 0;
+  }
+
+  :is(.nb-cell, .ig-cell)[data-escena="off"] > * {
+    translate: 0 20px;
+  }
+
+  :is(.nb-cell, .ig-cell)[data-escena="on"] {
+    transition:
+      opacity 700ms var(--ease-out) var(--d, 0ms),
+      background-color var(--t-state) var(--ease-out);
+  }
+
+  :is(.nb-cell, .ig-cell)[data-escena="on"] > * {
+    transition: translate 900ms var(--ease-out) var(--d, 0ms);
+  }
+
+  .brands-piezas > :nth-child(2),
+  .nb-cell:nth-child(2),
+  .contacto .email {
+    --d: 90ms;
+  }
+
+  .brands-piezas > :nth-child(3),
+  .nb-cell:nth-child(3),
+  .contact-actions {
+    --d: 180ms;
+  }
+
+  /* The area pages are at the top, so they come into focus as they load. */
+  .estudio--area h1 {
+    animation: enfoque 1000ms var(--ease-out) 60ms backwards;
+  }
+
+  .estudio--area h1 em {
+    animation: encender 900ms var(--ease-out) 600ms backwards;
+  }
+
+  .estudio--area .area-copy > :not(h1) {
+    animation: asoma 800ms var(--ease-out) 360ms backwards;
+  }
+
+  .estudio--area .area-copy > :nth-child(3) {
+    animation-delay: 440ms;
+  }
+
+  .estudio--area .area-copy > :nth-child(4) {
+    animation-delay: 520ms;
+  }
+
+  .estudio--area .area-copy > :nth-child(n + 5) {
+    animation-delay: 600ms;
+  }
+
+  .estudio--area :is(.area-media, .area-services--side) {
+    animation: abre 1100ms cubic-bezier(0.7, 0, 0.2, 1) 180ms backwards;
+  }
+
+  .estudio--area .area-photo img {
+    animation: acercar 1600ms var(--ease-out) 180ms backwards;
+  }
+}
+
+@keyframes enfoque {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    translate: 0 0.22em;
+  }
+}
+
+@keyframes encender {
+  from {
+    color: var(--luz);
+  }
+}
+
+@keyframes asoma {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes abre {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes acercar {
+  from {
+    scale: 1.08;
+  }
+}
+
+/* ---------- About (a chapter of the landing) ---------- */
+
+/* Portrait and facts on the left, held beside the reading; her story and journey on the right. */
+.sobre {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--col-gap);
+  align-items: start;
+  margin-top: var(--section-gap);
+}
+
+.sobre-side {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 901px) and (min-height: 820px) {
+  .sobre-side {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+}
+
+.sobre-title {
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--rule-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.sobre .statement {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.sobre-body {
+  margin-top: 18px;
+  max-width: 62ch;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+
+/* Her own line, in her voice, closing the presentation. */
+.sobre-cita {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 1px solid var(--celeste);
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-title);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--azul);
+  text-wrap: pretty;
+}
+
+/* Her die-cut portrait stands in a celeste field; the PNG is contained and anchored to the foot,
+   so it is never drawn wider than its pixels allow and its baked outline stays below the edge. */
+.sobre-portrait {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--celeste);
+}
+
+.sobre-portrait img {
+  object-fit: contain !important;
+  object-position: 50% 100% !important;
+  translate: 0 10px;
+}
+
+/* The short facts under her portrait: a ruled definition list, label left, value right. */
+.ficha {
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.ficha > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ficha dt {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.ficha dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ficha .langs-tag {
+  align-self: center;
+}
+
+.ficha-link {
+  color: var(--azul);
+  text-decoration: underline;
+  text-decoration-color: rgb(29 95 168 / 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--ease-out);
+}
+
+.ficha-link:hover {
+  text-decoration-color: var(--azul);
+}
+
+/* ---------- Her journey: a vertical timeline ---------- */
+
+.recorrido {
+  margin-top: clamp(64px, 7vw, 104px);
+}
+
+.recorrido > .list-head {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.linea {
+  --mark: 14px;
+  --year: clamp(1.375rem, 1.9vw, 1.75rem);
+  --year-col: 9.5rem;
+  --lane: 22px;
+  padding-top: clamp(28px, 3vw, 40px);
+}
+
+/* Each stop: the year, a square on the line, then what and where. */
+.hito {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--year-col) var(--mark) minmax(0, 1fr);
+  column-gap: var(--lane);
+  padding-bottom: clamp(32px, 3.5vw, 44px);
+  view-timeline: --hito block;
+}
+
+.hito:last-child {
+  padding-bottom: 0;
+}
+
+/* The line, from this stop's square down to the next one's. */
+.hito:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--year) / 2);
+  bottom: calc(var(--year) / -2);
+  left: calc(var(--year-col) + var(--lane) + var(--mark) / 2 - 0.75px);
+  width: 1.5px;
+  background: var(--ink);
+  transform-origin: 50% 0;
+}
+
+.hito-year {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--year);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.hito-mark {
+  position: relative;
+  z-index: 1;
+  width: var(--mark);
+  height: var(--mark);
+  margin-top: calc(var(--year) / 2 - var(--mark) / 2);
+  background: var(--ink);
+}
+
+/* What she is doing now: an open square, and the line runs on past it, unfinished. */
+.is-ongoing .hito-mark {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+}
+
+.is-ongoing .hito-mark::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  width: 1.5px;
+  height: 56px;
+  translate: -50% 0;
+  background: repeating-linear-gradient(180deg, var(--ink) 0 6px, transparent 6px 12px);
+}
+
+.is-ongoing:last-child {
+  padding-bottom: 64px;
+}
+
+.hito-copy {
+  max-width: 44ch;
+}
+
+.hito-kind {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: var(--azul);
+}
+
+.hito-title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hito-detail {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* Undated entries follow the line, the label in the years' column. */
+.tambien {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  column-gap: calc(22px * 2 + 14px);
+  row-gap: 8px;
+  align-items: baseline;
+  margin-top: clamp(32px, 3.5vw, 44px);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.tambien-head {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.125rem;
+  color: var(--azul);
+}
+
+.tambien ul {
+  display: grid;
+  gap: 8px;
+}
+
+.tambien li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+}
+
+.tambien strong {
+  font-weight: 700;
+}
+
+.tambien span {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Each stretch of the line draws down as its stop comes up the screen; elsewhere it is simply there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hito:not(:last-child)::before {
+      animation: linea-draw linear both;
+      animation-timeline: --hito;
+      animation-range: entry 90% cover 55%;
+    }
+  }
+}
+
+@keyframes linea-draw {
+  from {
+    scale: 1 0;
+  }
+}
+
+.creds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 40px);
+}
+
+.creds li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.creds strong {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.creds span {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.filters button {
+  height: 42px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.9375rem/1 var(--font-sans);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.filters button:not([aria-pressed="true"]):hover {
+  background: var(--celeste-wash);
+}
+
+.filters-count {
+  margin-left: auto;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.portfolio-demos {
+  margin-top: clamp(32px, 4vw, 56px);
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+/* ---------- Contact band: the celeste close of every page ---------- */
+
+/* ---------- Cursos, asesorías y programas (DEVOLUCIÓN §8) ---------- */
+
+.cursos-home {
+  margin-top: var(--section-gap);
+  padding-block: clamp(64px, 8vw, 120px);
+  background: var(--paper);
+  border-top: 1.5px solid var(--rule);
+}
+
+.cursos-home-inner {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.cursos-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 40px;
+  margin-bottom: clamp(36px, 4.5vw, 60px);
+  padding-bottom: 24px;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+@media (max-width: 860px) {
+  .cursos-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.cursos-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cursos-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #e2f2fc;
+  color: #0b4975;
+  border: 1px solid #bce1f7;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.cursos-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.cursos-lede {
+  max-width: 54ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.5;
+  color: #2b3f66;
+  margin-top: 4px;
+}
+
+.cursos-head-action {
+  flex: none;
+}
+
+.cursos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(24px, 3vw, 36px);
+}
+
+@media (min-width: 1024px) {
+  .cursos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.curso-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1.5px solid rgba(21, 41, 79, 0.14);
+  border-radius: 4px;
+  padding: clamp(24px, 3.2vw, 36px);
+  box-shadow:
+    0 12px 28px -6px rgba(12, 26, 55, 0.05),
+    0 2px 6px rgba(12, 26, 55, 0.02);
+  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.curso-card:hover {
+  border-color: rgba(21, 41, 79, 0.3);
+  box-shadow:
+    0 20px 40px -8px rgba(12, 26, 55, 0.08),
+    0 4px 12px rgba(12, 26, 55, 0.03);
+  transform: translateY(-2px);
+}
+
+.curso-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--ink);
+}
+
+.curso-card[data-kind="curso"]::before {
+  background: linear-gradient(90deg, #3b9cd4, #5cb3e8);
+}
+
+.curso-card[data-kind="asesoria"]::before {
+  background: linear-gradient(90deg, #e59d0b, #f6b92b);
+}
+
+.curso-card[data-kind="hotmart"]::before {
+  background: linear-gradient(90deg, #e65c00, #f97316);
+}
+
+.curso-card[data-kind="ingles"]::before {
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+}
+
+.curso-card[data-kind="merch"]::before {
+  background: linear-gradient(90deg, #d8693c, #f4a27c);
+}
+
+.curso-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.curso-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(21, 41, 79, 0.06);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.curso-card[data-kind="curso"] .curso-kind-pill {
+  background: #e2f2fc;
+  color: #0b4975;
+}
+
+.curso-card[data-kind="asesoria"] .curso-kind-pill {
+  background: #fdf5dd;
+  color: #634300;
+}
+
+.curso-card[data-kind="hotmart"] .curso-kind-pill {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.curso-card[data-kind="ingles"] .curso-kind-pill {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.curso-facts-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.curso-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.curso-title a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.curso-title a:hover {
+  color: var(--azul);
+}
+
+.curso-meta-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.curso-duration-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #2b4570;
+}
+
+.curso-duration-tag svg {
+  width: 14px;
+  height: 14px;
+  color: var(--azul);
+}
+
+.curso-desc {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #243b66;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.curso-price {
+  font-size: 0.9375rem;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.curso-price strong {
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.curso-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(21, 41, 79, 0.1);
+}
+
+/* ---------- Contact band: Creemos juntos (DEVOLUCIÓN §3) ---------- */
+
+.contacto {
+  position: relative;
+  margin-top: var(--section-gap);
+  background: linear-gradient(180deg, #5bb3e7 0%, #46a2dc 100%);
+  color: var(--ink);
+  overflow: hidden;
+  border-top: 1.5px solid rgba(21, 41, 79, 0.18);
+}
+
+.contacto-inner {
+  max-width: min(var(--max), 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 112px) 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 44px);
+}
+
+.contact-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 20px clamp(24px, 4vw, 48px);
+  align-items: flex-end;
+  padding-bottom: 24px;
+  border-bottom: 1.5px solid rgba(21, 41, 79, 0.18);
+}
+
+@media (max-width: 860px) {
+  .contact-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contacto-kicker {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0d3858;
+}
+
+.contact-top h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.contact-lede {
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.45;
+  font-weight: 500;
+  color: #0f2c4a;
+}
+
+/* 5 Proposal Category Selector Chips */
+.contacto-types-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contacto-types-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0c3352;
+}
+
+.contacto-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.contacto-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #ffffff;
+  border: 1.5px solid rgba(21, 41, 79, 0.2);
+  border-radius: 9999px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(12, 26, 55, 0.05);
+  transition: all 180ms var(--ease-out);
+}
+
+.contacto-pill svg {
+  width: 14px;
+  height: 14px;
+  color: var(--azul);
+  transition: transform 180ms var(--ease-out);
+}
+
+.contacto-pill:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(12, 26, 55, 0.12);
+}
+
+.contacto-pill:hover svg {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* Direct Action & Email Box */
+.contacto-direct-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px 32px;
+  padding: clamp(24px, 3.5vw, 36px);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(21, 41, 79, 0.18);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px -4px rgba(12, 26, 55, 0.06);
+}
+
+.contacto-email-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contacto-email-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0c3352;
+}
+
+.contacto-email-wrap .email {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+  text-decoration-color: rgba(21, 41, 79, 0.4);
+  transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out);
+}
+
+.contacto-email-wrap .email:hover {
+  color: #051a33;
+  text-decoration-color: var(--ink);
+}
+
+.contacto-direct-box .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.contacto-direct-box .btn--primary {
+  background: var(--sol);
+  color: #0c1a37;
+  border-color: #0c1a37;
+}
+
+/* Professional Trust Guarantee */
+.contacto-guarantee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0a2d48;
+}
+
+.contacto-guarantee-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #15803d;
+  flex: none;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 40px);
+}
+
+.socials a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.socials strong {
+  font-weight: 700;
+}
+
+.socials span {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.socials svg {
+  width: 16px;
+  height: 16px;
+  align-self: center;
+  transition: translate 180ms var(--ease-out);
+}
+
+.socials a:hover svg {
+  translate: 2px -2px;
+}
+
+.socials a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.socials--stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Creemos juntos: the brief ---------- */
+
+.page-head--form .lede {
+  color: var(--ink);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 64px clamp(40px, 7vw, 120px);
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-bottom: var(--section-gap);
+}
+
+.brief {
+  display: grid;
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+.field > legend {
+  padding: 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.field-optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.field-hint {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.field > input,
+.field > textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field > textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field > input:focus-visible,
+.field > textarea:focus-visible {
+  outline: 2.5px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.field[data-invalid] > input,
+.field[data-invalid] > textarea {
+  border-width: 3px;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.field-error::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px clamp(16px, 2vw, 28px);
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.type {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--ink);
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.type:hover {
+  background: var(--paper-deep);
+}
+
+.type:has(input:checked) {
+  background: var(--celeste-wash);
+  font-weight: 700;
+}
+
+.type:has(input:focus-visible) {
+  outline: 2.5px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.type input {
+  flex: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.type input:checked {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--paper);
+}
+
+.type input:focus-visible {
+  outline: none;
+}
+
+.form-errors {
+  padding: 18px 20px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-deep);
+}
+
+.form-errors p {
+  font-weight: 700;
+}
+
+.form-errors ul {
+  margin-top: 8px;
+}
+
+.form-errors li {
+  padding: 2px 0;
+}
+
+.form-errors:focus-visible,
+.form-done:focus-visible {
+  outline: 2.5px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-done {
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--celeste);
+}
+
+.form-done h2 {
+  font-size: var(--fs-h3);
+}
+
+.form-done p {
+  margin-top: 16px;
+  max-width: 46ch;
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+.form-done-mail {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.form-done .form-actions {
+  margin-top: 28px;
+}
+
+.contact-aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.aside-mail {
+  display: block;
+  margin: 20px 0 18px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-sub);
+  line-height: 1.1;
+  text-decoration-color: rgb(21 41 79 / 0.35);
+}
+
+.aside-mail:hover {
+  text-decoration-color: var(--ink);
+}
+
+.aside-head {
+  margin-top: 48px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+  font-size: var(--fs-title);
+}
+
+/* ---------- Noticias ---------- */
+
+/* A newspaper page in the site's paper and ink: the lead story large, a second line of up to three in
+   ruled columns, then every other story as a ruled row. Section (her italic, in flag blue) and date
+   sit under each headline; on /en a story she has not translated carries a small "In Spanish" tag. */
+.news {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin: clamp(28px, 3.5vw, 48px) auto 0;
+}
+
+.news-sections ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.news-sections a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  font: 700 0.9375rem/1 var(--font-sans);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.news-sections a:not([aria-current]):hover {
+  background: var(--celeste-wash);
+}
+
+.news-sections a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.news-sections-n {
+  font-weight: 500;
+  font-size: 0.8125rem;
+  opacity: 0.72;
+}
+
+.news > .empty {
+  padding-top: 24px;
+}
+
+/* The line under every headline: section · date (· In Spanish). */
+/* Every item carries its dot in front; the line is pulled left by one dot's width and that strip is
+   clipped, so no line, first or wrapped, ever starts with a dot. */
+.story-meta,
+.byline-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 4px;
+  margin-left: -22px;
+  clip-path: inset(-8px -8px -8px 22px);
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.story-meta > *::before,
+.byline-when > *::before {
+  content: "·";
+  display: inline-block;
+  width: 22px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-style: normal;
+  color: var(--ink-soft);
+}
+
+.story-section {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: var(--azul);
+  text-decoration: none;
+}
+
+a.story-section:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.story-es {
+  margin-left: 22px;
+  padding: 3px 7px;
+  border: 1px solid var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.story-meta > .story-es::before,
+.story-row-side > .story-es::before {
+  content: none;
+}
+
+.story-row-side > .story-es {
+  margin-left: 10px;
+}
+
+/* Pictures fill a 3:2 frame and lean in a little under the pointer. */
+.story-pic {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.story-pic img {
+  transition: scale 420ms var(--ease-out);
+}
+
+.story-lead-pic,
+.story-card-pic {
+  display: block;
+}
+
+.story-lead-pic:hover img,
+.story-card-pic:hover img,
+.story-lead:has(.story-lead-title a:hover) img,
+.story-card:has(.story-card-title a:hover) img {
+  scale: 1.03;
+}
+
+:is(.story-lead-title, .story-card-title, .story-row-title) a {
+  text-decoration: none;
+}
+
+:is(.story-lead-title, .story-card-title, .story-row-title) a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+/* The lead: photo 7, headline 5, set on the photo's foot. */
+.story-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px var(--col-gap);
+  align-items: end;
+  padding-block: clamp(28px, 3.5vw, 48px) clamp(40px, 5vw, 72px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.story-lead--text {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 900px;
+}
+
+.story-lead-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.story-dek {
+  margin-top: 18px;
+  max-width: 46ch;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.story-lead .story-meta {
+  margin-top: 20px;
+}
+
+/* The second line: up to three stories in columns split by hairlines. */
+.story-second {
+  --news-gap: clamp(36px, 4.8vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--news-gap);
+  padding-top: clamp(28px, 3.5vw, 48px);
+}
+
+.story-second[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.story-second[data-count="1"] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+/* Equal columns; the hairline between two stories sits in the middle of the gap. */
+.story-card {
+  position: relative;
+}
+
+.story-card + .story-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(var(--news-gap) / -2);
+  border-left: 1px solid var(--rule);
+}
+
+.story-card-pic {
+  margin-bottom: 18px;
+}
+
+.story-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.story-card .story-meta {
+  margin-top: 12px;
+}
+
+/* Every other story: date · headline and dek · section. */
+.news-more {
+  margin-top: clamp(64px, 8vw, 120px);
+}
+
+.news-more > .list-head,
+.story-related > .list-head {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.story-row {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 13rem);
+  column-gap: var(--col-gap);
+  align-items: baseline;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.story-row-date {
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.story-row-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.story-row-dek {
+  margin-top: 6px;
+  max-width: 68ch;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.story-row-side {
+  justify-self: end;
+  text-align: right;
+}
+
+/* "Últimas noticias" on the landing: a product newsroom. One bordered grid whose cells are split by
+   hairlines (the grid's ground showing through a 1px gap); the lead story spans the rows on the left,
+   the next stories and the way to all of them stack on the right. Every cell is one link: on hover
+   its ground steps to paper-deep, its picture leans in and its arrow moves on. */
+.news-home-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 16px var(--col-gap);
+  margin-bottom: clamp(28px, 3.4vw, 48px);
+}
+
+.news-home-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.news-home-lede {
+  max-width: 40ch;
+  font-size: var(--fs-lede);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.news-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 1px;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+
+.nb-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  transition: background-color var(--t-state) var(--ease-out);
+}
+
+.nb-cell:has(.nb-link:hover) {
+  background: var(--paper-deep);
+}
+
+/* The whole cell is the link's target. */
+.nb-link {
+  text-decoration: none;
+}
+
+.nb-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.nb-link:focus-visible {
+  outline: none;
+}
+
+.nb-cell:has(.nb-link:focus-visible) {
+  outline: 2.5px solid var(--azul);
+  outline-offset: -2.5px;
+  z-index: 2;
+}
+
+.nb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nb-side .nb-all {
+  flex: 1;
+}
+
+.nb-pic,
+.nb-thumb {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.nb-pic {
+  aspect-ratio: 16 / 9;
+}
+
+.nb-pic img,
+.nb-thumb img {
+  transition: scale 600ms var(--ease-out);
+}
+
+.nb-cell:has(.nb-link:hover) :is(.nb-pic, .nb-thumb) img {
+  scale: 1.035;
+}
+
+.nb-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 36px);
+}
+
+.nb-lead .nb-body {
+  flex: 1;
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.nb-lead-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.nb-dek {
+  max-width: 54ch;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.nb-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* "Leer la nota": the cell's action, at its foot; the arrow moves on with the pointer. */
+.nb-go,
+.nb-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.nb-go {
+  align-self: end;
+  justify-self: start;
+  margin-top: 8px;
+  color: var(--azul);
+}
+
+:is(.nb-go, .nb-all-link) svg {
+  width: 18px;
+  height: 18px;
+  transition: translate var(--t-state) var(--ease-out);
+}
+
+.nb-cell:has(.nb-link:hover) :is(.nb-go, .nb-all-link) svg {
+  translate: 4px 0;
+}
+
+/* A next story: headline and meta, the photo as a square thumbnail at the right. */
+.nb-item {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.nb-item .nb-body {
+  flex: 1;
+}
+
+.nb-thumb {
+  flex: none;
+  width: clamp(76px, 26%, 112px);
+  height: auto;
+  aspect-ratio: 1;
+  align-self: start;
+  margin: clamp(20px, 2.4vw, 36px) clamp(20px, 2.4vw, 36px) clamp(20px, 2.4vw, 36px) 0;
+}
+
+/* Her sections, when there is only one story: each a row with its count. */
+.nb-sections {
+  padding: clamp(20px, 2.4vw, 36px);
+}
+
+.nb-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.nb-sections ul {
+  margin-top: 14px;
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.nb-sections a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  text-decoration: none;
+  transition: color var(--t-state) var(--ease-out);
+}
+
+.nb-sections a:hover {
+  color: var(--azul);
+}
+
+.nb-count {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* The closing cell: how many stories there are, and the way to all of them, in ink. */
+.nb-all {
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(20px, 2.4vw, 36px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nb-all .nb-label {
+  color: rgb(255 252 245 / 0.72);
+}
+
+.nb-all:has(.nb-link:hover) {
+  background: var(--azul);
+}
+
+.nb-all-link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sub);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.nb-all-link svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+/* ---------- A story ---------- */
+
+/* Headline, dek and byline over a wide photo, then the text in a reading column (about 68
+   characters); photos, galleries and videos step out a little wider than the text. */
+.story {
+  width: min(1180px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-top: var(--head-top);
+}
+
+.story-head {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.story-head h1 {
+  font-size: var(--fs-h2);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.story-head-dek {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: 1.35;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-top: 32px;
+  padding-block: 14px;
+  border-block: 1px solid var(--rule);
+}
+
+.byline-who {
+  font-size: 0.9375rem;
+}
+
+.byline-who strong {
+  font-weight: 700;
+}
+
+.story-cover {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.story-cover-pic img {
+  width: 100%;
+  height: auto;
+  max-height: 82svh;
+  object-fit: cover;
+}
+
+.story-cover figcaption,
+.story-body figcaption {
+  max-width: 880px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.story-cover figcaption {
+  margin-inline: auto;
+}
+
+.story-credit {
+  margin-left: 8px;
+  color: var(--ink-soft);
+}
+
+.story-notice {
+  max-width: 720px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  padding-block: 12px;
+  border-block: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.story-body {
+  max-width: 720px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+
+.story-body > * + * {
+  margin-top: 1.1em;
+}
+
+.story-body h2 {
+  margin-top: 1.9em;
+  font-size: var(--fs-sub);
+  line-height: 1.1;
+}
+
+.story-body h3 {
+  margin-top: 1.6em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.story-body :is(h2, h3) + * {
+  margin-top: 0.6em;
+}
+
+.story-body a {
+  color: var(--azul);
+  text-decoration-color: rgb(29 95 168 / 0.4);
+}
+
+.story-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.story-body strong {
+  font-weight: 700;
+}
+
+.story-body :is(ul, ol) {
+  padding-left: 1.25em;
+}
+
+.story-body ul {
+  list-style: square;
+}
+
+.story-body li + li {
+  margin-top: 0.4em;
+}
+
+.story-body li::marker {
+  color: var(--azul);
+}
+
+.story-body > blockquote {
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 1px solid var(--celeste);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-title);
+  line-height: 1.35;
+  color: var(--azul);
+}
+
+/* The pull quote: her italic at display size, in flag blue, on the celeste hairline. */
+.story-pull {
+  margin-block: 2em;
+  padding-left: clamp(18px, 2vw, 28px);
+  border-left: 1px solid var(--celeste);
+}
+
+.story-pull blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-sub);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--azul);
+  text-wrap: balance;
+}
+
+.story-pull figcaption {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.story-figure,
+.story-gallery,
+.story-embed {
+  margin-block: 2em;
+}
+
+.story-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.story-body figcaption {
+  margin-top: 10px;
+  color: var(--ink);
+}
+
+.story-body .story-gallery ul {
+  padding: 0;
+  list-style: none;
+}
+
+.story-gallery li + li {
+  margin: 0;
+}
+
+.story-gallery ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.story-gallery:is([data-count="3"], [data-count="5"], [data-count="7"]) li:first-child {
+  grid-column: 1 / -1;
+}
+
+.story-gallery-pic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.story-gallery:is([data-count="3"], [data-count="5"], [data-count="7"]) li:first-child .story-gallery-pic {
+  aspect-ratio: 16 / 9;
+}
+
+.story-gallery-cap {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.story-embed .tile {
+  width: 100%;
+}
+
+.story-embed--short {
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.story-embed--ig iframe {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: 720px;
+  margin-inline: auto;
+  border: 0;
+  background: var(--paper-deep);
+}
+
+.story-embed--ig figcaption {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* Wide screens let pictures and videos step out beyond the text. */
+@media (min-width: 1000px) {
+  .story-figure,
+  .story-gallery,
+  .story-embed:not(.story-embed--short, .story-embed--ig) {
+    margin-inline: -80px;
+  }
+}
+
+.story-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  max-width: 720px;
+  margin: clamp(48px, 6vw, 72px) auto 0;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--rule-strong);
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.share-label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.share ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.875rem/1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.share :is(a, button):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.share svg {
+  width: 16px;
+  height: 16px;
+}
+
+.story-related .story-second {
+  padding-top: clamp(24px, 3vw, 36px);
+}
+
+/* ---------- A course ---------- */
+
+/* Kind, name and summary over a wide photo; then the text in a reading column, with its
+   facts and sign-up button in a celeste card beside it, which stays in view while she explains. On
+   the phone the card comes first and a celeste band repeats the button at the end. */
+.course {
+  width: min(1180px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-top: var(--head-top);
+}
+
+.course-head {
+  max-width: 880px;
+}
+
+.course-kind {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: var(--azul);
+}
+
+.course-head h1 {
+  margin-top: 12px;
+  font-size: var(--fs-h2);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.course-dek {
+  max-width: 46ch;
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: 1.35;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.course-dek + .course-dek {
+  margin-top: 12px;
+}
+
+.course-cover {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+.course-cover img {
+  width: 100%;
+  height: auto;
+  max-height: 72svh;
+  object-fit: cover;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  grid-template-areas: "main card";
+  gap: var(--col-gap);
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.course-card {
+  grid-area: card;
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--celeste-wash);
+  border-top: 3px solid var(--celeste);
+}
+
+.course-facts {
+  align-self: stretch;
+}
+
+.course-facts > div {
+  display: grid;
+  gap: 2px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.course-facts > div:first-child {
+  padding-top: 0;
+}
+
+.course-facts dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.course-facts dd {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.course-cta {
+  align-self: stretch;
+  height: auto;
+  min-height: 52px;
+  padding-block: 12px;
+  white-space: normal;
+  text-align: center;
+}
+
+.course-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.course-main > .story-body {
+  margin: 0;
+}
+
+.course-part {
+  max-width: 720px;
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+.course-main > .course-part:first-child {
+  margin-top: 0;
+}
+
+.course-part h2 {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sub);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.course-part > p {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.course-part > p + p {
+  margin-top: 1em;
+}
+
+.course-list {
+  padding: 0;
+  list-style: none;
+}
+
+.course-list li {
+  position: relative;
+  padding: 12px 0 12px 28px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.course-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: calc(12px + 0.75em - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sol);
+}
+
+.course-program {
+  padding: 0;
+  list-style: none;
+}
+
+.course-program li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.course-program li:first-child {
+  padding-top: 4px;
+}
+
+.course-program-n {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  line-height: 1.2;
+  color: var(--azul);
+}
+
+.course-program h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.course-program p {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.course-close {
+  display: none;
+}
+
+.course-foot {
+  margin-inline: 0;
+}
+
+.course-others {
+  padding: 0;
+  list-style: none;
+}
+
+.course-others a {
+  display: grid;
+  grid-template-columns: minmax(140px, 2fr) minmax(0, 5fr) minmax(0, 3fr) 20px;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.course-others-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.15;
+}
+
+.course-others-facts {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.course-others svg {
+  width: 18px;
+  height: 18px;
+  align-self: center;
+  color: var(--azul);
+  transition: translate var(--t-state) var(--ease-out);
+}
+
+.course-others a:hover .course-others-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.course-others a:hover svg {
+  translate: 3px 0;
+}
+
+/* In the list of courses: modality and length under the name; the name and photo open its page. */
+.offer-facts {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+/* The group's heading already draws the rule; the first course sits right under it. */
+.offers-group > .list-head + .service {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.service-copy h3 a {
+  text-decoration: none;
+}
+
+.service-copy h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.offer-photo img {
+  transition: scale 600ms var(--ease-out);
+}
+
+.offer-photo:hover img {
+  scale: 1.03;
+}
+
+@media (max-width: 900px) {
+  .course-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "card"
+      "main";
+  }
+
+  .course-card {
+    position: static;
+  }
+
+  .course-close {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 56px;
+    padding: 24px 20px;
+    background: var(--celeste);
+  }
+
+  .course-close > p:first-child {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-title);
+    line-height: 1.2;
+  }
+
+  .course-close .price {
+    margin-top: 0;
+  }
+
+  .course-others a {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 4px 16px;
+  }
+
+  .course-others .course-kind,
+  .course-others-title,
+  .course-others-facts {
+    grid-column: 1;
+  }
+
+  .course-others svg {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.pie {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px var(--col-gap);
+  padding-block: clamp(56px, 7vw, 96px) 28px;
+}
+
+.wordmark--pie {
+  display: inline-block;
+  font-size: clamp(1.875rem, 2.6vw, 2.375rem);
+}
+
+.pie-brand p {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.pie-mail {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: 700;
+}
+
+.pie-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(20px, 3vw, 40px);
+}
+
+.pie-cols h2 {
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1.5px solid var(--rule-strong);
+  font: 700 0.9375rem/1.2 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.pie-cols h2 a {
+  text-decoration: none;
+}
+
+.pie-cols li a {
+  display: block;
+  padding: 5px 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pie-cols a:hover {
+  text-decoration: underline;
+}
+
+.pie-base {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.pie-base a {
+  text-decoration: none;
+}
+
+.pie-base a:hover {
+  text-decoration: underline;
+}
+
+/* Wide but short screens: a tighter brand block so it stays clear of the tear. */
+@media (max-height: 680px) and (min-aspect-ratio: 5/6) and (min-width: 601px) {
+  .zocalo h1 {
+    font-size: clamp(2.75rem, 9svh, 4.5rem);
+  }
+
+  .zocalo-concepts {
+    margin-top: 18px;
+  }
+
+  .zocalo-concepts a {
+    height: 42px;
+  }
+}
+
+/* Phones and upright tablets: the brand on the page at the top, the cover below it with its whole
+   top edge torn, so the corner never has to share her face. */
+@media (max-width: 600px), (max-aspect-ratio: 5/6) {
+  .portada {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 560px;
+  }
+
+  .zocalo {
+    position: static;
+    grid-row: 1;
+    translate: none;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: clamp(22px, 4svh, 48px) 0 clamp(26px, 4svh, 44px);
+    text-align: start;
+  }
+
+  .zocalo-name {
+    padding: 0 var(--gutter);
+  }
+
+  .zocalo-tagline {
+    margin-inline: 0;
+  }
+
+  .zocalo-concepts {
+    margin-inline: 0;
+    padding: 0 clamp(12px, 1.6vw, 24px) 0 calc(var(--gutter) - clamp(12px, 1.4vw, 20px));
+  }
+
+  .portada-hoja {
+    position: relative;
+    grid-row: 2;
+    inset: auto;
+    margin-top: -12px;
+  }
+
+  .portada-photo {
+    clip-path: var(--tear-photo-phone);
+  }
+
+  .portada-fleco,
+  .portada-sombra > div {
+    clip-path: var(--tear-fringe-phone);
+  }
+}
+
+/* ---------- Arrival: the brand wipes in once, like a caption on air ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .zocalo-name {
+    animation: wipe 760ms var(--ease-out) 120ms both;
+  }
+
+  .zocalo-concepts {
+    animation: wipe 640ms var(--ease-out) 320ms both;
+  }
+
+  .al-aire {
+    animation: wipe 700ms var(--ease-out) 1500ms both;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* On the layered cover a line of light runs her outline once and leaves it drawn around her. */
+@media (prefers-reduced-motion: no-preference) {
+  .portada--capas {
+    --light-at: 200ms;
+  }
+
+  .contorno-estela,
+  .contorno-luz {
+    animation: outline-run 1900ms cubic-bezier(0.5, 0, 0.25, 1) var(--light-at) both;
+  }
+
+  .contorno-trazo {
+    stroke-dasharray: 1 1;
+    animation: outline-draw 1900ms cubic-bezier(0.5, 0, 0.25, 1) var(--light-at) both;
+  }
+}
+
+/* A focus pull on scroll: as the cover leaves, her cut layers take over from the photo within the
+   first steps of the scroll, and the stage behind her softens and sinks a little while she stays
+   sharp. Browsers without scroll timelines keep the photo still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portada--capas {
+      view-timeline: --portada block;
+    }
+
+    .portada-stage.is-deep .capa--fondo {
+      animation: focus-pull linear both;
+      animation-timeline: --portada;
+      animation-range: exit 0% exit 75%;
+    }
+
+    .portada-stage.is-deep .capa-img {
+      animation: layers-in linear both;
+      animation-timeline: --portada;
+      animation-range: exit 0% exit 6%;
+    }
+  }
+}
+
+@keyframes outline-run {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes outline-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes layers-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes focus-pull {
+  to {
+    filter: blur(6px);
+    translate: 0 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+/* ---------- Figures: flat shapes in loud colours ---------- */
+
+/* Asked for by the user (2026-11-09): figures that stand out by their colour, not bound to the
+   palette. They sit beside or behind real content, never over words, and arrive once. */
+.fig {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Presentation: a lime circle behind the foot of her studio photo, a pink burst on its corner. */
+.presenta-media {
+  overflow: visible;
+  isolation: isolate;
+}
+
+.presenta {
+  overflow-x: clip;
+}
+
+.fig-presenta-circulo {
+  z-index: -1;
+  right: clamp(-64px, -4vw, -20px);
+  bottom: clamp(-64px, -4vw, -24px);
+  width: clamp(120px, 14vw, 220px);
+}
+
+.fig-presenta-estallido {
+  z-index: 1;
+  top: clamp(-44px, -3vw, -22px);
+  left: clamp(-44px, -3vw, -18px);
+  width: clamp(60px, 6vw, 96px);
+}
+
+/* Mis voces: each voice's figure closes its chapter line. */
+.fig-voz {
+  position: static;
+  flex: none;
+  width: clamp(40px, 4.2vw, 64px);
+  margin-bottom: 2px;
+}
+
+.fig-voz.figura--ondas {
+  width: clamp(36px, 3.8vw, 58px);
+}
+
+/* Sobre mí: a pink sun behind her and lime waves beside her, inside the celeste panel. */
+.sobre-portrait img {
+  z-index: 1;
+}
+
+.fig-sobre-sol {
+  z-index: 0;
+  top: 6%;
+  right: 4%;
+  width: 46%;
+}
+
+.fig-sobre-ondas {
+  z-index: 0;
+  top: 16%;
+  left: 6%;
+  width: 17%;
+}
+
+/* Marcas: a lime burst on the first piece's corner, a pink half sun rising behind the second. */
+.brands-piezas {
+  position: relative;
+  isolation: isolate;
+}
+
+.fig-marcas-estallido {
+  z-index: 2;
+  top: clamp(-40px, -2.6vw, -12px);
+  left: clamp(-40px, -2.6vw, -8px);
+  width: clamp(60px, 6.6vw, 104px);
+}
+
+.fig-marcas-medio {
+  z-index: -1;
+  top: clamp(8px, 2.4vw, 40px);
+  right: 10%;
+  width: clamp(140px, 15vw, 240px);
+}
+
+/* Contact band: a pink sun rising from the band's foot at the right, a lime burst at its shoulder. */
+.contacto {
+  --medio: clamp(120px, 20vw, 320px);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.contacto-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.fig-contacto-medio {
+  right: clamp(16px, 6vw, 120px);
+  bottom: 0;
+  width: var(--medio);
+}
+
+.fig-contacto-estallido {
+  right: calc(clamp(16px, 6vw, 120px) + var(--medio) * 0.82);
+  bottom: calc(var(--medio) * 0.34);
+  width: clamp(48px, 5vw, 84px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A figure grows in once, settling on its size, as its part reaches the screen;
+     a half sun rises instead. */
+  .fig[data-escena="off"],
+  [data-escena="off"] .fig {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -40deg;
+  }
+
+  .fig.figura--medio[data-escena="off"] {
+    scale: 1;
+    rotate: 0deg;
+    translate: 0 70%;
+  }
+
+  .fig[data-escena="on"],
+  [data-escena="on"] .fig {
+    transition:
+      opacity 400ms var(--ease-out) 260ms,
+      scale 900ms var(--ease-out) 260ms,
+      rotate 1100ms var(--ease-out) 260ms,
+      translate 1100ms var(--ease-out) 200ms;
+  }
+}
+
+/* ---------- Press: every control gives way under the finger ---------- */
+
+/* One motion language for the controls: colour changes over --t-state, and a press scales the
+   control to 97% at once and lets it back over --t-press, so a tap on a phone is felt, not guessed.
+   Scale only, no travel: it stays under reduced motion. */
+.btn,
+.reel-btn,
+.tile-play,
+.tile-close,
+.row-btn,
+.menu-btn,
+.menu-close,
+.filters button,
+.share :is(a, button),
+.type {
+  transition:
+    background-color var(--t-state) var(--ease-out),
+    border-color var(--t-state) var(--ease-out),
+    color var(--t-state) var(--ease-out),
+    opacity var(--t-state) var(--ease-out),
+    scale var(--t-press) var(--ease-out),
+    translate var(--t-press) var(--ease-out);
+}
+
+:is(.btn, .reel-btn:not(:disabled), .tile-play, .tile-close, .row-btn, .menu-btn, .menu-close, .filters button, .share :is(a, button)):active {
+  scale: 0.97;
+  transition-duration: var(--t-state), var(--t-state), var(--t-state), var(--t-state), 0ms, 0ms;
+}
+
+.type:active {
+  scale: 0.99;
+}
+
+@media (max-width: 1180px) {
+  .nav-links,
+  .nav-end > .lang {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1100px) {
+  .row {
+    grid-template-columns: 52px minmax(0, 1fr) 6.5rem;
+    grid-template-areas:
+      "btn title len"
+      "btn credits credits";
+    row-gap: 4px;
+  }
+
+  .row-kind {
+    display: none;
+  }
+
+  .row--area,
+
+  .row--outlet {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title len"
+      "credits credits";
+  }
+
+  .socials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  /* Noticias: the lead stacks; the second line becomes a list with the photo to the right. */
+  .story-lead,
+  .news-home-head,
+  .news-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story-second,
+  .story-second[data-count] {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 8px;
+  }
+
+  .story-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    gap: 16px;
+    align-items: start;
+    padding: 20px 0;
+  }
+
+  .story-card + .story-card {
+    border-top: 1px solid var(--rule);
+  }
+
+  .story-card + .story-card::before {
+    content: none;
+  }
+
+  .story-card-pic {
+    order: 2;
+    margin: 0;
+  }
+
+  .story-card-title {
+    font-size: 1.3125rem;
+  }
+
+  .story-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+  }
+
+  .story-row-side {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .presenta,
+  .section-head,
+  .page-head,
+  .area-head,
+  .brands,
+  .contact-top,
+  .highlight-inner,
+  .sobre,
+  .contact-grid,
+  .pie,
+  .service,
+  .service--flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service,
+  .service--flip {
+    grid-template-areas:
+      "copy"
+      "media";
+  }
+
+  .presenta-media {
+    max-width: 480px;
+  }
+
+  .area-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* One column: the offer, then her pieces side by side, then the numbers and what it includes. */
+  .brands--piezas .brands-lado {
+    display: contents;
+  }
+
+  .brands--piezas .brands-copy {
+    order: 1;
+  }
+
+  .brands-piezas {
+    order: 2;
+  }
+
+  .brands--piezas :is(.brands-metrics, .brands-list) {
+    order: 3;
+  }
+
+  .brands-piezas > :nth-child(2) {
+    margin-top: clamp(32px, 8vw, 64px);
+  }
+
+  /* One column: name and languages, then the proof, then what it includes, then how to hire. */
+  .voz,
+  .voz--flip {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .voz-lado,
+  .voz-cuerpo {
+    display: contents;
+  }
+
+  .voz-head .voz-title {
+    max-width: none;
+  }
+
+  .voz-texto {
+    order: 1;
+    margin-top: 20px;
+  }
+
+  .voz-media {
+    order: 2;
+    margin-top: 32px;
+  }
+
+  .voz-more {
+    order: 3;
+  }
+
+  .voz-acciones {
+    order: 4;
+  }
+
+  /* One column: title, portrait, story, facts, journey. */
+  .sobre {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .sobre-side,
+  .sobre-story {
+    display: contents;
+  }
+
+  .sobre-title {
+    order: 1;
+  }
+
+  .sobre-portrait {
+    order: 2;
+    width: min(100%, 560px);
+    margin-top: 28px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .sobre-texto {
+    order: 3;
+  }
+
+  .ficha {
+    order: 4;
+    margin-top: 40px;
+    max-width: 560px;
+  }
+
+  .recorrido {
+    order: 5;
+  }
+
+  /* On one column the highlight says why it is there before showing the piece. */
+  .highlight-copy {
+    order: -1;
+  }
+
+  .area-work--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-aside {
+    position: static;
+  }
+
+  .serif-list--cols {
+    columns: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  /* On a phone her five pictograms sit three over two, centred, instead of a ragged 3 + 2. */
+  .facetas {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 4px;
+  }
+
+  .faceta {
+    grid-column: span 2;
+    justify-self: center;
+  }
+
+  .faceta:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .faceta a {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* On a phone the stage is a little lower and the pieces stand on the lower third, so a wide piece
+     leaves its spare height above it, by the heading, not split into two bands around it. */
+  .cine {
+    --cine-h: clamp(260px, 48svh, 400px);
+  }
+
+  .cine-track {
+    align-items: flex-end;
+    margin-top: 20px;
+  }
+
+  /* On a phone the burst moves to the band's top corner, clear of the full-width buttons. */
+  .fig-contacto-estallido {
+    top: 20px;
+    right: 20px;
+    bottom: auto;
+    width: 46px;
+  }
+
+  /* On a phone a chapter's name keeps to two lines: the concept large, the rest of it under it in her italic. */
+  .voz-title em {
+    display: block;
+    margin-top: 0.12em;
+    font-size: 0.6em;
+    line-height: 1.1;
+  }
+
+  /* On a phone the year sits beside its square, what and where beneath it. */
+  .hito {
+    grid-template-columns: var(--mark) minmax(0, 1fr);
+    grid-template-areas:
+      "mark year"
+      ". copy";
+    column-gap: 18px;
+    row-gap: 8px;
+  }
+
+  .hito-year {
+    grid-area: year;
+  }
+
+  .hito-mark {
+    grid-area: mark;
+  }
+
+  .hito-copy {
+    grid-area: copy;
+  }
+
+  .hito:not(:last-child)::before {
+    left: calc(var(--mark) / 2 - 0.75px);
+  }
+
+  .tambien {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .encuadre {
+    --c: 20px;
+    --hud: 12px;
+    padding: 56px 18px 52px;
+  }
+
+  .encuadre-visor {
+    font-size: 0.6875rem;
+  }
+
+  .encuadre-audio {
+    gap: 6px;
+  }
+
+  .al-aire {
+    bottom: 16px;
+    height: 42px;
+  }
+
+  .al-aire-label {
+    padding: 0 10px 0 var(--gutter);
+    font-size: 0.6875rem;
+  }
+
+  .al-aire-pista li {
+    font-size: 0.9375rem;
+  }
+
+  .al-aire-pista li::after {
+    margin: 0 12px;
+  }
+
+  .al-aire-pausa {
+    width: 42px;
+  }
+
+  :root {
+    --nav-h: 60px;
+  }
+
+  .wordmark {
+    gap: 10px;
+    font-size: 1.3125rem;
+  }
+
+  .wordmark-mark {
+    height: 36px;
+  }
+
+  .wordmark-text {
+    padding-left: 10px;
+    line-height: 36px;
+  }
+
+  .nav-inner .nav-cta {
+    display: none;
+  }
+
+  .nav-inner {
+    gap: 10px;
+  }
+
+  .zocalo-name {
+    padding-right: var(--gutter);
+  }
+
+  .zocalo-concepts {
+    width: auto;
+    padding: 4px 8px 4px calc(var(--gutter) - 10px);
+  }
+
+  .zocalo-concepts ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .zocalo-concepts a {
+    height: 44px;
+    padding: 0 10px;
+  }
+
+  .actions .btn,
+  .contact-actions .btn,
+  .form-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .btn--wide {
+    min-width: 0;
+  }
+
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    min-height: 76px;
+  }
+
+  .row-len {
+    font-size: 0.875rem;
+  }
+
+  .row-credits {
+    font-size: 0.875rem;
+  }
+
+  .row--area .row-len,
+
+  .row--area {
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-areas:
+      "btn title"
+      "btn credits";
+  }
+
+  .row--outlet {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cine {
+    --cine-h: min(58svh, 420px);
+    --cine-side: 0.9;
+  }
+
+  .cine-head {
+    align-items: start;
+  }
+
+  .cine-foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "bar bar"
+      "link btns";
+  }
+
+  .creds,
+  .socials,
+  .field-row,
+  .types,
+  .pie-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters-count {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .pie-base {
+    flex-direction: column;
+  }
+}
+
+/* While a story or section streams in, its place is held so the footer does not jump up. */
+.news-wait {
+  min-height: 100svh;
 }
