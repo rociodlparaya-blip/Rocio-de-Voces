@@ -78,6 +78,14 @@ export const area = defineType({
         }),
         defineField({ name: "image", title: "Imagen", type: "image", options: { hotspot: true } }),
         defineField({ name: "imageAlt", title: "Descripción de la imagen", type: "localeString" }),
+        defineField({
+          name: "video",
+          title: "Video que se reproduce solo",
+          description:
+            "Opcional. Pegá el link de un video de YouTube: se reproduce solo, sin sonido y en bucle sobre la imagen, con un botón para activar el audio.",
+          type: "url",
+          validation: (r) => r.uri({ scheme: ["https"] }),
+        }),
         defineField({ name: "url", title: "Enlace", type: "url" }),
         defineField({ name: "linkLabel", title: "Texto del enlace", type: "localeString" }),
       ],

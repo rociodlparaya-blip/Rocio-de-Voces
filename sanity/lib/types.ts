@@ -46,6 +46,8 @@ export type Area = {
     body: L;
     image: SanityImage | null;
     imageAlt: L;
+    /** A YouTube link that plays by itself, muted and looping, over the image. */
+    video: string | null;
     url: string | null;
     linkLabel: L;
     work: Work | null;
@@ -97,7 +99,17 @@ export type About = {
   formation: { title: L; detail: L }[] | null;
 };
 
-export type Outlet = { _id: string; name: string; role: L; period: string | null; medium: string | null };
+export type Outlet = {
+  _id: string;
+  name: string;
+  role: L;
+  period: string | null;
+  medium: string | null;
+  /** A media outlet, a brand or an event; unset counts as an outlet. */
+  kind: "medio" | "marca" | "evento" | null;
+  /** The area page whose "Trabajé con" strip lists it; unset follows its kind. */
+  area: AreaKey | null;
+};
 
 export type OfferKind = "curso" | "asesoria" | "hotmart" | "ingles" | "merch";
 export type OfferModality = "presencial" | "online" | "hibrido";

@@ -60,6 +60,24 @@ export function CheckIcon({ className }: IconProps) {
   );
 }
 
+export function SoundOnIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <path d="M3.5 9h4l5-4.5v15l-5-4.5h-4z" fill="currentColor" />
+      <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" {...stroke} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SoundOffIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+      <path d="M3.5 9h4l5-4.5v15l-5-4.5h-4z" fill="currentColor" />
+      <path d="m16 9.5 5 5M21 9.5l-5 5" {...stroke} />
+    </svg>
+  );
+}
+
 export function CloseIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">

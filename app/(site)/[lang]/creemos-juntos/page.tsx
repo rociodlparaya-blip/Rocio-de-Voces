@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { SocialList } from "../../../components/blocks";
 import { ContactForm, ContactFormWithType } from "../../../components/contact-form";
 import { CopyEmail } from "../../../components/copy-email";
+import { SubHead } from "../../../components/sub-head";
 import { EMAIL_FALLBACK, getSettings } from "../../../content/data";
 import { pageMeta } from "../../../content/meta";
 import { ui } from "../../../content/ui";
@@ -24,21 +25,18 @@ export default async function CreemosJuntos({ params }: PageProps<"/[lang]/creem
   const labels = { ...t.form };
 
   return (
-    <div className="contact-page">
-      <header className="page-head page-head--form">
-        <h1>{t.form.title}</h1>
-        <p className="lede">{t.form.lede}</p>
-      </header>
-      <div className="contact-grid">
+    <div className="sub sub--contacto">
+      <SubHead tono="celeste" title={t.form.title} lede={t.form.lede} />
+      <div className="ct-grid">
+        <div className="ct-hoja">
         {/* The form reads ?tipo= on the client; the same form, unselected, is what prerenders. */}
         <Suspense fallback={<ContactForm to={email} labels={labels} />}>
           <ContactFormWithType to={email} labels={labels} />
         </Suspense>
-        <aside className="contact-aside" aria-labelledby="direct-title">
-          <h2 id="direct-title" className="list-head">
-            {t.form.direct}
-          </h2>
-          <a className="aside-mail" href={`mailto:${email}`}>
+        </div>
+        <aside className="ct-lado" aria-labelledby="direct-title">
+          <h2 id="direct-title">{t.form.direct}</h2>
+          <a className="ct-mail" href={`mailto:${email}`}>
             {email.slice(0, email.indexOf("@"))}
             <wbr />
             {email.slice(email.indexOf("@"))}
@@ -46,8 +44,8 @@ export default async function CreemosJuntos({ params }: PageProps<"/[lang]/creem
           <CopyEmail email={email} label={t.contact.copy} done={t.contact.copied} />
           {(settings?.socials ?? []).length > 0 && (
             <>
-              <h2 className="list-head aside-head">{t.form.elsewhere}</h2>
-              <SocialList socials={settings!.socials!} className="socials socials--stack" />
+              <h2 className="ct-lado-otro">{t.form.elsewhere}</h2>
+              <SocialList socials={settings!.socials!} className="ct-redes" />
             </>
           )}
         </aside>

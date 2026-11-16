@@ -20,7 +20,7 @@ export const FLAGS_QUERY = defineQuery(`{
 
 const AREA_FIELDS = /* groq */ `
   key, title, concept, summary, intro, audience, services, languages, equipment, image, imageAlt, imageCaption,
-  "highlight": highlight{ title, body, image, imageAlt, url, linkLabel, "work": work->{${WORK_FIELDS}} },
+  "highlight": highlight{ title, body, video, image, imageAlt, url, linkLabel, "work": work->{${WORK_FIELDS}} },
   metrics, mediaKitUrl, showInstagram,
   "pieces": pieces[]->{${WORK_FIELDS}}
 `;
@@ -42,7 +42,7 @@ export const DEMOS_QUERY = defineQuery(
 export const ABOUT_QUERY = defineQuery(`*[_id == "about"][0]{heading, body, quote, portrait, portraitAlt, milestones[]{_key, year, ongoing, kind, title, detail}, formation}`);
 
 export const OUTLETS_QUERY = defineQuery(
-  `*[_type == "outlet"] | order(coalesce(order, 999) asc, name asc){_id, name, role, period, medium}`,
+  `*[_type == "outlet"] | order(coalesce(order, 999) asc, name asc){_id, name, role, period, medium, kind, area}`,
 );
 
 // Cursos y productos. Each one with a page has an address; the list only needs the card's fields.

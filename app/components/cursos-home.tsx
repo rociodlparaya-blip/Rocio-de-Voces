@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Offer } from "@/sanity/lib/types";
+import { Deslizador } from "./deslizador";
 import { offerFacts, offerHref } from "./offers";
 import { SanityImg } from "./sanity-image";
 import { ArrowIcon, ArrowRightIcon } from "./icons";
+import { Titulo } from "./titulo";
 import { paragraphs, tr } from "../content/text";
 import { ui } from "../content/ui";
 import { href, type Lang } from "../i18n";
@@ -97,6 +100,34 @@ const FALLBACK_COURSES: FallbackCourse[] = [
   },
 ];
 
+/** Her own photo for the cover of each kind, until the course has its own image. */
+const PORTADAS: Record<string, string> = {
+  curso: "/media/rocio-escenario.jpg",
+  asesoria: "/media/rocio-evento-credencial-1.webp",
+  hotmart: "/media/rocio-estudio-pronostico.webp",
+  ingles: "/media/rocio-evento-credencial-2.webp",
+  merch: "/media/rocio-presentes-stream.jpg",
+};
+
+type Tarjeta = {
+  id: string;
+  kind: string;
+  badge: string;
+  title: string;
+  page: string | null;
+  facts: string[];
+  desc: string;
+  price: string;
+  image: Offer["image"];
+  imageAlt: string;
+  cta: { label: string; href: string; external: boolean };
+};
+
+/**
+ * Courses, coaching and products as four cards, two by two. Each has a cover: its own image when
+ * she has uploaded one, or one of her own photos, with the kind on a
+ * pasted label and its number. Under it the name in the serif, the facts, what it is and the way in.
+ */
 export function CursosHome({
   lang,
   offers = [],
@@ -106,127 +137,114 @@ export function CursosHome({
 }) {
   const t = ui[lang].offers;
   const published = offers.filter((o) => o.title?.es);
+  const contacto = href(lang, "contacto");
+
+  const tarjetas: Tarjeta[] =
+    published.length > 0
+      ? published.map((o) => {
+          const title = tr(o.title, lang);
+          const page = offerHref(lang, o);
+          const label = tr(o.buttonLabel, lang) || t.fallbackButton;
+          return {
+            id: o._id,
+            kind: o.kind,
+            badge: o.kind ? t.kinds[o.kind] : "",
+            title,
+            page,
+            facts: [offerFacts(o, lang)].filter(Boolean),
+            desc: paragraphs(o.description, lang)[0] ?? "",
+            price: tr(o.price, lang),
+            image: o.image,
+            imageAlt: tr(o.imageAlt, lang) || title,
+            cta: o.url
+              ? { label, href: o.url, external: true }
+              : page
+                ? { label: t.see, href: page, external: false }
+                : { label, href: `${contacto}?tipo=otros&sobre=${encodeURIComponent(title)}`, external: false },
+          };
+        })
+      : FALLBACK_COURSES.map((c) => ({
+          id: c.id,
+          kind: c.kind,
+          badge: c.badge[lang],
+          title: c.title[lang],
+          page: null,
+          facts: [c.format[lang], c.duration[lang]],
+          desc: c.description[lang],
+          price: "",
+          image: null,
+          imageAlt: "",
+          cta: { label: c.cta[lang], href: `${contacto}?tipo=otros&sobre=${c.targetParam}`, external: false },
+        }));
 
   return (
     <section className="block cursos-home" aria-labelledby="cursos-home-title">
       <div className="cursos-home-inner">
-        {/* Header */}
         <header className="cursos-head">
-          <div className="cursos-head-copy">
-            <span className="cursos-badge">
-              {lang === "es" ? "Formación y Capacitación" : "Training & Coaching"}
-            </span>
-            <h2 id="cursos-home-title">{t.title}</h2>
+          <h2 id="cursos-home-title" className="titulo">
+            <Titulo text={t.title} />
+          </h2>
+          <div className="cursos-head-side">
             <p className="cursos-lede">
               {lang === "es"
                 ? "Capacitaciones prácticas, coaching individual y programas para potenciar tu forma de comunicar, hablar en público y expresarte con soltura."
                 : "Practical workshops, individual coaching, and programs to elevate how you communicate, speak in public, and express yourself with confidence."}
             </p>
-          </div>
-          <div className="cursos-head-action">
-            <Link className="btn btn--wide" href={href(lang, "cursos")}>
+            <Link className="pill" href={href(lang, "cursos")}>
               {lang === "es" ? "Ver todos los programas" : "Explore all programs"}
-              <ArrowRightIcon />
             </Link>
           </div>
         </header>
 
-        {/* Dynamic Published Offers or DEVOLUCIÓN §8 Tracks */}
-        <div className="cursos-grid">
-          {published.length > 0
-            ? published.map((o) => {
-                const title = tr(o.title, lang);
-                const page = offerHref(lang, o);
-                const facts = offerFacts(o, lang);
-                const buttonLabel = tr(o.buttonLabel, lang) || t.fallbackButton;
-                const [desc] = paragraphs(o.description, lang);
-                const kindLabel = o.kind ? t.kinds[o.kind] : "";
+        <ul className="cursos-dos" id="cursos-carril">
+          {tarjetas.map((c, n) => {
+            const foto = PORTADAS[c.kind] ?? PORTADAS.curso;
+            return (
+              <li key={c.id} className="curso-t">
+                <div className="curso-t-portada">
+                  {c.image ? (
+                    <SanityImg image={c.image} alt={c.imageAlt} sizes="(max-width: 760px) 92vw, 46vw" fill />
+                  ) : (
+                    <Image src={foto} alt="" sizes="(max-width: 760px) 92vw, 46vw" fill />
+                  )}
+                  <span className="curso-t-num tnum" aria-hidden="true">
+                    {String(n + 1).padStart(2, "0")}
+                  </span>
+                  {c.badge && <span className="curso-t-etiqueta">{c.badge}</span>}
+                </div>
 
-                return (
-                  <article key={o._id} className="curso-card" data-kind={o.kind}>
-                    <div className="curso-card-top">
-                      {kindLabel && <span className="curso-kind-pill">{kindLabel}</span>}
-                      {facts && <span className="curso-facts-pill">{facts}</span>}
-                    </div>
-
-                    <h3 className="curso-title">
-                      {page ? <Link href={page}>{title}</Link> : title}
-                    </h3>
-
-                    {desc && <p className="curso-desc">{desc}</p>}
-
-                    {tr(o.price, lang) && (
-                      <p className="curso-price tnum">
-                        <span className="curso-price-label">
-                          {lang === "es" ? "Inversión:" : "Price:"}
-                        </span>{" "}
-                        <strong>{tr(o.price, lang)}</strong>
-                      </p>
+                <div className="curso-t-cuerpo">
+                  <h3 className="curso-t-titulo">{c.page ? <Link href={c.page}>{c.title}</Link> : c.title}</h3>
+                  {c.facts.length > 0 && (
+                    <ul className="curso-t-datos">
+                      {c.facts.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {c.desc && <p className="curso-t-desc">{c.desc}</p>}
+                  <div className="curso-t-pie">
+                    {c.cta.external ? (
+                      <a className="pill pill--primary" href={c.cta.href} target="_blank" rel="noreferrer">
+                        {c.cta.label}
+                        <ArrowIcon />
+                      </a>
+                    ) : (
+                      <Link className="pill pill--primary" href={c.cta.href}>
+                        {c.cta.label}
+                        <ArrowRightIcon />
+                      </Link>
                     )}
-
-                    <div className="curso-footer">
-                      {o.url ? (
-                        <a
-                          className="btn btn--primary btn--small"
-                          href={o.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {buttonLabel}
-                          <ArrowIcon />
-                        </a>
-                      ) : page ? (
-                        <Link className="btn btn--primary btn--small" href={page}>
-                          {t.see}
-                          <ArrowRightIcon />
-                        </Link>
-                      ) : (
-                        <Link
-                          className="btn btn--primary btn--small"
-                          href={`${href(lang, "contacto")}?tipo=otros&sobre=${encodeURIComponent(title)}`}
-                        >
-                          {buttonLabel}
-                          <ArrowRightIcon />
-                        </Link>
-                      )}
-                    </div>
-                  </article>
-                );
-              })
-            : FALLBACK_COURSES.map((c) => (
-                <article key={c.id} className="curso-card" data-kind={c.kind}>
-                  <div className="curso-card-top">
-                    <span className="curso-kind-pill">{c.badge[lang]}</span>
-                    <span className="curso-facts-pill">{c.format[lang]}</span>
+                    {c.price && <p className="curso-t-precio tnum">{c.price}</p>}
                   </div>
-
-                  <h3 className="curso-title">{c.title[lang]}</h3>
-
-                  <div className="curso-meta-facts">
-                    <span className="curso-duration-tag">
-                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm.5 4v3.8l2.6 1.5-.7 1.3-3.4-2V4h1.5z" />
-                      </svg>
-                      {c.duration[lang]}
-                    </span>
-                  </div>
-
-                  <p className="curso-desc">{c.description[lang]}</p>
-
-                  <div className="curso-footer">
-                    <Link
-                      className="btn btn--primary btn--small"
-                      href={`${href(lang, "contacto")}?tipo=otros&sobre=${c.targetParam}`}
-                    >
-                      {c.cta[lang]}
-                      <ArrowRightIcon />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-        </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {/* On phones the cards slide sideways; these are their dots. */}
+        <Deslizador carril="#cursos-carril" label={t.title} nombres={tarjetas.map((c) => c.title)} />
       </div>
     </section>
   );
 }
-

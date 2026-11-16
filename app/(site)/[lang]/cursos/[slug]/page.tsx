@@ -2,18 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { imageUrl } from "@/sanity/lib/image";
-import type { OfferDetail } from "@/sanity/lib/types";
 import { ContactBand } from "../../../../components/blocks";
 import { ArrowLeftIcon, ArrowRightIcon } from "../../../../components/icons";
 import { OfferCta, offerFacts, offerHref } from "../../../../components/offers";
 import { SanityImg } from "../../../../components/sanity-image";
 import { ShareBar } from "../../../../components/share";
 import { StoryBody } from "../../../../components/story-body";
+import { Titulo } from "../../../../components/titulo";
+import { Picto } from "../../../../components/voces-home";
 import { getOffer, getOfferSlugs, getSettings } from "../../../../content/data";
 import { absoluteUrl, pageMeta } from "../../../../content/meta";
 import { paragraphs, tr } from "../../../../content/text";
 import { BRAND, ui } from "../../../../content/ui";
-import { href, isLang, LOCALES, type Lang } from "../../../../i18n";
+import { href, isLang, LOCALES } from "../../../../i18n";
 
 export async function generateStaticParams() {
   const slugs = await getOfferSlugs();
@@ -82,158 +83,176 @@ async function Course({ params }: Pick<PageProps<"/[lang]/cursos/[slug]">, "para
       }
     : null;
 
+  const facts: { icon: Parameters<typeof Picto>[0]["name"]; label: string; value: string }[] = [
+    { icon: offer.modality === "online" ? ("pantalla" as const) : ("lugar" as const), label: t.offers.facts.modality, value: offer.modality ? t.offers.modalities[offer.modality] : "" },
+    { icon: "reloj" as const, label: t.offers.facts.duration, value: tr(offer.duration, lang) },
+    { icon: "calendario" as const, label: t.offers.facts.schedule, value: tr(offer.schedule, lang) },
+    { icon: "lugar" as const, label: t.offers.facts.place, value: tr(offer.place, lang) },
+    { icon: "precio" as const, label: t.offers.facts.price, value: tr(offer.price, lang) },
+  ].filter((f) => f.value);
+  const hasMain = body.length > 0 || audience.length > 0 || outcomes.length > 0 || program.length > 0 || includes.length > 0;
+  const askHref = `${href(lang, "contacto")}?tipo=otros&sobre=${encodeURIComponent(title)}`;
+
   return (
     <>
-      <article className="course">
-        <header className="course-head">
-          <p className="course-kind">{t.offers.kind[offer.kind]}</p>
-          <h1>{title}</h1>
-          {paragraphs(offer.description, lang).map((p) => (
-            <p key={p} className="course-dek">
-              {p}
-            </p>
-          ))}
-        </header>
-
-        {offer.image && (
-          <figure className="course-cover">
-            <SanityImg image={offer.image} alt={tr(offer.imageAlt, lang)} sizes="(max-width: 1180px) 100vw, 1180px" preload />
-          </figure>
-        )}
-
-        <div className="course-grid">
-          <aside className="course-card" aria-label={t.offers.details}>
-            <Facts offer={offer} lang={lang} />
-            <OfferCta offer={offer} lang={lang} className="btn btn--primary course-cta" />
-            <Link className="link-arrow" href={`${href(lang, "contacto")}?tipo=otros&sobre=${encodeURIComponent(title)}`}>
-              {t.offers.questions}
-              <ArrowRightIcon />
-            </Link>
-          </aside>
-
-          <div className="course-main">
-            {body.length > 0 && <StoryBody blocks={body} lang={lang} textLang={bodyLang} />}
-
-            {audience.length > 0 && (
-              <section className="course-part" aria-labelledby="course-audience">
-                <h2 id="course-audience">{t.offers.audience}</h2>
-                {audience.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </section>
-            )}
-
-            {outcomes.length > 0 && (
-              <section className="course-part" aria-labelledby="course-outcomes">
-                <h2 id="course-outcomes">{t.offers.outcomes}</h2>
-                <ul className="course-list">
-                  {outcomes.map((o) => (
-                    <li key={o}>{o}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {program.length > 0 && (
-              <section className="course-part" aria-labelledby="course-program">
-                <h2 id="course-program">{t.offers.program}</h2>
-                <ol className="course-program">
-                  {program.map((p, i) => (
-                    <li key={p._key}>
-                      <span className="course-program-n tnum" aria-hidden>
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h3>{tr(p.title, lang)}</h3>
-                        {paragraphs(p.detail, lang).map((d) => (
-                          <p key={d}>{d}</p>
-                        ))}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
-            {includes.length > 0 && (
-              <section className="course-part" aria-labelledby="course-includes">
-                <h2 id="course-includes">{t.offers.includes}</h2>
-                <ul className="course-list">
-                  {includes.map((o) => (
-                    <li key={o}>{o}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            <div className="course-close">
-              <p>{title}</p>
-              {tr(offer.price, lang) && <p className="price tnum">{tr(offer.price, lang)}</p>}
-              <OfferCta offer={offer} lang={lang} />
-            </div>
-
-            <footer className="story-foot course-foot">
-              <ShareBar url={url} title={title} labels={shareLabels} />
-              <Link className="link-arrow link-arrow--back" href={href(lang, "cursos")}>
-                <ArrowLeftIcon />
-                {t.offers.back}
-              </Link>
-            </footer>
-          </div>
-        </div>
-
-        {jsonLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-          />
-        )}
-      </article>
-
-      {offer.others.length > 0 && (
-        <section className="block" aria-labelledby="course-others">
-          <h2 id="course-others" className="list-head">
-            {t.offers.others}
-          </h2>
-          <ul className="course-others">
-            {offer.others.map((o) => (
-              <li key={o._id}>
-                <Link href={offerHref(lang, o)!}>
-                  <span className="course-kind">{t.offers.kind[o.kind]}</span>
-                  <span className="course-others-title">{tr(o.title, lang)}</span>
-                  {offerFacts(o, lang) && <span className="course-others-facts">{offerFacts(o, lang)}</span>}
-                  <ArrowRightIcon />
+      <div className="sub">
+        <article className="cur-pag">
+          {/* The cover: the course named at poster size on the sun, its photo pasted beside it. */}
+          <header className="cur-cab">
+            <div className="cur-cab-in">
+              <div className="cur-cab-texto">
+                <Link className="cur-volver" href={href(lang, "cursos")}>
+                  <ArrowLeftIcon />
+                  {t.offers.back}
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+                <h1 className="titulo">
+                  <Titulo text={title} />
+                </h1>
+                {paragraphs(offer.description, lang).map((p) => (
+                  <p key={p} className="cur-bajada">
+                    {p}
+                  </p>
+                ))}
+                <div className="cur-acciones">
+                  <OfferCta offer={offer} lang={lang} className="pill pill--primary" />
+                  <Link className="pill" href={askHref}>
+                    {t.offers.questions}
+                  </Link>
+                </div>
+              </div>
+              {offer.image && (
+                <figure className="ar-foto cur-foto">
+                  <div className="ar-foto-marco">
+                    <SanityImg image={offer.image} alt={tr(offer.imageAlt, lang) || title} sizes="(max-width: 900px) 88vw, 36vw" fill preload />
+                  </div>
+                  <figcaption>{t.offers.kind[offer.kind]}</figcaption>
+                </figure>
+              )}
+            </div>
+          </header>
+
+          {/* Its facts on one sheet that straddles the field and the page. */}
+          {facts.length > 0 && (
+            <dl className="cur-ficha" aria-label={t.offers.details}>
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <span className="voz-oficio-icono">
+                    <Picto name={f.icon} />
+                  </span>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {hasMain && (
+            <div className="cur-main">
+              {body.length > 0 && <StoryBody blocks={body} lang={lang} textLang={bodyLang} />}
+
+              {audience.length > 0 && (
+                <section className="cur-parte" aria-labelledby="course-audience">
+                  <h2 id="course-audience">{t.offers.audience}</h2>
+                  {audience.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </section>
+              )}
+
+              {outcomes.length > 0 && (
+                <section className="cur-parte" aria-labelledby="course-outcomes">
+                  <h2 id="course-outcomes">{t.offers.outcomes}</h2>
+                  <ul className="cur-puntos">
+                    {outcomes.map((o) => (
+                      <li key={o}>{o}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {program.length > 0 && (
+                <section className="cur-parte" aria-labelledby="course-program">
+                  <h2 id="course-program">{t.offers.program}</h2>
+                  <ol className="cur-programa">
+                    {program.map((p, i) => (
+                      <li key={p._key}>
+                        <span className="cur-programa-n tnum" aria-hidden>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div>
+                          <h3>{tr(p.title, lang)}</h3>
+                          {paragraphs(p.detail, lang).map((d) => (
+                            <p key={d}>{d}</p>
+                          ))}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              {includes.length > 0 && (
+                <section className="cur-parte" aria-labelledby="course-includes">
+                  <h2 id="course-includes">{t.offers.includes}</h2>
+                  <ul className="cur-puntos">
+                    {includes.map((o) => (
+                      <li key={o}>{o}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+          )}
+
+          <footer className="cur-cierre">
+            {/* With nothing between the cover and here, the cover already holds these actions. */}
+            {hasMain && (
+            <div className="cur-cierre-hoja">
+              <p className="cur-cierre-titulo">{title}</p>
+              {tr(offer.price, lang) && <p className="cur-precio tnum">{tr(offer.price, lang)}</p>}
+              <div className="cur-acciones">
+                <OfferCta offer={offer} lang={lang} className="pill pill--primary" />
+                <Link className="pill" href={askHref}>
+                  {t.offers.questions}
+                </Link>
+              </div>
+            </div>
+            )}
+            <ShareBar url={url} title={title} labels={shareLabels} />
+          </footer>
+
+          {jsonLd && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+            />
+          )}
+        </article>
+
+        {offer.others.length > 0 && (
+          <nav className="ar-otras cur-otros" aria-labelledby="course-others">
+            <h2 id="course-others" className="titulo">
+              <Titulo text={t.offers.others} />
+            </h2>
+            <ul>
+              {offer.others.map((o, i) => (
+                <li key={o._id}>
+                  <Link className="ar-otra" data-n={i % 3} href={offerHref(lang, o)!}>
+                    <span className="cur-otro-tipo">{t.offers.kind[o.kind]}</span>
+                    <span className="cur-otro-nombre">{tr(o.title, lang)}</span>
+                    {offerFacts(o, lang) && <span className="ar-otra-resumen">{offerFacts(o, lang)}</span>}
+                    <span className="ar-otra-ir" aria-hidden="true">
+                      <ArrowRightIcon />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
 
       <ContactBand lang={lang} settings={settings} tipo="otros" />
     </>
-  );
-}
-
-/** Modality, length, dates, place and price: only the ones she filled in. */
-function Facts({ offer, lang }: { offer: OfferDetail; lang: Lang }) {
-  const t = ui[lang].offers;
-  const rows = [
-    [t.facts.modality, offer.modality ? t.modalities[offer.modality] : ""],
-    [t.facts.duration, tr(offer.duration, lang)],
-    [t.facts.schedule, tr(offer.schedule, lang)],
-    [t.facts.place, tr(offer.place, lang)],
-    [t.facts.price, tr(offer.price, lang)],
-  ].filter(([, v]) => v);
-  if (!rows.length) return null;
-  return (
-    <dl className="course-facts">
-      {rows.map(([k, v]) => (
-        <div key={k}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

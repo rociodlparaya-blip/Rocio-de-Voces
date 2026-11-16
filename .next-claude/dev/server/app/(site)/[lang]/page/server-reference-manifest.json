@@ -1,0 +1,35 @@
+{
+  "node": {
+    "80a226c144d4c7c789e975643838cd67670fab2139": {
+      "workers": {
+        "app/(site)/[lang]/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/[lang]/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/content/data.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/sanity/lib/live.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/node_modules/next-sanity/dist/live/server-actions/index.js [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "app/content/data.ts"
+    },
+    "c095b6addb78e57f78be59fa7395b750867d10bc52": {
+      "workers": {
+        "app/(site)/[lang]/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/[lang]/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/content/data.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/sanity/lib/live.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/node_modules/next-sanity/dist/live/server-actions/index.js [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "sanity/lib/live.ts"
+    },
+    "40749c6521a36bf1f6e31a7162fdd90d69796da9b6": {
+      "workers": {
+        "app/(site)/[lang]/page": {
+          "moduleId": "[project]/.next-internal/server/app/(site)/[lang]/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/content/data.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/sanity/lib/live.ts [app-rsc] (ecmascript)\", ACTIONS_MODULE2 => \"[project]/node_modules/next-sanity/dist/live/server-actions/index.js [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "exportedName": "revalidateSyncTagsAction",
+      "filename": "node_modules/next-sanity/dist/live/server-actions/index.js"
+    }
+  },
+  "edge": {}
+}

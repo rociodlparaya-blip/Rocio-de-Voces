@@ -66,7 +66,7 @@ export const structure: StructureResolver = (S) =>
             ]),
         ),
       S.listItem().title("Sobre mí").icon(UserIcon).child(S.document().schemaType("about").documentId("about").title("Sobre mí")),
-      S.listItem().title("Medios y trayectoria").icon(MicrophoneIcon).child(S.documentTypeList("outlet").title("Medios")),
+      S.listItem().title("Medios, marcas y eventos").icon(MicrophoneIcon).child(S.documentTypeList("outlet").title("Medios, marcas y eventos")),
       S.divider(),
       S.listItem().title("Cursos y productos").icon(BasketIcon).child(S.documentTypeList("offer").title("Cursos y productos")),
       S.listItem()

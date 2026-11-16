@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Area, Settings, SiteFlags, Social } from "@/sanity/lib/types";
 import { EMAIL_FALLBACK } from "../content/data";
@@ -5,8 +6,18 @@ import { tr } from "../content/text";
 import { BRAND, ui } from "../content/ui";
 import { href, type Lang, type RouteKey } from "../i18n";
 import { CopyEmail } from "./copy-email";
-import { Figura } from "./figura";
 import { ArrowIcon, ArrowRightIcon } from "./icons";
+import { Titulo } from "./titulo";
+import { Picto } from "./voces-home";
+
+/** The pictogram of each kind of proposal in the contact band. */
+const TIPO_ICONO: Record<string, Parameters<typeof Picto>[0]["name"]> = {
+  periodismo: "camara",
+  locucion: "mic",
+  conduccion: "escenario",
+  marcas: "marca",
+  otros: "chispa",
+};
 
 const SOCIAL_NAMES: Record<string, string> = {
   instagram: "Instagram",
@@ -50,7 +61,7 @@ export function SocialList({ socials, className = "socials" }: { socials: Social
   );
 }
 
-/** The enhanced contact band: an invitation, proposal category chips, email, and quick-start actions. */
+/** The closing band: the invitation at poster size, her address, and the kinds of proposal as a ruled list. */
 export function ContactBand({
   lang,
   settings,
@@ -81,64 +92,57 @@ export function ContactBand({
     <section className="contacto" aria-labelledby="contacto-title">
       <div className="contacto-inner">
         <div className="contact-top">
-          <div className="contact-heading-group">
-            <span className="contacto-kicker">
-              {lang === "es" ? "Comencemos a trabajar" : "Let's work together"}
-            </span>
-            <h2 id="contacto-title">{title ?? t.title}</h2>
-          </div>
+          <h2 id="contacto-title" className="titulo">
+            <Titulo text={title ?? t.title} />
+          </h2>
           <p className="contact-lede">{lede ?? t.lede}</p>
         </div>
 
-        {/* Quick proposal type selectors from DEVOLUCIÓN §3 */}
-        <div className="contacto-types-wrap">
-          <span className="contacto-types-label">
-            {lang === "es"
-              ? "¿Qué tipo de propuesta tenés en mente?"
-              : "What kind of project do you have in mind?"}
-          </span>
-          <div className="contacto-pills">
-            {proposalKeys.map((p) => (
-              <Link
-                key={p.key}
-                href={`${href(lang, "contacto")}?tipo=${p.key}`}
-                className="contacto-pill"
-              >
-                <span>{p.label}</span>
-                <ArrowRightIcon />
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Direct Email Box & Main Action */}
-        <div className="contacto-direct-box">
-          <div className="contacto-email-wrap">
-            <span className="contacto-email-label">
-              {lang === "es" ? "Escribime directo a:" : "Or write directly to:"}
+        <div className="contacto-cuerpo">
+          {/* Her address at headline size, then the two ways to use it. */}
+          <div className="contacto-mail">
+            <span className="contacto-etiqueta">
+              {lang === "es" ? "Escribime directo a" : "Write to me at"}
             </span>
             <a className="email" href={`mailto:${email}`}>
               <EmailText email={email} />
             </a>
+            <div className="contact-actions">
+              <Link className="pill pill--primary" href={formHref}>
+                {t.cta}
+                <ArrowRightIcon />
+              </Link>
+              <CopyEmail email={email} label={t.copy} done={t.copied} />
+            </div>
+            <p className="contacto-nota">
+              {lang === "es"
+                ? "Respondo personalmente en menos de 24 horas hábiles. Cotizaciones a medida para canales, productoras, agencias y empresas."
+                : "I personally reply within 24 business hours. Tailored proposals for broadcasters, production companies, and brands."}
+            </p>
           </div>
 
-          <div className="contact-actions">
-            <Link className="btn btn--primary" href={formHref}>
-              {t.cta}
-              <ArrowRightIcon />
-            </Link>
-            <CopyEmail email={email} label={t.copy} done={t.copied} />
-          </div>
-        </div>
-
-        {/* Professional Trust Guarantee */}
-        <div className="contacto-guarantee">
-          <span className="contacto-guarantee-dot" aria-hidden="true" />
-          <p>
-            {lang === "es"
-              ? "Respondo personalmente en menos de 24 horas hábiles. Cotizaciones a medida para canales, productoras, agencias y empresas."
-              : "I personally reply within 24 business hours. Tailored proposals for broadcasters, production companies, and brands."}
-          </p>
+          {/* What the proposal is about: each line opens the form already on that subject. */}
+          <nav
+            className="contacto-tipos"
+            aria-label={lang === "es" ? "Tipo de propuesta" : "Kind of project"}
+          >
+            <p className="contacto-etiqueta">
+              {lang === "es" ? "¿Qué tenés en mente?" : "What do you have in mind?"}
+            </p>
+            <ol>
+              {proposalKeys.map((p) => (
+                <li key={p.key}>
+                  <Link href={`${href(lang, "contacto")}?tipo=${p.key}`}>
+                    <span className="voz-oficio-icono">
+                      <Picto name={TIPO_ICONO[p.key] ?? "chispa"} />
+                    </span>
+                    {p.label}
+                    <ArrowRightIcon />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
       </div>
     </section>
@@ -169,8 +173,8 @@ export function SiteFooter({
   return (
     <footer className="pie">
       <div className="pie-brand">
-        <Link className="wordmark wordmark--pie" href={href(lang, "home")}>
-          Rocío <em>de</em> Voces
+        <Link className="pie-logo" href={href(lang, "home")} aria-label={`${BRAND}, ${t.nav.home}`}>
+          <Image src="/media/Logo.png" alt="" width={788} height={327} sizes="220px" />
         </Link>
         <p>{t.footer.role}</p>
         <a className="pie-mail" href={`mailto:${email}`}>

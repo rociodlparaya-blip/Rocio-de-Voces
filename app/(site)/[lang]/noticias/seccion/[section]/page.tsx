@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactBand } from "../../../../../components/blocks";
 import { NewsFront, SectionNav } from "../../../../../components/news";
+import { SubHead } from "../../../../../components/sub-head";
 import { getNewsSections, getPosts, getSettings } from "../../../../../content/data";
 import { pageMeta } from "../../../../../content/meta";
 import { paragraphs, tr } from "../../../../../content/text";
@@ -53,13 +54,13 @@ async function Section({ params }: Pick<PageProps<"/[lang]/noticias/seccion/[sec
 
   return (
     <>
-      <header className="page-head news-head">
-        <h1>{tr(current.title, lang)}</h1>
-        <p className="lede">{description || t.news.lede}</p>
-      </header>
-      <div className="news">
-        <SectionNav sections={sections} lang={lang} current={section} />
-        {filed.length === 0 ? <p className="empty">{t.news.empty}</p> : <NewsFront posts={filed} lang={lang} />}
+      <div className="sub">
+        <SubHead tono="wash" title={tr(current.title, lang)} lede={description || t.news.lede}>
+          <SectionNav sections={sections} lang={lang} current={section} />
+        </SubHead>
+        <div className="sub-cuerpo news">
+          {filed.length === 0 ? <p className="sub-vacio">{t.news.empty}</p> : <NewsFront posts={filed} lang={lang} />}
+        </div>
       </div>
       <ContactBand lang={lang} settings={settings} />
     </>

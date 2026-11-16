@@ -5,6 +5,7 @@ import { ui } from "../content/ui";
 import { href, sectionHref, type Lang } from "../i18n";
 import { ArrowRightIcon } from "./icons";
 import { SanityImg } from "./sanity-image";
+import { Titulo } from "./titulo";
 
 /**
  * Noticias as a newspaper page in the site's own paper and ink: the lead story large, a second line
@@ -277,10 +278,10 @@ export function NewsFront({
 }
 
 /**
- * "Últimas noticias" on the landing as a product newsroom: one bordered grid of cells split by
- * hairlines, the lead story large on the left, the next ones stacked beside it, and a closing cell
- * that leads to every story. Each cell is one link. With a single story the right column holds her
- * sections and the way to all the news, so the grid is never half empty.
+ * "Últimas noticias" on the landing as two printed sheets, after the poster reference: the lead
+ * story on a wide white sheet (the headline large over its photo, the section on a pasted sun
+ * label, the dek and the way in), and beside it a narrower celeste sheet, set a little lower, with
+ * the next stories (or her sections while there is only one story) and the way to all the news.
  */
 export function NewsHome({
   posts,
@@ -306,82 +307,88 @@ export function NewsHome({
     n === 1 ? t.count.one : t.count.other.replace("{n}", String(n));
   const leadLink = href(lang, "noticias", lead.slug);
   const showSections = next.length === 0 && sections.size > 0;
+  const leadSection = lead.section ? tr(lead.section.title, lang) : "";
 
   return (
     <section className="block news-home" aria-labelledby="news-home-title">
       <div className="news-home-head">
-        <h2 id="news-home-title">{t.homeTitle}</h2>
+        <h2 id="news-home-title" className="titulo">
+          <Titulo text={t.homeTitle} />
+        </h2>
         <p className="news-home-lede">{t.lede}</p>
       </div>
 
-      <div className="news-bento">
-        <article className="nb-cell nb-lead" lang={storyLang(lead, lang)}>
+      <div className="noti">
+        <article className="noti-hoja" lang={storyLang(lead, lang)}>
+          <h3 className="noti-titular">
+            <Link className="noti-link" href={leadLink}>
+              {tr(lead.title, lang)}
+            </Link>
+          </h3>
           {lead.cover && (
-            <div className="nb-pic">
+            <div className="noti-foto">
               <SanityImg
                 image={lead.cover}
                 alt={tr(lead.coverAlt, lang)}
-                sizes="(max-width: 900px) 92vw, 62vw"
+                sizes="(max-width: 900px) 92vw, 58vw"
                 fill
               />
+              {leadSection && <span className="noti-etiqueta">{leadSection}</span>}
             </div>
           )}
-          <div className="nb-body">
-            <h3 className="nb-lead-title">
-              <Link className="nb-link" href={leadLink}>
-                {tr(lead.title, lang)}
-              </Link>
-            </h3>
-            <p className="nb-dek">{tr(lead.excerpt, lang)}</p>
-            <StoryMeta post={lead} lang={lang} linkSection={false} />
-            <span className="nb-go" aria-hidden="true">
+          <div className="noti-pie">
+            <div>
+              <p className="noti-dek">{tr(lead.excerpt, lang)}</p>
+              <p className="noti-fecha">
+                <time className="tnum" dateTime={lead.publishedAt}>
+                  {formatNewsDate(lead.publishedAt, lang)}
+                </time>
+                {storyLang(lead, lang) && <span>{t.inSpanish}</span>}
+              </p>
+            </div>
+            <span className="pill pill--primary noti-ir" aria-hidden="true">
               {t.read}
               <ArrowRightIcon />
             </span>
           </div>
         </article>
 
-        {/* Beside the lead: the next stories (or her sections), then the way to all, which takes the rest. */}
-        <div className="nb-side">
-          {next.map((p) => (
-            <article
-              key={p._id}
-              className="nb-cell nb-item"
-              lang={storyLang(p, lang)}
-            >
-              <div className="nb-body">
-                <h3 className="nb-title">
-                  <Link
-                    className="nb-link"
-                    href={href(lang, "noticias", p.slug)}
-                  >
-                    {tr(p.title, lang)}
-                  </Link>
-                </h3>
-                <StoryMeta post={p} lang={lang} linkSection={false} />
-              </div>
-              {p.cover && (
-                <div className="nb-thumb">
-                  <SanityImg
-                    image={p.cover}
-                    alt=""
-                    sizes="(max-width: 900px) 30vw, 10vw"
-                    fill
-                  />
-                </div>
-              )}
-            </article>
-          ))}
+        <aside className="noti-lado" aria-label={t.homeAll}>
+          {next.length > 0 && (
+            <ul className="noti-lista">
+              {next.map((p) => (
+                <li key={p._id} className="noti-item" lang={storyLang(p, lang)}>
+                  {p.cover && (
+                    <div className="noti-mini">
+                      <SanityImg image={p.cover} alt="" sizes="120px" fill />
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="noti-item-titulo">
+                      <Link className="noti-link" href={href(lang, "noticias", p.slug)}>
+                        {tr(p.title, lang)}
+                      </Link>
+                    </h3>
+                    <p className="noti-fecha">
+                      <time className="tnum" dateTime={p.publishedAt}>
+                        {formatNewsDate(p.publishedAt, lang)}
+                      </time>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {showSections && (
-            <nav className="nb-cell nb-sections" aria-label={t.sections}>
-              <p className="nb-label">{t.sections}</p>
-              <ul>
+            <nav aria-label={t.sections}>
+              <p className="noti-rotulo">{t.sections}</p>
+              <ul className="noti-secciones">
                 {[...sections].map(([slug, s]) => (
                   <li key={slug}>
                     <Link href={sectionHref(lang, slug)}>
                       <span>{s.title}</span>
-                      <span className="nb-count tnum">{s.n}</span>
+                      <span className="noti-cuenta tnum">{s.n}</span>
                     </Link>
                   </li>
                 ))}
@@ -389,14 +396,14 @@ export function NewsHome({
             </nav>
           )}
 
-          <div className="nb-cell nb-all">
-            <p className="nb-label tnum">{total(posts.length)}</p>
-            <Link className="nb-link nb-all-link" href={href(lang, "noticias")}>
+          <div className="noti-todas">
+            <p className="noti-rotulo tnum">{total(posts.length)}</p>
+            <Link className="noti-todas-link" href={href(lang, "noticias")}>
               {t.homeAll}
               <ArrowRightIcon />
             </Link>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );

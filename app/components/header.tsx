@@ -10,22 +10,19 @@ import { ArrowRightIcon, CloseIcon, MenuIcon } from "./icons";
 
 type NavItem = { key: RouteKey; label: string };
 
-/** Her mark, the "RA" with the Sol de Mayo, beside the brand set in her type ("de" is her voice). */
+/** Her logo: "Rocío Araya" in her script with the Sol de Mayo. It stands alone in the bar. */
 export function Wordmark({ lang }: { lang: Lang }) {
   return (
     <Link className="wordmark" href={href(lang, "home")} aria-label={`${BRAND}, ${ui[lang].nav.home}`}>
       <Image
-        className="wordmark-mark"
-        src="/media/isotipo-ra.png"
+        className="wordmark-logo"
+        src="/media/Logo.png"
         alt=""
-        width={426}
-        height={436}
-        sizes="48px"
+        width={788}
+        height={327}
+        sizes="160px"
         preload
       />
-      <span className="wordmark-text">
-        Rocío <em>de</em> Voces
-      </span>
     </Link>
   );
 }

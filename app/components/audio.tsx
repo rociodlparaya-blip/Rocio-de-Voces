@@ -25,6 +25,9 @@ export function useDemoAudio() {
 /** Pauses every video on the page: one thing sounds at a time. */
 export const STOP_MEDIA = "media:stop";
 
+/** Asks the videos that play by themselves to fall silent (they keep moving). */
+export const QUIET_MEDIA = "media:quiet";
+
 export function AudioProvider({ children }: { children: ReactNode }) {
   const el = useRef<HTMLAudioElement | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
@@ -87,7 +90,9 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         return;
       }
       // A demo and a video never talk over each other.
-      document.querySelectorAll("video").forEach((v) => v.pause());
+      // A looping video that plays on its own only falls silent; the others stop.
+      document.querySelectorAll("video").forEach((v) => (v.dataset.solo !== undefined ? (v.muted = true) : v.pause()));
+      window.dispatchEvent(new Event(QUIET_MEDIA));
       load(track)?.play().catch(() => setPlaying(false));
     },
     [current, load],

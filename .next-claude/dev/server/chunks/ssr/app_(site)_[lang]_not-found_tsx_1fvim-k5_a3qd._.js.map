@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///home/manu/workspace/periodista-locutora/app/(site)/[lang]/not-found.tsx"],"sourcesContent":["\"use client\";\n\nimport Link from \"next/link\";\nimport { usePathname } from \"next/navigation\";\nimport { ui } from \"../../content/ui\";\nimport { href, parsePath } from \"../../i18n\";\n\nexport default function NotFound() {\n  const { lang } = parsePath(usePathname());\n  const t = ui[lang].notFound;\n  return (\n    <header className=\"page-head page-head--404\">\n      <h1>{t.title}</h1>\n      <p className=\"lede\">{t.body}</p>\n      <div className=\"actions\">\n        <Link className=\"btn btn--primary\" href={href(lang, \"home\")}>\n          {t.home}\n        </Link>\n      </div>\n    </header>\n  );\n}\n"],"names":["NotFound","lang","t","notFound","className","title","body","href","home"],"mappings":";;;;;AAEA;AACA;AACA;AACA;AALA;;;;;;AAOe,SAASA;IACtB,MAAM,EAAEC,IAAI,EAAE,GAAG,IAAA,wHAAS,EAAC,IAAA,iJAAW;IACtC,MAAMC,IAAI,0HAAE,CAACD,KAAK,CAACE,QAAQ;IAC3B,qBACE,8OAAC;QAAOC,WAAU;;0BAChB,8OAAC;0BAAIF,EAAEG,KAAK;;;;;;0BACZ,8OAAC;gBAAED,WAAU;0BAAQF,EAAEI,IAAI;;;;;;0BAC3B,8OAAC;gBAAIF,WAAU;0BACb,cAAA,8OAAC,uKAAI;oBAACA,WAAU;oBAAmBG,MAAM,IAAA,mHAAI,EAACN,MAAM;8BACjDC,EAAEM,IAAI;;;;;;;;;;;;;;;;;AAKjB"}}]
+}

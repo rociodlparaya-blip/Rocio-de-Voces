@@ -1,5 +1,5 @@
 import type { Viewport } from "next";
-import { Newsreader, Schibsted_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { SanityLive } from "@/sanity/lib/live";
 import { AudioProvider } from "../../components/audio";
@@ -11,6 +11,7 @@ import { tr } from "../../content/text";
 import { ui } from "../../content/ui";
 import { HTML_LANG, isLang, LOCALES, type RouteKey } from "../../i18n";
 import "../../globals.css";
+import "../../subpaginas.css";
 
 // Newsreader was drawn for reading news on screen; its display optical size carries the headlines,
 // and its italic is her voice. Schibsted Grotesk was drawn for a media group's newsrooms; it sets everything plain.
@@ -25,6 +26,16 @@ const newsreader = Newsreader({
 const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Bricolage Grotesque ExtraBold sets the poster-size titles: a grotesque with a hand-cut, spoken
+// character. Its optical-size axis tightens the drawing at headline sizes; its width axis gives the
+// condensed cut of the name on the cover.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
 
@@ -63,7 +74,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
     .map((a) => ({ key: a.key as RouteKey, label: tr(a.concept, lang) }));
 
   return (
-    <html lang={HTML_LANG[lang]} className={`${newsreader.variable} ${schibsted.variable} antialiased`}>
+    <html lang={HTML_LANG[lang]} className={`${newsreader.variable} ${schibsted.variable} ${bricolage.variable} antialiased`}>
       <body>
         <AudioProvider>
           <SiteHeader lang={lang} items={items} areas={areaItems} />

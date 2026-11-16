@@ -1,0 +1,5 @@
+{
+  "/(site)/[lang]/creemos-juntos/page": "app/(site)/[lang]/creemos-juntos/page.js",
+  "/(site)/[lang]/cursos/[slug]/page": "app/(site)/[lang]/cursos/[slug]/page.js",
+  "/(site)/[lang]/cursos/page": "app/(site)/[lang]/cursos/page.js"
+}

@@ -6,6 +6,7 @@ import type { WorkItem } from "../content/work";
 import { STOP_MEDIA } from "./audio";
 import { ArrowIcon, ArrowLeftIcon, ArrowRightIcon } from "./icons";
 import { WorkTile } from "./media";
+import { Titulo } from "./titulo";
 
 type Labels = { play: string; close: string; watch: string; open: string };
 
@@ -141,10 +142,13 @@ export function Cine({
   const pad = (v: number) => String(v).padStart(2, "0");
 
   return (
-    <section className="block cine" aria-labelledby={id}>
+    <section className="cine estudio" aria-labelledby={id}>
+      <div className="cine-inner">
       <div className="cine-head">
         <div>
-          <h2 id={id}>{title}</h2>
+          <h2 id={id} className="titulo">
+            <Titulo text={title} />
+          </h2>
           <p className="cine-lede">{lede}</p>
         </div>
         <p className="cine-count tnum" aria-live="polite">
@@ -227,6 +231,7 @@ export function Cine({
             <ArrowRightIcon />
           </button>
         </div>
+      </div>
       </div>
     </section>
   );

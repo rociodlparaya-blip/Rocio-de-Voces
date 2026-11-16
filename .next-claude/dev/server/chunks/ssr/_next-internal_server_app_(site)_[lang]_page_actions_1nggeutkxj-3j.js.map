@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 20, "column": 0}, "map": {"version":3,"sources":["file:///home/manu/workspace/periodista-locutora/.next-internal/server/app/(site)/[lang]/page/actions.js%20(server%20actions%20loader)"],"sourcesContent":["export {$$RSC_SERVER_CACHE_0 as '80a226c144d4c7c789e975643838cd67670fab2139'} from 'ACTIONS_MODULE0'\nexport {$$RSC_SERVER_CACHE_0 as 'c095b6addb78e57f78be59fa7395b750867d10bc52'} from 'ACTIONS_MODULE1'\nexport {revalidateSyncTagsAction as '40749c6521a36bf1f6e31a7162fdd90d69796da9b6'} from 'ACTIONS_MODULE2'\n"],"names":[],"mappings":";AAAA;AACA;AACA"}}]
+}
