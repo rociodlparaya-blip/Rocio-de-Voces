@@ -8220,6 +8220,38 @@ p.voz-epigrafe {
   line-height: 0.95;
 }
 
+/* The isotipo, stamped at the right of the head: a little off the level and a little faded, so
+   it reads as her mark without competing with the title. */
+.carteles-head {
+  position: relative;
+}
+
+.carteles-sello {
+  position: absolute;
+  top: 50%;
+  right: clamp(0px, 2vw, 32px);
+  width: clamp(120px, 13vw, 190px);
+  height: auto;
+  opacity: 0.88;
+  rotate: -8deg;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .carteles-sello {
+    width: clamp(64px, 11vw, 120px);
+    top: 0;
+    translate: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .carteles-head .titulo {
+    padding-right: 76px;
+  }
+}
+
 .carteles-lede {
   margin-top: 22px;
   max-width: 44ch;

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { WorkItem } from "../content/work";
@@ -53,6 +54,15 @@ export function Carteles({
           <Titulo text={title} />
         </h2>
         <p className="carteles-lede">{lede}</p>
+        {/* Her mark, stamped on the field beside the title: present, never in the way. */}
+        <Image
+          className="carteles-sello"
+          src="/media/isotipo-ra.png"
+          alt=""
+          width={426}
+          height={436}
+          sizes="(max-width: 700px) 72px, 190px"
+        />
       </div>
 
       <div className="carteles-hoja">
