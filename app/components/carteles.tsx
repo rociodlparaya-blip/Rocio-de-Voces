@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { WorkItem } from "../content/work";
-import { ArrowIcon, ArrowRightIcon } from "./icons";
+import { ArrowRightIcon } from "./icons";
 import { WorkTile } from "./media";
 import { Titulo } from "./titulo";
 
@@ -101,9 +101,9 @@ export function Carteles({
             {ctaLabel}
             <ArrowRightIcon />
           </Link>
-          <Link className="link-arrow" href={allHref}>
+          <Link className="pill pill--primary pill--celeste" href={allHref}>
             {allLabel}
-            <ArrowIcon />
+            <ArrowRightIcon />
           </Link>
           <span className="carteles-imprenta">{imprint}</span>
         </div>

@@ -12,8 +12,21 @@ type NavItem = { key: RouteKey; label: string };
 
 /** Her logo: "Rocío Araya" in her script with the Sol de Mayo. It stands alone in the bar. */
 export function Wordmark({ lang }: { lang: Lang }) {
+  const onHome = parsePath(usePathname()).key === "home";
   return (
-    <Link className="wordmark" href={href(lang, "home")} aria-label={`${BRAND}, ${ui[lang].nav.home}`}>
+    <Link
+      className="wordmark"
+      href={href(lang, "home")}
+      aria-label={`${BRAND}, ${ui[lang].nav.home}`}
+      onClick={(e) => {
+        // Already on the landing: a link to itself does nothing, so the logo takes you back to the top.
+        if (!onHome || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        history.replaceState(null, "", href(lang, "home"));
+      }}
+    >
       <Image
         className="wordmark-logo"
         src="/media/Logo.png"
@@ -77,7 +90,9 @@ export function SiteHeader({
   }, [path]);
 
   const isCurrent = (key: RouteKey) =>
-    key === current || (key === "voces" && current !== null && AREA_KEYS.includes(current));
+    key === current ||
+    (key === "voces" && current !== null && AREA_KEYS.includes(current)) ||
+    (key === "marcas" && current === "cotizarMarca");
 
   return (
     <header className="nav">

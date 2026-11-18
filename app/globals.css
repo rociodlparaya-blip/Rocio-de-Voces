@@ -10,6 +10,7 @@
 :root {
   --paper: #fffcf5;
   --paper-deep: #f6f1e6;
+  --crema-ilustracion: #fcf9f4;
   --celeste: #5cb3e8;
   --celeste-wash: #e3f1fb;
   --azul: #1d5fa8;
@@ -5828,6 +5829,18 @@ h2.soy-title {
   font-size: clamp(3rem, 9.3vw, 9.25rem);
 }
 
+/* Her surname, on the same line, a step larger than the rest of the title. */
+h2.soy-title em {
+  font-size: 1.3em;
+}
+
+/* On a phone the whole name still fits on one line. */
+@media (max-width: 600px) {
+  h2.soy-title {
+    font-size: calc((100vw - 2 * var(--gutter)) / 8.8);
+  }
+}
+
 .soy-cuerpo {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -8408,6 +8421,11 @@ p.voz-epigrafe {
   border-top: 2px solid var(--ink);
 }
 
+/* The way to the whole portfolio: a pill as loud as the call beside it, in celeste. */
+.pill--celeste {
+  background: var(--celeste);
+}
+
 .carteles-imprenta {
   margin-left: auto;
   font-size: 0.6875rem;
@@ -8439,15 +8457,59 @@ p.voz-epigrafe {
   }
 }
 
-/* ---------- Cursos: four cards, two by two ----------
+/* ---------- Cursos: a row of cards that slides sideways ----------
    Each card is a white sheet with the ink line and round corners of her balloons. Its cover is
    the image of the course, or her photo printed in dots on a celeste or sun field, with the kind
    on a pasted label and the number of the card. */
 
 .cursos-dos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: clamp(24px, 3vw, 44px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cursos-dos::-webkit-scrollbar {
+  display: none;
+}
+
+/* Two cards in view and the edge of the next, so it is plain that the row goes on. */
+.cursos-dos > .curso-t {
+  flex: 0 0 calc((100% - 2 * clamp(24px, 3vw, 44px)) / 2.2);
+  scroll-snap-align: start;
+}
+
+/* Room inside the row for a card to lift on hover with its shadow. */
+@media (min-width: 701px) {
+  .cursos-dos {
+    margin-block: -10px -34px;
+    padding-block: 10px 34px;
+  }
+}
+
+/* Under the row: the dots on the left, the arrows and the count on the right. */
+.cursos-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(14px, 1.6vw, 24px);
+}
+
+.cursos-control .deslizador--puntos {
+  justify-content: flex-start;
+  margin: 0 0 0 -11px;
+}
+
+.cursos-control .deslizador-flechas {
+  display: block;
+  height: auto;
+}
+
+.cursos-control .deslizador-flechas-caja {
+  position: static;
 }
 
 .curso-t {
@@ -8497,6 +8559,17 @@ p.voz-epigrafe {
 
 .curso-t:hover .curso-t-portada img {
   scale: 1.04;
+}
+
+/* Each course has its own illustration on a cream ground: it is shown whole, never cropped,
+   and the cover takes the same cream so the drawing sits on it without an edge. */
+.curso-t-portada {
+  background: var(--crema-ilustracion);
+}
+
+.curso-t-portada img {
+  object-fit: contain;
+  object-position: center;
 }
 
 .curso-t-num {
@@ -8612,12 +8685,6 @@ p.voz-epigrafe {
   font-size: 1.375rem;
 }
 
-@media (max-width: 760px) {
-  .cursos-dos {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .curso-t[data-escena="off"] {
@@ -8781,6 +8848,58 @@ p.voz-epigrafe {
 
 .voz-epigrafe {
   margin-top: clamp(20px, 2.2vw, 30px);
+}
+
+/* An upright piece is shown as it was made, on a phone: a dark rounded body around the video and
+   the camera island at the top. Calm, level, no frame around it. */
+.voz-pieza--alta {
+  display: grid;
+  justify-items: center;
+}
+
+.voz .voz-pieza--alta .tile {
+  position: relative;
+  width: min(100%, calc(min(66svh, 600px) * var(--ratio, 1.7778)) + 24px);
+  padding: 12px;
+  border: 0;
+  border-radius: 46px;
+  outline: 0;
+  background: #0b1222;
+  box-shadow:
+    inset 0 0 0 2px #2a3550,
+    0 26px 40px -24px rgb(12 26 55 / 0.7);
+  rotate: 0deg;
+}
+
+.voz-pieza--alta .tile-media {
+  border-radius: 34px;
+}
+
+/* The camera island. */
+.voz-pieza--alta .tile::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 50%;
+  width: 28%;
+  height: 22px;
+  border-radius: 999px;
+  background: #0b1222;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* The side buttons. */
+.voz-pieza--alta .tile::after {
+  content: "";
+  position: absolute;
+  top: 22%;
+  right: -3px;
+  width: 3px;
+  height: 64px;
+  border-radius: 0 3px 3px 0;
+  background: #2a3550;
 }
 
 /* Her demos: the console keeps its night, with the round corners of the rest. */
@@ -9815,10 +9934,6 @@ section.block.brands.brands--piezas .brands-lado {
     margin-left: 0;
   }
 
-  /* Cursos: her head stays inside the cover. */
-  .curso-t-portada img {
-    object-position: center 10%;
-  }
 
   .curso-t-pie .pill {
     flex: 1 1 100%;
@@ -9846,6 +9961,50 @@ section.block.brands.brands--piezas .brands-lado {
   display: none;
 }
 
+/* The course dots show on every screen (the courses slide everywhere). */
+.deslizador--puntos {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+/* Each dot is a full press target with the mark in its centre. */
+.deslizador--puntos button {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.deslizador--puntos button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  translate: -50% -50%;
+  transition:
+    width 280ms var(--ease-out),
+    background-color var(--t-state) var(--ease-out);
+}
+
+.deslizador--puntos button[aria-current]::before {
+  width: 26px;
+  background: var(--ink);
+}
+
+/* A course card that waits to the side is never held back by the arrival. */
+.cursos-dos > .curso-t[data-escena] {
+  opacity: 1;
+  translate: none;
+}
+
 @media (max-width: 700px) {
   /* Courses. */
   .cursos-dos {
@@ -9864,13 +10023,11 @@ section.block.brands.brands--piezas .brands-lado {
     display: none;
   }
 
-  .curso-t {
+  .cursos-dos > .curso-t {
     flex: 0 0 86%;
-    scroll-snap-align: start;
   }
 
   /* A slide that waits to the side is never held back by the arrival. */
-  .curso-t[data-escena],
   .voces:not(.voces--pagina) :is(.voz-cabeza, .voz-texto, .voz-prueba)[data-escena] {
     opacity: 1;
     translate: none;
@@ -9879,43 +10036,6 @@ section.block.brands.brands--piezas .brands-lado {
   .curso-t:hover {
     translate: none;
     box-shadow: none;
-  }
-
-  .deslizador--puntos {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    margin-top: 10px;
-  }
-
-  /* Each dot is a full press target with the mark in its centre. */
-  .deslizador--puntos button {
-    position: relative;
-    width: 32px;
-    height: 32px;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
-
-  .deslizador--puntos button::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    translate: -50% -50%;
-    transition:
-      width 280ms var(--ease-out),
-      background-color var(--t-state) var(--ease-out);
-  }
-
-  .deslizador--puntos button[aria-current]::before {
-    width: 26px;
-    background: var(--ink);
   }
 
   /* Voices (the landing only). */
@@ -10030,56 +10150,61 @@ section.block.brands.brands--piezas .brands-lado {
     position: absolute;
     top: 40px;
     right: var(--gutter);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    background: var(--paper);
   }
+}
 
-  .deslizador-flechas-caja span {
-    min-width: 2.2em;
-    color: var(--ink);
-    font: 800 0.8125rem / 1 var(--font-sans);
-    letter-spacing: 0.06em;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-  }
+/* The arrow box: on the voices it floats at the corner on phones; under the courses it sits in line. */
 
-  .deslizador-flechas-caja button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--paper);
-    cursor: pointer;
-    transition:
-      background-color var(--t-state) var(--ease-out),
-      opacity var(--t-state) var(--ease-out);
-  }
+.deslizador-flechas-caja {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
 
-  .deslizador-flechas-caja button svg {
-    width: 20px;
-    height: 20px;
-  }
+.deslizador-flechas-caja span {
+  min-width: 2.2em;
+  color: var(--ink);
+  font: 800 0.8125rem / 1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
-  .deslizador-flechas-caja button:disabled {
-    background: none;
-    color: var(--ink);
-    opacity: 0.3;
-    cursor: default;
-  }
+.deslizador-flechas-caja button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition:
+    background-color var(--t-state) var(--ease-out),
+    opacity var(--t-state) var(--ease-out);
+}
 
-  .deslizador-flechas-caja .deslizador-flecha-sigue:not(:disabled) {
-    background: var(--sol);
-    color: var(--ink);
-  }
+.deslizador-flechas-caja button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.deslizador-flechas-caja button:disabled {
+  background: none;
+  color: var(--ink);
+  opacity: 0.3;
+  cursor: default;
+}
+
+.deslizador-flechas-caja .deslizador-flecha-sigue:not(:disabled) {
+  background: var(--sol);
+  color: var(--ink);
 }
 
 /* The arrow that goes on beckons a few times, then rests. */
@@ -10099,8 +10224,3 @@ section.block.brands.brands--piezas .brands-lado {
     translate: 5px 0;
   }
 }
-
-
-
-
-

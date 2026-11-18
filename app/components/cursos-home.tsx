@@ -100,12 +100,12 @@ const FALLBACK_COURSES: FallbackCourse[] = [
   },
 ];
 
-/** Her own photo for the cover of each kind, until the course has its own image. */
+/** The illustration of each kind, until the course has its own image in the panel. */
 const PORTADAS: Record<string, string> = {
-  curso: "/media/rocio-escenario.jpg",
-  asesoria: "/media/rocio-evento-credencial-1.webp",
-  hotmart: "/media/rocio-estudio-pronostico.webp",
-  ingles: "/media/rocio-evento-credencial-2.webp",
+  curso: "/media/cursos/oratoria.webp",
+  asesoria: "/media/cursos/asesorias.webp",
+  hotmart: "/media/cursos/hotmart.webp",
+  ingles: "/media/cursos/ingles.webp",
   merch: "/media/rocio-presentes-stream.jpg",
 };
 
@@ -124,7 +124,7 @@ type Tarjeta = {
 };
 
 /**
- * Courses, coaching and products as four cards, two by two. Each has a cover: its own image when
+ * Courses, coaching and products as a row of cards that slides sideways. Each has a cover: its own image when
  * she has uploaded one, or one of her own photos, with the kind on a
  * pasted label and its number. Under it the name in the serif, the facts, what it is and the way in.
  */
@@ -203,7 +203,7 @@ export function CursosHome({
               <li key={c.id} className="curso-t">
                 <div className="curso-t-portada">
                   {c.image ? (
-                    <SanityImg image={c.image} alt={c.imageAlt} sizes="(max-width: 760px) 92vw, 46vw" fill />
+                    <SanityImg image={c.image} alt={c.imageAlt} sizes="(max-width: 760px) 92vw, 46vw" fill contain />
                   ) : (
                     <Image src={foto} alt="" sizes="(max-width: 760px) 92vw, 46vw" fill />
                   )}
@@ -242,8 +242,15 @@ export function CursosHome({
             );
           })}
         </ul>
-        {/* On phones the cards slide sideways; these are their dots. */}
-        <Deslizador carril="#cursos-carril" label={t.title} nombres={tarjetas.map((c) => c.title)} />
+        {/* The cards slide sideways on every screen: dots on one side, the arrows and the count on the other. */}
+        <div className="cursos-control">
+          <Deslizador
+            carril="#cursos-carril"
+            label={t.title}
+            nombres={tarjetas.map((c) => c.title)}
+            flechas={{ prev: ui[lang].home.prev, next: ui[lang].home.next }}
+          />
+        </div>
       </div>
     </section>
   );

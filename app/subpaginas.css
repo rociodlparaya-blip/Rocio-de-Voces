@@ -1040,6 +1040,12 @@
   border-radius: inherit;
 }
 
+/* The course illustrations are shown whole, on their own cream. */
+.cur-portada,
+.cur-foto .ar-foto-marco {
+  background: var(--crema-ilustracion);
+}
+
 .cur-etiqueta {
   position: absolute;
   z-index: 1;
@@ -1769,5 +1775,429 @@
   .cur-volver svg,
   .ct-redes svg {
     transition: none;
+  }
+}
+
+/* ---------- Brand quote: one question at a time ----------
+   A sun panel with round corners holds the title and a white card; inside the card a numbered
+   question, lettered choices on a pale blue, text on a single blue line, and at the foot of the
+   card how far along the form is and two arrows. */
+
+.cq {
+  --cq-azul: #0445af;
+  padding: clamp(28px, 5vw, 72px) var(--gutter) clamp(48px, 7vw, 96px);
+}
+
+.cq-panel {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 60px) clamp(16px, 9.5vw, 140px) clamp(16px, 3.4vw, 48px);
+  border-radius: clamp(22px, 2.6vw, 30px);
+  background: var(--sol);
+  color: var(--ink);
+  text-align: center;
+}
+
+.cq-titulo {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.cq-lede {
+  max-width: 520px;
+  margin: 14px auto 0;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.cq-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(460px, 56vw, 560px);
+  margin-top: clamp(28px, 3.4vw, 40px);
+  padding: clamp(36px, 5vw, 60px) clamp(20px, 6.5vw, 85px) clamp(90px, 9vw, 100px);
+  border-radius: clamp(16px, 1.8vw, 20px);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+}
+
+.cq-paso {
+  width: 100%;
+  max-width: 615px;
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cq-paso {
+    animation: cq-entra 520ms var(--ease-out) both;
+  }
+}
+
+@keyframes cq-entra {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+.cq-grupo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The question: its number with an arrow in blue, then the text, the star in red. */
+.cq-pregunta {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0 0 22px -26px;
+  padding: 0;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  outline: none;
+}
+
+.cq-num {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  width: 22px;
+  color: var(--cq-azul);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.cq-num svg {
+  fill: currentColor;
+}
+
+.cq-req {
+  margin-left: 4px;
+  color: #e5484d;
+}
+
+.cq-ayuda {
+  margin: -10px 0 20px;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.cq-ayuda a {
+  color: var(--cq-azul);
+}
+
+/* Lettered choices. */
+.cq-opciones {
+  display: grid;
+  gap: 11px;
+  max-width: 590px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cq-opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: rgb(4 69 175 / 0.1);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+.cq-opcion:hover {
+  background: rgb(4 69 175 / 0.2);
+}
+
+.cq-opcion input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cq-opcion:has(input:focus-visible) {
+  outline: 3px solid var(--cq-azul);
+  outline-offset: 2px;
+}
+
+.cq-opcion[data-on] {
+  background: rgb(4 69 175 / 0.3);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.cq-letra {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cq-opcion[data-on] .cq-letra {
+  border-color: var(--cq-azul);
+  background: var(--cq-azul);
+  color: #fff;
+}
+
+.cq-etiqueta {
+  color: var(--cq-azul);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.cq-tilde {
+  position: absolute;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--cq-azul);
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.cq-opcion[data-on] .cq-tilde {
+  opacity: 1;
+}
+
+/* Text: big, blue, on a single line. */
+.cq-campo {
+  display: block;
+  width: 100%;
+  padding: 6px 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: 0 1px 0 var(--cq-azul);
+  color: var(--cq-azul);
+  font: 500 clamp(1.25rem, 1.8vw, 1.5rem) / 1.35 var(--font-sans);
+  resize: none;
+  transition: box-shadow 160ms var(--ease-out);
+}
+
+.cq-campo::placeholder {
+  color: rgb(4 69 175 / 0.4);
+}
+
+.cq-campo:focus {
+  outline: none;
+  box-shadow: 0 2px 0 var(--cq-azul);
+}
+
+.cq-campo[aria-invalid] {
+  box-shadow: 0 2px 0 #e5484d;
+}
+
+.cq-sub {
+  display: block;
+  margin-top: 26px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.cq-error {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #fdecec;
+  color: #b42318;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.cq-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 24px;
+}
+
+.cq-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--cq-azul);
+  color: #fff;
+  font: 700 1.0625rem / 1 var(--font-sans);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.cq-ok:hover {
+  background: #03378c;
+}
+
+.cq-ok svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cq-volver {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--cq-azul);
+  border-radius: 6px;
+  background: none;
+  color: var(--cq-azul);
+  font: 600 1rem / 1 var(--font-sans);
+  cursor: pointer;
+}
+
+.cq-hint {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.cq-listo .cq-pregunta {
+  align-items: center;
+  gap: 10px;
+  margin-left: 0;
+}
+
+.cq-listo .cq-pregunta svg {
+  width: 28px;
+  height: 28px;
+  color: var(--cq-azul);
+}
+
+.cq-listo .cq-ayuda {
+  margin-top: 0;
+}
+
+/* The foot of the card: progress on white, then the two arrows on blue. */
+.cq-pie {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: stretch;
+  box-shadow: 0 2px 10px rgb(16 36 62 / 0.08);
+  border-radius: 6px;
+}
+
+.cq-progreso {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-width: 200px;
+  padding: 7px 16px;
+  border-radius: 6px 0 0 6px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.cq-barra {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(4 69 175 / 0.3);
+  overflow: hidden;
+}
+
+.cq-barra span {
+  display: block;
+  height: 100%;
+  background: var(--cq-azul);
+  transition: width 400ms var(--ease-out);
+}
+
+.cq-flechas {
+  display: flex;
+  border-radius: 0 6px 6px 0;
+  background: var(--cq-azul);
+  overflow: hidden;
+}
+
+.cq-flechas button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cq-flechas button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.cq-flechas button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cq-flechas svg {
+  width: 18px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 600px) {
+  .cq {
+    padding-inline: 10px;
+  }
+
+  .cq-panel {
+    padding-inline: 10px;
+  }
+
+  .cq-card {
+    padding-inline: 18px;
+  }
+
+  .cq-card {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+
+  .cq-pregunta {
+    margin-left: 0;
+  }
+
+  .cq-pie {
+    position: static;
+    margin-top: 32px;
+  }
+
+  .cq-progreso {
+    flex: 1;
+    min-width: 0;
   }
 }

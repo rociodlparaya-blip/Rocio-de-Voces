@@ -51,7 +51,8 @@ export function AreaView({
   const key: AreaKey = area.key;
   const services = (area.services ?? []).map((s) => tr(s, lang)).filter(Boolean);
   const demoWorks = works.filter((w) => w.format === "audio" && w.audioUrl);
-  const hireHref = `${href(lang, "contacto")}?tipo=${key}`;
+  // Brands quote through their own one-question-at-a-time form; the other voices use the main one.
+  const hireHref = key === "marcas" ? href(lang, "cotizarMarca") : `${href(lang, "contacto")}?tipo=${key}`;
   const highlight = area.highlight?.title?.es ? area.highlight : null;
   const featured = highlight?.work ? toItem(highlight.work, lang) : null;
   const soloId = youtubeId(highlight?.video);

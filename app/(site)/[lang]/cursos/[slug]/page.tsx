@@ -123,7 +123,7 @@ async function Course({ params }: Pick<PageProps<"/[lang]/cursos/[slug]">, "para
               {offer.image && (
                 <figure className="ar-foto cur-foto">
                   <div className="ar-foto-marco">
-                    <SanityImg image={offer.image} alt={tr(offer.imageAlt, lang) || title} sizes="(max-width: 900px) 88vw, 36vw" fill preload />
+                    <SanityImg image={offer.image} alt={tr(offer.imageAlt, lang) || title} sizes="(max-width: 900px) 88vw, 36vw" fill preload contain />
                   </div>
                   <figcaption>{t.offers.kind[offer.kind]}</figcaption>
                 </figure>

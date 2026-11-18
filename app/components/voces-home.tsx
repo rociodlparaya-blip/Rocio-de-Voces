@@ -37,14 +37,14 @@ const DEFAULT_SERVICES: Record<string, { es: string[]; en: string[] }> = {
       "Locución institucional para videos corporativos, manifiestos y marcas",
       "Narración de audiolibros, documentales y podcasts de alta calidad",
       "Doblaje y voiceover en español neutro latinoamericano, rioplatense e inglés",
-      "Estudio profesional propio con microfonía de condensador y entrega en 24h",
+      "Estudio profesional propio con microfonía de condensador y entrega en 3 días hábiles",
     ],
     en: [
       "Commercial voice-over for television, radio, and digital advertising",
       "Corporate voice-over for brand films, manifestos, and industrial videos",
       "Narration for audiobooks, documentaries, and high-impact podcasts",
       "Dubbing and voiceover in Neutral Latin American Spanish, Argentine, and English",
-      "Dedicated home studio with condenser microphone and 24h mastered delivery",
+      "Dedicated home studio with condenser microphone and mastered delivery in 3 business days",
     ],
   },
   conduccion: {
@@ -224,8 +224,8 @@ export function VocesHome({
           a.key === "locucion"
             ? tr(a.equipment, lang) ||
               (lang === "es"
-                ? "Home studio acústico propio · Entrega en 24 h"
-                : "Own acoustic home studio · 24 h turnaround")
+                ? "Home studio acústico propio · Entrega en 3 días hábiles"
+                : "Own acoustic home studio · 3 business days turnaround")
             : "";
 
         return (
@@ -356,7 +356,7 @@ export function VocesHome({
                       </p>
                     </div>
                   ) : piece && isVisual(piece) ? (
-                    <div className="voz-pieza">
+                    <div className={piece.ratio < 1 ? "voz-pieza voz-pieza--alta" : "voz-pieza"}>
                       <WorkTile
                         item={piece}
                         labels={t.player}

@@ -59,7 +59,7 @@ export default async function Cursos({ params }: PageProps<"/[lang]/cursos">) {
               return (
                 <li key={o._id} className="cur">
                   <div className="cur-portada">
-                    {o.image && <SanityImg image={o.image} alt={tr(o.imageAlt, lang) || title} sizes="(max-width: 900px) 92vw, 44vw" fill />}
+                    {o.image && <SanityImg image={o.image} alt={tr(o.imageAlt, lang) || title} sizes="(max-width: 900px) 92vw, 44vw" fill contain />}
                     <span className="cur-etiqueta">{t.offers.kind[o.kind]}</span>
                   </div>
                   <div className="cur-cuerpo">

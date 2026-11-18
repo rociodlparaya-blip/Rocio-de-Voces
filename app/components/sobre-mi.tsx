@@ -97,7 +97,7 @@ export function SobreMi({ lang, about, settings }: { lang: Lang; about: About | 
             <dl className="sm-datos" aria-label={t.about.facts}>
               <div>
                 <dt>{t.about.craft}</dt>
-                <dd>{t.footer.role}</dd>
+                <dd>{t.about.craftValue}</dd>
               </div>
               <div>
                 <dt>{t.about.licence}</dt>

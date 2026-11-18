@@ -1,0 +1,14 @@
+# Local build caches and design-tool folders never go to Vercel.
+.next
+.next-*
+.agent
+.agents
+.claude
+.gemini
+.impeccable
+node_modules
+.env*
+DEVOLUCIÓN-1.pdf
+
+# Reference image the course illustrations were cut from: not part of the site.
+public/ref-cursos.jpeg

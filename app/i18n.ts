@@ -16,6 +16,7 @@ export const ROUTES = {
   sobreMi: { es: "sobre-mi", en: "about" },
   portfolio: { es: "portfolio", en: "portfolio" },
   contacto: { es: "creemos-juntos", en: "lets-create" },
+  cotizarMarca: { es: "cotizar-marca", en: "brand-quote" },
   cursos: { es: "cursos", en: "courses" },
   noticias: { es: "noticias", en: "news" },
 } as const;
