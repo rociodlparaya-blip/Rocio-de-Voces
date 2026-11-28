@@ -10958,3 +10958,103 @@ section.block.brands.brands--piezas .brands-lado {
   }
 }
 
+
+/* Newsletter window on the news pages: the same celeste sheet, stacked, over a dimmed page. */
+.nl-modal {
+  width: min(560px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.nl-modal::backdrop {
+  background: rgb(12 26 55 / 0.55);
+}
+
+.nl-modal-caja {
+  position: relative;
+}
+
+.nl-modal-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--t-state), scale var(--t-press);
+}
+
+.nl-modal-cerrar:hover {
+  background: var(--sol);
+}
+
+.nl-modal-cerrar:active {
+  scale: 0.94;
+}
+
+.nl-modal-cerrar:focus-visible {
+  outline: 2.5px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.nl-modal-cerrar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.newsletter.newsletter--modal {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 18px;
+  margin-top: 0;
+  padding: clamp(28px, 6vw, 44px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.newsletter--modal .newsletter-copy {
+  padding-right: 48px;
+}
+
+.newsletter--modal .newsletter-form {
+  justify-self: stretch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nl-modal[open] {
+    animation: nl-modal-in 320ms var(--ease-out);
+  }
+
+  .nl-modal[open]::backdrop {
+    animation: nl-modal-fondo 320ms ease-out;
+  }
+}
+
+@keyframes nl-modal-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.97;
+  }
+}
+
+@keyframes nl-modal-fondo {
+  from {
+    opacity: 0;
+  }
+}
+

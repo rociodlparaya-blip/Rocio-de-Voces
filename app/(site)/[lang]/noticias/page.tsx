@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ContactBand } from "../../../components/blocks";
 import { NewsFront, SectionNav } from "../../../components/news";
 import { Newsletter } from "../../../components/newsletter";
+import { NewsletterModal } from "../../../components/newsletter-modal";
 import { SubHead } from "../../../components/sub-head";
 import { getNewsSections, getPosts, getSettings } from "../../../content/data";
 import { pageMeta } from "../../../content/meta";
@@ -30,6 +31,7 @@ export default async function Noticias({ params }: PageProps<"/[lang]/noticias">
         <div className="sub-cuerpo news">
           {posts.length === 0 ? <p className="sub-vacio">{t.news.empty}</p> : <NewsFront posts={posts} lang={lang} />}
           <Newsletter lang={lang} source="noticias" />
+          <NewsletterModal lang={lang} />
         </div>
       </div>
       <ContactBand lang={lang} settings={settings} />

@@ -1,20 +1,40 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId } from "react";
 import { suscribir, type NewsletterState } from "../actions/newsletter";
 import { ui } from "../content/ui";
 import type { Lang } from "../i18n";
 import { ArrowRightIcon, CheckIcon, MailIcon } from "./icons";
 
+/** Set in this browser once someone has signed up, so the news window stops asking. */
+export const NEWSLETTER_KEY = "rdv-newsletter-suscripto";
+
 /** Her newsletter sign-up: one field on a rounded celeste sheet, with the thanks in its place. */
-export function Newsletter({ lang, source }: { lang: Lang; source: "home" | "noticias" | "nota" }) {
+export function Newsletter({
+  lang,
+  source,
+  variant,
+}: {
+  lang: Lang;
+  source: "home" | "noticias" | "nota";
+  variant?: "modal";
+}) {
   const t = ui[lang].news.newsletter;
   const id = useId();
   const [state, action, pending] = useActionState<NewsletterState, FormData>(suscribir, { status: "idle" });
   const failed = state.status === "invalid" || state.status === "error";
 
+  useEffect(() => {
+    if (state.status !== "ok") return;
+    try {
+      window.localStorage.setItem(NEWSLETTER_KEY, "1");
+    } catch {
+      // Storage refused: nothing to remember, the sign-up itself is already saved.
+    }
+  }, [state.status]);
+
   return (
-    <section className="newsletter" aria-labelledby={`${id}-t`}>
+    <section className={variant === "modal" ? "newsletter newsletter--modal" : "newsletter"} aria-labelledby={`${id}-t`}>
       <span className="newsletter-icono" aria-hidden="true">
         <MailIcon />
       </span>

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ContactBand } from "../../../../../components/blocks";
 import { Newsletter } from "../../../../../components/newsletter";
+import { NewsletterModal } from "../../../../../components/newsletter-modal";
 import { NewsFront, SectionNav } from "../../../../../components/news";
 import { SubHead } from "../../../../../components/sub-head";
 import { getNewsSections, getPosts, getSettings } from "../../../../../content/data";
@@ -62,6 +63,7 @@ async function Section({ params }: Pick<PageProps<"/[lang]/noticias/seccion/[sec
         <div className="sub-cuerpo news">
           {filed.length === 0 ? <p className="sub-vacio">{t.news.empty}</p> : <NewsFront posts={filed} lang={lang} />}
           <Newsletter lang={lang} source="noticias" />
+          <NewsletterModal lang={lang} />
         </div>
       </div>
       <ContactBand lang={lang} settings={settings} />
