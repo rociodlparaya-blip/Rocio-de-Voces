@@ -1,3 +1,4 @@
+import { Newsletter } from "./newsletter";
 import Link from "next/link";
 import type { NewsSection, PostSummary } from "@/sanity/lib/types";
 import { formatNewsDate, tr } from "../content/text";
@@ -405,6 +406,8 @@ export function NewsHome({
           </div>
         </aside>
       </div>
+
+      <Newsletter lang={lang} source="home" />
     </section>
   );
 }

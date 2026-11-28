@@ -5,7 +5,7 @@ import { imageUrl } from "@/sanity/lib/image";
 import { AlAire } from "../../components/al-aire";
 import { Carta } from "../../components/carta";
 import { Carteles } from "../../components/carteles";
-import { ContactBand } from "../../components/blocks";
+import { ContactBand, Isotipo } from "../../components/blocks";
 import { CursosHome } from "../../components/cursos-home";
 import { EnEscena } from "../../components/en-escena";
 import { Facetas } from "../../components/facetas";
@@ -299,9 +299,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* Presentación: su nombre a tamaño cartel, la frase que se entinta al leerla y su carta de presentación */}
       <section className="soy" aria-labelledby="soy-title">
-        <h2 id="soy-title" className={presentaTitle ? "titulo soy-title" : "sr-only"}>
-          {presentaTitle ? <Titulo text={presentaTitle} /> : t.home.presentationLabel}
-        </h2>
+        <div className="soy-cabeza">
+          <h2 id="soy-title" className={presentaTitle ? "titulo soy-title" : "sr-only"}>
+            {presentaTitle ? <Titulo text={presentaTitle} /> : t.home.presentationLabel}
+          </h2>
+          {/* The RA of her Instagram picture beside her name, as her profile shows it there, so
+              whoever arrives from Instagram knows the place at once. */}
+          <a
+            className="soy-perfil"
+            href={`https://www.instagram.com/${instagram?.username ?? "rociodevoces"}/`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Isotipo className="isotipo soy-perfil-isotipo" sizes="(max-width: 600px) 52px, 96px" />
+            <span>@{instagram?.username ?? "rociodevoces"}</span>
+          </a>
+        </div>
         <div className="soy-cuerpo">
           <div className="soy-texto">
             {statement && (

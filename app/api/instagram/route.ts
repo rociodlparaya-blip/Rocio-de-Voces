@@ -1,13 +1,15 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
 import { writeClient } from "@/sanity/lib/write";
-import { readInstagram, refreshToken } from "../../content/instagram";
+import { isInstagramLoginToken, readInstagram, refreshToken } from "../../content/instagram";
 import { INSTAGRAM_TAG } from "../../content/instagram-tag";
 
 /**
  * The daily Instagram sync, run by a Vercel cron (vercel.json). It renews her Instagram token when it
  * is a week old, reads her numbers and saves them as the `instagramStats` document, which the site
  * shows in "¿Sos una marca?" and on /marcas.
+ *
+ * Only Instagram Login tokens are renewed; a Facebook page token never expires (see content/instagram.ts).
  *
  * The token lives in two places: INSTAGRAM_ACCESS_TOKEN (the one she generated) and, once renewed, a
  * private Sanity document (an id with a dot is never public). A new env token always wins, so pasting
@@ -61,7 +63,7 @@ export async function GET(request: Request) {
       : 0;
   const notes: string[] = [];
 
-  if (Date.now() - lastRefresh > WEEK) {
+  if (isInstagramLoginToken(token) && Date.now() - lastRefresh > WEEK) {
     try {
       const fresh = await refreshToken(token);
       token = fresh.token;

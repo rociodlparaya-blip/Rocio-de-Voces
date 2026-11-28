@@ -45,6 +45,7 @@ export const OFFER_MODALITIES = [
 
 export const SOCIAL_PLATFORMS = [
   { title: "Instagram", value: "instagram" },
+  { title: "WhatsApp", value: "whatsapp" },
   { title: "YouTube", value: "youtube" },
   { title: "Facebook", value: "facebook" },
   { title: "TikTok", value: "tiktok" },

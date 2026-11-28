@@ -8,7 +8,7 @@ import { dataset, projectId } from "./sanity/env";
 import { SINGLETONS, schemaTypes } from "./sanity/schemaTypes";
 import { structure } from "./sanity/structure";
 
-const FIXED_TYPES = new Set<string>([...SINGLETONS, "area", "instagramStats"]);
+const FIXED_TYPES = new Set<string>([...SINGLETONS, "area", "instagramStats", "suscriptor"]);
 
 export default defineConfig({
   name: "rocio-de-voces",
@@ -37,6 +37,8 @@ export default defineConfig({
     actions: (prev, { schemaType }) =>
       schemaType === "instagramStats"
         ? []
+        : schemaType === "suscriptor"
+        ? prev.filter((a) => a.action === "delete")
         : FIXED_TYPES.has(schemaType)
         ? prev.filter((a) => !["delete", "duplicate", "unpublish"].includes(a.action ?? ""))
         : prev,

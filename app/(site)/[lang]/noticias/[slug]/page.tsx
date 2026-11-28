@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { imageUrl } from "@/sanity/lib/image";
 import { ContactBand } from "../../../../components/blocks";
+import { Newsletter } from "../../../../components/newsletter";
 import { ArrowLeftIcon } from "../../../../components/icons";
 import { StoryCard, storyLang } from "../../../../components/news";
 import { SanityImg } from "../../../../components/sanity-image";
@@ -166,6 +167,10 @@ async function Story({ params }: Pick<PageProps<"/[lang]/noticias/[slug]">, "par
           </div>
         </section>
       )}
+
+      <div className="block block--tight story-newsletter">
+        <Newsletter lang={lang} source="nota" />
+      </div>
 
       <ContactBand lang={lang} settings={settings} />
     </>

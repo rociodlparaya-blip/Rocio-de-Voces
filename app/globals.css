@@ -10256,3 +10256,705 @@ section.block.brands.brands--piezas .brands-lado {
     translate: 5px 0;
   }
 }
+
+/* ---------- Devolucion 24/11: the masthead in her order, her WhatsApp, her networks, the RA
+   of her Instagram and the newsletter of the news portal ---------- */
+
+/* The bar: Marcas, Cursos y formaciones, two groups that open their pages, and the news portal
+   set a little apart on a celeste wash. */
+.nav-links ul {
+  align-items: center;
+  gap: clamp(16px, 1.9vw, 30px);
+}
+
+.nav-grupo {
+  position: relative;
+}
+
+.nav-grupo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border: 0;
+  background: linear-gradient(var(--sol), var(--sol)) left calc(100% - 2px) / 0 2px no-repeat;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-size 220ms var(--ease-out);
+}
+
+.nav-grupo-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: rotate 220ms var(--ease-out);
+}
+
+.nav-grupo-btn:hover,
+.nav-grupo[data-open] .nav-grupo-btn {
+  background-size: 100% 2px;
+}
+
+.nav-grupo[data-open] .nav-grupo-btn svg {
+  rotate: 180deg;
+}
+
+.nav-grupo-btn[data-current] {
+  font-weight: 700;
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-size: 100% 2px;
+}
+
+.nav-links .nav-sub {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  min-width: 232px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 0 22px 44px -22px rgb(12 26 55 / 0.45);
+  translate: -50% 0;
+}
+
+.nav-links .nav-sub[hidden] {
+  display: none;
+}
+
+/* The gap between the word and its sheet still counts as being over it. */
+.nav-links .nav-sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links .nav-sub:not([hidden]) {
+    animation: nav-sub-in 200ms var(--ease-out);
+  }
+}
+
+@keyframes nav-sub-in {
+  from {
+    opacity: 0;
+    translate: -50% -6px;
+  }
+}
+
+.nav-links .nav-sub a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: none;
+  font-weight: 600;
+  transition: background-color var(--t-state) var(--ease-out);
+}
+
+.nav-links .nav-sub a svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  translate: -4px 0;
+  transition:
+    opacity var(--t-state) var(--ease-out),
+    translate 220ms var(--ease-out);
+}
+
+.nav-links .nav-sub a:hover,
+.nav-links .nav-sub a:focus-visible {
+  background: var(--celeste-wash);
+}
+
+.nav-links .nav-sub a:hover svg,
+.nav-links .nav-sub a:focus-visible svg {
+  opacity: 1;
+  translate: 0;
+}
+
+.nav-links .nav-sub a[aria-current="page"] {
+  background: var(--celeste-wash);
+  font-weight: 700;
+}
+
+/* The news portal: after a hairline, on a pale celeste pill with a small azul dot. */
+.nav-links .nav-destacado {
+  display: flex;
+  align-items: center;
+  padding-left: clamp(14px, 1.6vw, 26px);
+  border-left: 1px solid var(--rule);
+}
+
+.nav-links .nav-destacado a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--celeste-wash);
+  font-weight: 600;
+  transition: background-color var(--t-state) var(--ease-out);
+}
+
+.nav-links .nav-destacado a::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--azul);
+}
+
+.nav-links .nav-destacado a:hover {
+  background: #cfe7f8;
+}
+
+.nav-links .nav-destacado a[aria-current="page"] {
+  background: var(--celeste);
+  font-weight: 700;
+}
+
+/* Between the phone menu and the widest screens the gold call steps out: it lives in the menu. */
+@media (max-width: 1380px) {
+  .nav-inner .nav-cta {
+    display: none;
+  }
+}
+
+/* The phone menu: the groups as words, their pages under them in italic azul. */
+.menu-grupo {
+  margin: 0;
+  padding: 12px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.menu-links > li > .menu-sub {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.menu-sub--areas {
+  flex-direction: row;
+  gap: 4px 18px;
+  padding: 4px 0 2px 16px;
+}
+
+.menu-sub--areas a {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+
+.menu-links > li.menu-destacado {
+  padding-block: 14px;
+}
+
+.menu-links > li.menu-destacado > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 10px 24px 12px;
+  border-radius: 999px;
+  background: var(--celeste-wash);
+}
+
+/* Her WhatsApp in the corner, round and gold, once the cover has gone by. */
+.wa-flotante {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sol);
+  color: var(--ink);
+  box-shadow: 0 16px 32px -16px rgb(12 26 55 / 0.55);
+  transition:
+    opacity 260ms var(--ease-out),
+    translate 260ms var(--ease-out),
+    scale var(--t-press) var(--ease-out),
+    background-color var(--t-state) var(--ease-out),
+    color var(--t-state) var(--ease-out);
+}
+
+.wa-flotante svg {
+  width: 30px;
+  height: 30px;
+}
+
+.wa-flotante:hover {
+  background: var(--ink);
+  color: var(--sol);
+}
+
+.wa-flotante:active {
+  scale: 0.95;
+}
+
+.wa-flotante[data-visible="false"] {
+  opacity: 0;
+  translate: 0 18px;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .wa-flotante {
+    width: 56px;
+    height: 56px;
+  }
+
+  .wa-flotante svg {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media print {
+  .wa-flotante {
+    display: none;
+  }
+}
+
+/* The RA of her Instagram picture: a white disc with an ink rim, as it shows there. */
+.isotipo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.isotipo img {
+  width: 74%;
+  height: auto;
+  translate: 2% 2%;
+}
+
+/* In the presentation: beside her name, as her Instagram profile shows it (picture and handle). */
+.soy-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px clamp(20px, 3vw, 48px);
+}
+
+.soy-perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 22px 8px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 clamp(0.9375rem, 1.2vw, 1.125rem) / 1 var(--font-sans);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  rotate: -4deg;
+  transition:
+    background-color var(--t-state) var(--ease-out),
+    rotate 320ms var(--ease-out);
+}
+
+.soy-perfil-isotipo {
+  width: clamp(56px, 6.6vw, 96px);
+  border-width: 2px;
+}
+
+.soy-perfil:hover {
+  background: var(--celeste-wash);
+  rotate: 0deg;
+}
+
+@media (max-width: 600px) {
+  .soy-perfil {
+    gap: 10px;
+    padding: 6px 18px 6px 6px;
+    font-size: 0.875rem;
+    rotate: -3deg;
+  }
+
+  .soy-perfil-isotipo {
+    width: 48px;
+  }
+}
+
+/* The Instagram panel of Marcas reads its handle beside the same picture. */
+.ig-isotipo {
+  width: 34px;
+}
+
+.ig-source {
+  gap: 10px;
+}
+
+/* Her networks as glyphs: in the lists by name, and as round buttons in the contact band. */
+.social-glifo {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.socials a {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+}
+
+.socials a:hover .social-glifo {
+  translate: none;
+}
+
+.pie-cols li a:has(.social-glifo) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pie-cols h2.pie-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+}
+
+.pie-isotipo {
+  width: 26px;
+  border-width: 1.5px;
+}
+
+.pie-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 10px 22px 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color var(--t-state) var(--ease-out),
+    color var(--t-state) var(--ease-out);
+}
+
+.pie-wa svg {
+  width: 22px;
+  height: 22px;
+}
+
+.pie-wa:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pie-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contacto .contact-actions .contacto-wa {
+  gap: 10px;
+  border-color: var(--luz);
+  color: var(--luz);
+}
+
+.contacto .contact-actions .contacto-wa svg {
+  width: 24px;
+  height: 24px;
+}
+
+.contacto .contact-actions .contacto-wa:hover {
+  background: var(--luz);
+  color: var(--noche);
+}
+
+.contacto-redes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: clamp(22px, 2.4vw, 32px);
+  padding-top: clamp(18px, 2vw, 26px);
+  border-top: 1px solid rgb(255 252 245 / 0.18);
+}
+
+.contacto-redes-isotipo {
+  width: 40px;
+  border-color: var(--luz);
+}
+
+.contacto-mail .contacto-redes .contacto-etiqueta {
+  margin-right: 4px;
+  color: var(--luz);
+}
+
+.redes-iconos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.redes-iconos a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--luz);
+  border-radius: 50%;
+  color: var(--luz);
+  transition:
+    background-color var(--t-state) var(--ease-out),
+    color var(--t-state) var(--ease-out),
+    rotate 240ms var(--ease-out);
+}
+
+.redes-iconos svg {
+  width: 22px;
+  height: 22px;
+}
+
+.redes-iconos a:hover {
+  background: var(--sol);
+  border-color: var(--sol);
+  color: var(--ink);
+  rotate: -8deg;
+}
+
+.ct-redes .social-glifo {
+  width: 20px;
+  height: 20px;
+  margin-left: 0;
+}
+
+.ct-redes a:hover .social-glifo {
+  translate: none;
+}
+
+.ar-redes-lista a .social-glifo {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- The newsletter: one field on a rounded celeste sheet ---------- */
+
+.newsletter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 40px);
+  margin-top: clamp(48px, 6vw, 96px);
+  padding: clamp(24px, 3.2vw, 48px);
+  border: 2px solid var(--ink);
+  border-radius: clamp(22px, 2.6vw, 38px);
+  background: var(--celeste);
+  color: var(--ink);
+}
+
+.newsletter-icono {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 5.4vw, 80px);
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sol);
+  rotate: -8deg;
+}
+
+.newsletter-icono svg {
+  width: 46%;
+  height: 46%;
+}
+
+.newsletter-kicker {
+  font: 800 0.8125rem / 1 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.newsletter-titulo {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.625rem, 2.6vw, 2.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.newsletter-lede {
+  max-width: 40ch;
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.newsletter-campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.newsletter-campo:focus-within {
+  outline: 2.5px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.newsletter-campo[data-error] {
+  border-color: #b3261e;
+}
+
+.newsletter-campo input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 8px 0 18px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 1.0625rem / 1 var(--font-sans);
+  outline: none;
+}
+
+.newsletter-campo input::placeholder {
+  color: var(--ink-faint);
+}
+
+.newsletter-campo .pill {
+  flex: none;
+  height: 52px;
+  padding-left: 22px;
+  padding-right: 6px;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+
+.newsletter-campo .pill svg {
+  width: 16px;
+  height: 16px;
+  padding: 10px;
+}
+
+.newsletter-campo .pill:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.newsletter-error {
+  margin-top: 10px;
+  padding-left: 20px;
+  font-weight: 700;
+  color: #7a1712;
+}
+
+.newsletter-hecho {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+  padding: 14px 24px 14px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.newsletter-hecho svg {
+  box-sizing: content-box;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--sol);
+}
+
+.newsletter-trampa {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.news-home .newsletter {
+  margin-top: clamp(36px, 4.4vw, 64px);
+}
+
+.story-newsletter {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.story-newsletter .newsletter {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .newsletter {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .newsletter-form,
+  .newsletter-hecho {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .newsletter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .newsletter-campo {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 26px;
+  }
+
+  .newsletter-campo input {
+    padding-inline: 14px;
+  }
+
+  .newsletter-campo .pill {
+    justify-content: space-between;
+  }
+}
+

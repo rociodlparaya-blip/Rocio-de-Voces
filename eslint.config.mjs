@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Other build folders (preview builds, checks) are generated code too.
+    ".next*/**",
+    // Installed agent skills, not the site.
+    ".agents/**",
+    ".claude/**",
   ]),
 ]);
 

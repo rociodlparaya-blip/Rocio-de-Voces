@@ -1,3 +1,4 @@
+import { Isotipo } from "./blocks";
 import type { InstagramShare, InstagramStats } from "@/sanity/lib/types";
 import { formatNewsDate } from "../content/text";
 import { ui } from "../content/ui";
@@ -128,7 +129,7 @@ export function InstagramPanel({
     <div className="ig" data-figures={figures.length}>
       <div className="ig-head">
         <p className="ig-source">
-          <span className="ig-dot" aria-hidden="true" />
+          <Isotipo className="isotipo ig-isotipo" />
           Instagram ·{" "}
           <a
             href={`https://www.instagram.com/${stats.username}/`}

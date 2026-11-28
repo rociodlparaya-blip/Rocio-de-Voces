@@ -6,7 +6,7 @@ import { tr } from "../content/text";
 import { BRAND, ui } from "../content/ui";
 import { href, type Lang, type RouteKey } from "../i18n";
 import { CopyEmail } from "./copy-email";
-import { ArrowIcon, ArrowRightIcon } from "./icons";
+import { ArrowIcon, ArrowRightIcon, SocialIcon } from "./icons";
 import { Titulo } from "./titulo";
 import { Picto } from "./voces-home";
 
@@ -21,6 +21,7 @@ const TIPO_ICONO: Record<string, Parameters<typeof Picto>[0]["name"]> = {
 
 const SOCIAL_NAMES: Record<string, string> = {
   instagram: "Instagram",
+  whatsapp: "WhatsApp",
   youtube: "YouTube",
   facebook: "Facebook",
   tiktok: "TikTok",
@@ -31,6 +32,40 @@ const SOCIAL_NAMES: Record<string, string> = {
 };
 
 export const socialName = (platform: string) => SOCIAL_NAMES[platform] ?? platform;
+
+/** Her WhatsApp from the panel, with a first line already written for whoever opens the chat. */
+export function whatsappOf(settings: Settings | null, lang: Lang) {
+  const wa = settings?.socials?.find((s) => s.platform === "whatsapp");
+  if (!wa) return null;
+  const text = lang === "es" ? "Hola Rocío, te escribo desde tu web." : "Hi Rocío, I found you through your website.";
+  const url = new URL(wa.url);
+  if (url.hostname === "wa.me" && !url.searchParams.has("text")) url.searchParams.set("text", text);
+  return { url: url.toString(), handle: wa.handle ?? "" };
+}
+
+/** The RA of her Instagram picture, round as it shows there, so people who come from it know where they are. */
+export function Isotipo({ className = "isotipo", sizes = "48px" }: { className?: string; sizes?: string }) {
+  return (
+    <span className={className} aria-hidden="true">
+      <Image src="/media/isotipo-ra.png" alt="" width={426} height={436} sizes={sizes} />
+    </span>
+  );
+}
+
+/** Her networks as round buttons with their glyph; the name is for screen readers and the tooltip. */
+export function RedesIconos({ socials, className = "redes-iconos" }: { socials: Social[]; className?: string }) {
+  return (
+    <ul className={className}>
+      {socials.map((s) => (
+        <li key={s.url}>
+          <a href={s.url} target="_blank" rel="noreferrer" aria-label={socialName(s.platform)} title={socialName(s.platform)}>
+            <SocialIcon platform={s.platform} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** The email split before the @ so it can break there on a phone. */
 function EmailText({ email }: { email: string }) {
@@ -51,6 +86,7 @@ export function SocialList({ socials, className = "socials" }: { socials: Social
       {socials.map((s) => (
         <li key={s.url}>
           <a href={s.url} target="_blank" rel="noreferrer">
+            <SocialIcon platform={s.platform} className="social-glifo" />
             <strong>{socialName(s.platform)}</strong>
             <span>{s.handle}</span>
             <ArrowIcon />
@@ -79,6 +115,8 @@ export function ContactBand({
   const formTypes = ui[lang].form.types;
   const email = settings?.email || EMAIL_FALLBACK;
   const formHref = `${href(lang, "contacto")}${tipo ? `?tipo=${tipo}` : ""}`;
+  const wa = whatsappOf(settings, lang);
+  const redes = (settings?.socials ?? []).filter((s) => !["whatsapp", "mediakit", "otra"].includes(s.platform));
 
   const proposalKeys: { key: keyof typeof formTypes; label: string }[] = [
     { key: "periodismo", label: formTypes.periodismo },
@@ -113,12 +151,25 @@ export function ContactBand({
                 <ArrowRightIcon />
               </Link>
               <CopyEmail email={email} label={t.copy} done={t.copied} />
+              {wa && (
+                <a className="pill contacto-wa" href={wa.url} target="_blank" rel="noreferrer">
+                  <SocialIcon platform="whatsapp" />
+                  WhatsApp
+                </a>
+              )}
             </div>
             <p className="contacto-nota">
               {lang === "es"
                 ? "Respondo personalmente en menos de 24 horas hábiles. Cotizaciones a medida para canales, productoras, agencias y empresas."
                 : "I personally reply within 24 business hours. Tailored proposals for broadcasters, production companies, and brands."}
             </p>
+            {redes.length > 0 && (
+              <div className="contacto-redes">
+                <Isotipo className="isotipo contacto-redes-isotipo" />
+                <span className="contacto-etiqueta">{lang === "es" ? "Seguime en" : "Follow me on"}</span>
+                <RedesIconos socials={redes} />
+              </div>
+            )}
           </div>
 
           {/* What the proposal is about: each line opens the form already on that subject. */}
@@ -170,6 +221,7 @@ export function SiteFooter({
     { key: "contacto", label: t.nav.cta },
   ];
   const email = settings?.email || EMAIL_FALLBACK;
+  const wa = whatsappOf(settings, lang);
   return (
     <footer className="pie">
       <div className="pie-brand">
@@ -180,6 +232,12 @@ export function SiteFooter({
         <a className="pie-mail" href={`mailto:${email}`}>
           <EmailText email={email} />
         </a>
+        {wa && (
+          <a className="pie-wa" href={wa.url} target="_blank" rel="noreferrer">
+            <SocialIcon platform="whatsapp" />
+            {wa.handle || "WhatsApp"}
+          </a>
+        )}
       </div>
       <nav className="pie-cols" aria-label={BRAND}>
         <div>
@@ -207,11 +265,15 @@ export function SiteFooter({
           </ul>
         </div>
         <div>
-          <h2>@rociodevoces</h2>
+          <h2 className="pie-ig">
+            <Isotipo className="isotipo pie-isotipo" />
+            @rociodevoces
+          </h2>
           <ul>
-            {(settings?.socials ?? []).map((s) => (
+            {(settings?.socials ?? []).filter((s) => s.platform !== "whatsapp").map((s) => (
               <li key={s.url}>
                 <a href={s.url} target="_blank" rel="noreferrer">
+                  <SocialIcon platform={s.platform} className="social-glifo" />
                   {socialName(s.platform)}
                 </a>
               </li>

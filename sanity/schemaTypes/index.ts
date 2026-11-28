@@ -6,6 +6,7 @@ import { localeBlock, localeString, localeText } from "./locale";
 import { offer, offerBody } from "./offer";
 import { outlet } from "./outlet";
 import { newsSection, post, storyBody } from "./news";
+import { suscriptor } from "./newsletter";
 import { settings } from "./settings";
 import { work } from "./work";
 
@@ -24,6 +25,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   newsSection,
   post,
   instagramStats,
+  suscriptor,
 ];
 
 /** Documents that exist once and are edited, never created or deleted. */

@@ -3,6 +3,7 @@ import { BasketIcon } from "@sanity/icons/Basket";
 import { BulbOutlineIcon } from "@sanity/icons/BulbOutline";
 import { CogIcon } from "@sanity/icons/Cog";
 import { ComposeIcon } from "@sanity/icons/Compose";
+import { EnvelopeIcon } from "@sanity/icons/Envelope";
 import { TagIcon } from "@sanity/icons/Tag";
 import { MicrophoneIcon } from "@sanity/icons/Microphone";
 import { PlayIcon } from "@sanity/icons/Play";
@@ -85,6 +86,18 @@ export const structure: StructureResolver = (S) =>
                     .defaultOrdering([{ field: "publishedAt", direction: "desc" }]),
                 ),
               S.listItem().title("Secciones").icon(TagIcon).child(S.documentTypeList("newsSection").title("Secciones")),
+              S.divider(),
+              S.listItem()
+                .title("Suscripciones al newsletter")
+                .icon(EnvelopeIcon)
+                .child(
+                  S.documentList()
+                    .title("Suscripciones al newsletter")
+                    .schemaType("suscriptor")
+                    .filter('_type == "suscriptor"')
+                    .defaultOrdering([{ field: "subscribedAt", direction: "desc" }])
+                    .initialValueTemplates([]),
+                ),
             ]),
         ),
     ]);
