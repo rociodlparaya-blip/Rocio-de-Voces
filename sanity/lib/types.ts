@@ -181,7 +181,7 @@ export type SiteFlags = { offers: number; posts: number };
 
 export type InstagramShare = { key: string; share: number };
 
-/** Her Instagram numbers over the last `periodDays` days, written daily by /api/instagram. */
+/** Her Instagram numbers over the last `periodDays` days, typed monthly by Rocío in the panel. */
 export type InstagramStats = {
   username: string;
   followers: number;

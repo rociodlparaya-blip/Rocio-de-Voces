@@ -94,7 +94,7 @@ export const area = defineType({
       name: "showInstagram",
       title: "Mostrar mis estadísticas de Instagram",
       description:
-        "Seguidores, alcance, vistas y audiencia, tomados de Instagram una vez por día. Si las apagás (o todavía no se conectó Instagram), se muestran las métricas que cargues abajo.",
+        "Seguidores, alcance, vistas y audiencia, que cargás una vez por mes en Estadísticas de Instagram. Si las apagás (o todavía no las cargaste), se muestran las métricas que cargues abajo.",
       type: "boolean",
       initialValue: true,
       group: "marcas",

@@ -7,8 +7,8 @@ import type { Lang } from "../i18n";
 /**
  * Her Instagram numbers as a small product dashboard, in the grid language of "Últimas noticias":
  * one bordered grid split by hairlines. Four figures on top, her audience below (where her followers
- * are, gender, age). Everything comes from Instagram through the daily sync; a number Instagram did
- * not give is left out, never filled in.
+ * are, gender, age). Everything comes from what Rocío types monthly in the panel; a number she did
+ * not type is left out, never filled in.
  */
 
 const locale = (lang: Lang) => (lang === "es" ? "es-AR" : "en-US");

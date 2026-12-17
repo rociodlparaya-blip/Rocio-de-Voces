@@ -86,9 +86,10 @@ export const NEWS_SECTIONS_QUERY = defineQuery(`*[_type == "newsSection" && defi
   "count": count(*[${PUBLISHED_POST} && section._ref == ^._id])
 }[count > 0] | order(coalesce(order, 999) asc, title.es asc)`);
 
-/** Her Instagram numbers, written daily by /api/instagram. */
+/** Her Instagram numbers, typed monthly in the panel; percentages there, fractions here. */
 export const INSTAGRAM_QUERY = defineQuery(`*[_id == "instagramStats"][0]{
   username, followers, posts, reach, views, accountsEngaged, interactions, reelViews, engagement,
-  "countries": countries[]{key, share}, "cities": cities[]{key, share}, "ages": ages[]{key, share},
-  gender, periodDays, syncedAt
+  "countries": countries[]{key, "share": share / 100}, "ages": ages[]{key, "share": share / 100},
+  "gender": gender{"female": coalesce(female, 0) / 100, "male": coalesce(male, 0) / 100},
+  periodDays, "syncedAt": _updatedAt
 }`);

@@ -33,11 +33,8 @@ export default defineConfig({
   },
   document: {
     // Fixed documents can be edited and published, not duplicated or deleted.
-    // The Instagram numbers are written by the site itself; in the panel they are only read.
     actions: (prev, { schemaType }) =>
-      schemaType === "instagramStats"
-        ? []
-        : schemaType === "suscriptor"
+      schemaType === "suscriptor"
         ? prev.filter((a) => a.action === "delete")
         : FIXED_TYPES.has(schemaType)
         ? prev.filter((a) => !["delete", "duplicate", "unpublish"].includes(a.action ?? ""))

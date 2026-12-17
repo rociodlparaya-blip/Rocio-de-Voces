@@ -44,7 +44,7 @@ export function AreaView({
   areas: Area[];
   outlets?: Outlet[];
   settings: Settings | null;
-  /** Marcas: her Instagram numbers, when synced and switched on. */
+  /** Marcas: her Instagram numbers, when filled in and switched on. */
   instagram?: InstagramStats | null;
 }) {
   const t = ui[lang];
