@@ -343,6 +343,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {/* Her Instagram numbers right after she introduces herself. */}
+      {ig && (
+        <section className="block" aria-label="Instagram">
+          <InstagramPanel stats={ig} lang={lang} />
+        </section>
+      )}
+
       {reel.length > 0 && (
         <Carteles
           id="reel-title"
@@ -450,7 +457,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               ))}
             </div>
           )}
-          {ig && <InstagramPanel stats={ig} lang={lang} />}
         </section>
       )}
 

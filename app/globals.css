@@ -2397,12 +2397,9 @@ figcaption {
 }
 
 /* ---------- Instagram numbers (Marcas) ----------
-   Her Instagram, synced daily, as a small product dashboard in the grid language of "Últimas
+   Her Instagram, typed monthly in the panel, as a small product dashboard in the grid language of "Últimas
    noticias": one bordered grid split by 1px hairlines. Four figures on top, her audience below. On the
-   landing it runs the full width under the offer. */
-.brands > .ig {
-  grid-column: 1 / -1;
-}
+   landing it is its own section, right after the presentation. */
 
 .ig-head {
   display: flex;
@@ -2579,7 +2576,7 @@ figcaption {
   background: var(--celeste);
 }
 
-/* On /marcas it follows its heading. */
+/* On its own block (landing and /marcas). */
 .block > .ig {
   margin-bottom: 32px;
 }
@@ -2599,11 +2596,6 @@ figcaption {
 
   .ig-countries {
     grid-column: 1 / -1;
-  }
-
-  /* One column on the landing: the offer, her pieces, the numbers, then what it includes. */
-  .brands > .ig {
-    order: 3;
   }
 }
 
